@@ -1,5 +1,11 @@
 # Mudanças
 
+## 2026.12.01
+
+- NeuroBase 2026.11.29: Cinco registros revisados por Jessica Costa, psicóloga (CRP 05/79764): TDAH, TEA, transtornos específicos da aprendizagem, deficiência intelectual e transtornos de tique.
+- AvaliaBase 2026.11.29: Cinco instrumentos revisados por Jessica Costa, psicóloga (CRP 05/79764): WISC-IV, WAIS-III, WISC-V, NEUPSILIN-Inf e Matrizes Progressivas Coloridas de Raven.
+- AvaliaBase 2026.12.01: Doze instrumentos novos, com a situação no SATEPSI na consulta de 29/11/2026: SNAP-IV, SRS-2, Vineland, WCST, RAVLT, Figuras Complexas de Rey, ADOS-2, Bayley-III, WASI, BPA-2, FDT e TAVIS-4.
+
 ## NeuroDireitos 2026.11.10.2
 
 - Normas dos Estados de São Paulo e de Minas Gerais: 19 de São Paulo (15 leis, 3 decretos e 1 lei complementar) e 18 leis de Minas Gerais, cada uma com a abrangência e a UF. Ligações entre as normas locais que tratam do mesmo direito.

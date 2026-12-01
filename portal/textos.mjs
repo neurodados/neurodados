@@ -37,6 +37,11 @@ export const ROTULOS = {
 // O resumo para modelos de linguagem (/neurodados/llms.txt).
 export const LLMS = {
   resumo: 'Dados abertos sobre neurodesenvolvimento e desenvolvimento infantil, com a fonte de cada informação. Uma iniciativa de dados abertos desenvolvida e mantida pela Clínica NeuroBee, no Rio de Janeiro, em parceria com a Otimiza.pro. Dados sob a licença CC BY 4.0.',
+  quemFaz: 'Quem faz o NeuroDados',
+  itensQuemFaz: [
+    ['Clínica NeuroBee, que mantém o NeuroDados: psicologia e avaliação neuropsicológica no Recreio dos Bandeirantes, no Rio de Janeiro, e terapia online para crianças e adolescentes de todo o Brasil', 'https://clinicaneurobee.com.br'],
+    ['Otimiza.pro, que desenvolveu o NeuroDados: desenvolvimento de sistemas sob medida', 'https://otimizapro.com/desenvolvimento-de-sistemas'],
+  ],
   bases: 'Bases',
   linhaBase: '{titulo}. {n} registros, versão {versao}. JSON: {json} · JSONL: {jsonl} · CSV: {csv}',
   registros: 'Registros da {nome}',
@@ -79,9 +84,90 @@ export const RODAPE = {
   ],
   privacidade: 'Política de privacidade',
   licenca: 'Dados sob a licença CC BY 4.0. Código sob a licença MIT.',
-  credito: 'Desenvolvido pela Otimiza.pro',
+  credito: 'Desenvolvido pela FYVEN',
   // Título da coluna do rodapé com as páginas do projeto (as outras colunas usam "Bases" e "Documentação", do menu).
   projeto: 'O projeto',
+};
+
+// O quadro "Quem faz o NeuroDados", no fim de todas as páginas do portal: quem mantém (a clínica) e quem
+// desenvolveu (a Otimiza.pro), com os serviços das duas (decisão de 10/11/2026). Só no HTML das páginas; os
+// registros, a API e os arquivos para baixar não levam o quadro. A clínica segue as regras de divulgação do
+// psicólogo (Código de Ética, art. 20): nome e CRP da responsável técnica, sem preço e sem promessa de resultado.
+export const QUEM_FAZ = {
+  titulo: 'Quem faz o NeuroDados',
+  clinica: {
+    papel: 'Mantém o NeuroDados',
+    nome: 'Clínica NeuroBee',
+    texto: 'Clínica de psicologia e avaliação neuropsicológica no Recreio dos Bandeirantes, no Rio de Janeiro. A psicologia atende online crianças e adolescentes de todo o Brasil.',
+    responsavel: 'Responsável Técnica: Jessica Costa, psicóloga, CRP 05/79764',
+    botoes: [
+      ['Terapia online', 'https://clinicaneurobee.com.br/atendimento-online'],
+      ['Avaliação neuropsicológica', 'https://clinicaneurobee.com.br/especialidades/avaliacao-neuropsicologica'],
+    ],
+  },
+  otimiza: {
+    papel: 'Desenvolveu o NeuroDados',
+    nome: 'Otimiza.pro',
+    texto: 'Desenvolveu o portal, a API, o servidor MCP e os dados abertos do NeuroDados, e faz desenvolvimento de sistemas sob medida para empresas.',
+    botao: ['Conhecer a Otimiza.pro', 'https://otimizapro.com/desenvolvimento-de-sistemas'],
+  },
+  nota: 'Este quadro apresenta quem mantém e quem desenvolveu o NeuroDados. As afirmações dos registros seguem as fontes e não mudam para favorecer nenhuma das duas.',
+};
+
+// A ponte para a página da clínica do mesmo tema, logo depois de "Pontos principais", fora do texto
+// do registro (aprovada em 29/11/2026). Os títulos
+// são os das páginas da clínica, lidos no ar; qual registro leva a qual página fica em modelo.mjs.
+export const PONTE = {
+  frase: 'A Clínica NeuroBee, que mantém o NeuroDados, tem uma página sobre este tema: {titulo}.',
+  paginas: {
+    'wisc-iv': ['/artigos/wisc-iv', 'WISC-IV: o que é a escala, para que idade serve e como ler os índices'],
+    'avaliacao-adultos': ['/avaliacao-neuropsicologica-adultos', 'Avaliação neuropsicológica de adultos: um retrato de como a sua mente funciona hoje'],
+    'teste-de-qi': ['/artigos/teste-de-qi-infantil', 'Teste de QI infantil: o que ele mede, como é feito e o que o número quer dizer'],
+    'teste-neuropsicologico': ['/artigos/teste-neuropsicologico', 'Teste neuropsicológico: o que a criança faz na sessão e por que um teste não é a avaliação inteira'],
+    'avaliacao-tea': ['/avaliacao-neuropsicologica-tea', 'Suspeita de autismo: como a avaliação neuropsicológica mostra o perfil e orienta o apoio'],
+    'satepsi': ['/artigos/o-que-e-o-satepsi', 'SATEPSI: o que é, o que dizem as listas e como conferir um teste psicológico'],
+    'laudo': ['/laudo-neuropsicologico', 'Laudo neuropsicológico: o documento que a família recebe no fim da avaliação e como usá-lo'],
+    'avaliacao': ['/especialidades/avaliacao-neuropsicologica', 'Avaliação neuropsicológica de crianças, adolescentes e adultos'],
+    'passo-a-passo': ['/artigos/como-funciona-a-avaliacao-neuropsicologica', 'Avaliação neuropsicológica passo a passo: da primeira conversa com os pais até a devolutiva'],
+    'precisa-de-avaliacao': ['/meu-filho-precisa-de-avaliacao', 'Seu filho precisa de avaliação? Sinais para observar, área por área'],
+    'avaliacao-tdah': ['/avaliacao-neuropsicologica-tdah', 'Suspeita de TDAH: como a avaliação neuropsicológica transforma a dúvida em plano'],
+    'deficiencia-intelectual': ['/artigos/deficiencia-intelectual', 'Deficiência intelectual: o que é, os sinais e como a avaliação é feita'],
+    'aprendizagem': ['/avaliacao-neuropsicologica-dificuldades-de-aprendizagem', 'Dificuldade na escola: o que a avaliação revela por trás da leitura, da escrita e das contas'],
+    'tdl': ['/artigos/transtorno-do-desenvolvimento-da-linguagem', 'TDL, transtorno do desenvolvimento da linguagem: o que é, os sinais e o CID'],
+    'fonoaudiologia': ['/especialidades/fonoaudiologia', 'Fonoaudiologia para crianças e adolescentes'],
+    'tdc': ['/artigos/tdc-e-dispraxia', 'TDC e dispraxia: o transtorno do desenvolvimento da coordenação, sinais e códigos'],
+    'funcoes-executivas': ['/artigos/funcoes-executivas', 'Funções executivas: o que são, como amadurecem e como apoiar seu filho em casa e na escola'],
+    'psicomotricidade': ['/especialidades/psicomotricidade', 'Psicomotricidade: o corpo também aprende'],
+    'psicologia': ['/especialidades/psicologia', 'Psicologia para crianças e adolescentes'],
+    'idade-para-avaliar': ['/artigos/idade-para-avaliar-o-desenvolvimento', 'Quando avaliar o desenvolvimento? A idade importa menos do que a dúvida da família'],
+    'aba': ['/especialidades/intervencao-aba', 'Intervenção ABA: Análise do Comportamento Aplicada'],
+    'terapia-ocupacional': ['/especialidades/terapia-ocupacional', 'Terapia ocupacional e integração sensorial'],
+    'psicopedagogia': ['/especialidades/psicopedagogia', 'Psicopedagogia: aprender com estratégia'],
+    'tcc-infantil': ['/artigos/tcc-infantil', 'TCC infantil: como funciona a terapia cognitivo-comportamental com crianças e adolescentes'],
+    'parentalidade': ['/artigos/parentalidade-positiva', 'Parentalidade positiva: limites claros, sem gritos nem castigos'],
+    'como-trabalhamos': ['/como-trabalhamos', 'Avaliar, cuidar, evoluir: como a equipe da NeuroBee trabalha'],
+    'reembolso': ['/artigos/reembolso-do-plano-de-saude', 'Reembolso das terapias do seu filho pelo plano de saúde: documentos e passo a passo'],
+    'escola': ['/artigos/relatorio-para-a-escola', 'Relatório e laudo para a escola: o que a equipe pode enviar e o que as leis dizem'],
+    'autismo': ['/autismo-tea', 'Autismo (TEA) em crianças e adolescentes: cada perfil pede um plano'],
+    'tdah': ['/tdah', 'TDAH em crianças e adolescentes: entender como o cérebro funciona para ajudar no dia a dia'],
+    'ansiedade': ['/artigos/ansiedade-infantil', 'Ansiedade infantil: como reconhecer os sinais e ajudar seu filho'],
+    'cid-autismo': ['/artigos/cid-do-autismo', 'CID do autismo (TEA): do grupo F84 da CID-10 ao código 6A02 da CID-11'],
+    'cid-tdah': ['/artigos/cid-do-tdah', 'CID do TDAH: o que significam os códigos F90 da CID-10 e 6A05 da CID-11'],
+    'teste-de-tdah': ['/artigos/teste-de-tdah', 'Teste de TDAH: por que nenhum exame confirma sozinho e o que a avaliação usa'],
+  },
+};
+
+// A página dos códigos CID do neurodesenvolvimento (aprovada em 29/11/2026). Os códigos e os títulos oficiais vêm dos registros da NeuroBase.
+export const CODIGOS_CID = {
+  titulo: 'CID-11 e CID-10 do neurodesenvolvimento: códigos do TEA, do TDAH e de outras condições | NeuroDados',
+  descricao: 'Os códigos da CID-11 e da CID-10 das condições do neurodesenvolvimento, com o título oficial de cada um e o link para o registro da NeuroBase.',
+  h1: 'Códigos CID-11 e CID-10 do neurodesenvolvimento',
+  abertura: 'Cada código desta página está num registro da NeuroBase, com o título oficial e a fonte. A tabela não serve para diagnóstico: quem escolhe o código é o profissional que avalia.',
+  tabelaCid11: 'Na CID-11',
+  tabelaCid10: 'Na CID-10',
+  colunas: ['Código', 'Título oficial', 'Registro'],
+  notaCid10: 'Os títulos da CID-10 são os oficiais da versão em português, como "Retardo mental". O registro de cada condição traz o nome usado hoje.',
+  ponte: 'A Clínica NeuroBee, que mantém o NeuroDados, explica os códigos do autismo e do TDAH em: {autismo}; {tdah}.',
 };
 
 // As categorias de cada base, na ordem em que aparecem na página da base.
@@ -186,7 +272,48 @@ export const RELACOES = {
 
 // O que aparece em cada página de registro.
 export const REGISTRO = {
-  tituloPagina: '{nome} | {base} · NeuroDados Brasil',
+  // O título e a descrição de cada página de registro, pelas regras aprovadas em 29/11/2026.
+  tituloPagina: {
+    sufixo: ' | NeuroDados',
+    // T1, teste da AvaliaBase. O construto só entra com até 30 caracteres.
+    teste: '{rotulo}: {resto}',
+    construto: 'teste de {construto}',
+    naoConsta: '{rotulo} no Brasil: {situacao}',
+    situacoes: {
+      favoravel: 'favorável no SATEPSI',
+      desfavoravel: 'desfavorável no SATEPSI',
+      nao_avaliado: 'não avaliado pelo SATEPSI',
+      nao_privativo: 'na lista de não privativos do SATEPSI',
+      nao_consta: 'não consta no SATEPSI',
+    },
+    entreMeses: 'de {de} a {ate} meses',
+    // Quando a sigla não é o que se busca, o título começa por outro rótulo.
+    rotulos: { 'matrizes-progressivas-coloridas-de-raven': 'Matrizes de Raven (CPM)' },
+    // T2, condição da NeuroBase com código.
+    cid: '{nome}: {codigos}',
+    cid11: 'CID-11 {codigo}',
+    cid10: 'CID-10 {codigo}',
+    e: ' e ',
+    comPopular: '{a} ({b})',
+    // T3, norma do NeuroDireitos.
+    norma: '{curto}{lugar}{apelido}: o que diz e se está em vigor',
+  },
+  descricaoPagina: {
+    // D2 a D5: quando a primeira frase da definição passa de 230 caracteres.
+    teste: '{rotulo}: {partes}. No SATEPSI: {situacao}, na consulta de {data}. Com as fontes.',
+    situacoes: {
+      favoravel: 'parecer favorável',
+      desfavoravel: 'parecer desfavorável',
+      nao_avaliado: 'não avaliado',
+      nao_privativo: 'na lista dos instrumentos não privativos',
+      nao_consta: 'não consta nas listas',
+    },
+    norma: '{nome}. {vigencia}, na conferência de {data}. O que diz, com o link do texto oficial.',
+    vigencias: { vigente: 'Em vigor', parcialmente_revogada: 'Em vigor em parte', revogada: 'Revogada' },
+    semVigencia: 'Situação',
+    cid: '{nome}: o que é, os códigos na CID-11 e na CID-10 e as fontes, com a data da consulta.',
+    geral: '{nome}: o que é, com as fontes e a data da consulta.',
+  },
   migalha: ['NeuroDados', 'Bases'],
   definicao: 'Definição',
   resumo: 'Resumo',
@@ -499,7 +626,6 @@ export const PAGINAS = {
           'Dado de paciente: prontuário, laudo, resultado de teste, relato clínico, foto ou vídeo.',
           'Itens, pranchas, estímulos ou respostas de testes psicológicos.',
           'Texto copiado de manual ou de artigo protegido por direito autoral.',
-          'Indicação de clínica, de profissional ou de serviço.',
         ],
       },
       {
@@ -512,7 +638,7 @@ export const PAGINAS = {
       {
         titulo: 'Conflito de interesse',
         paragrafos: [
-          'A Clínica NeuroBee presta serviços de psicologia e de avaliação neuropsicológica. Nenhum registro indica, recomenda ou cita a clínica, os profissionais dela ou os preços dela.',
+          'A Clínica NeuroBee mantém o NeuroDados e presta serviços de psicologia e de avaliação neuropsicológica. A Otimiza.pro desenvolveu o NeuroDados e presta serviços de desenvolvimento de sistemas. As páginas do portal apresentam as duas, com os serviços delas, no quadro "Quem faz o NeuroDados". As afirmações dos registros seguem as fontes e não mudam para favorecer nenhuma delas.',
         ],
       },
       {
@@ -704,7 +830,7 @@ export const FERRAMENTAS_MCP = {
 
 // Mensagens que a API e o servidor MCP devolvem.
 export const MENSAGENS = {
-  fonte: 'NeuroDados Brasil, mantido pela Clínica NeuroBee',
+  fonte: 'NeuroDados Brasil, mantido pela Clínica NeuroBee (https://clinicaneurobee.com.br) e desenvolvido pela Otimiza.pro (https://otimizapro.com)',
   apiMetodo: 'Método não permitido. A API só lê: use GET.',
   apiVersao: 'Versão da API não encontrada. Use /neurodados/api/v1.',
   naoEncontrado: 'Endereço não encontrado.',
@@ -740,7 +866,7 @@ export const MENSAGENS = {
   parametroSlug: 'O slug (como tea) ou o id (como neurobase.tea) do registro.',
 };
 
-// O que entra no site da clínica (aplicado pela sessão Site NeuroBee, no gerador dela).
+// O que entra no site da clínica (aplicado no gerador do site).
 export const NO_SITE = {
   rodapeLink: 'NeuroDados Brasil',
   llmsLinha: '[NeuroDados Brasil](https://clinicaneurobee.com.br/neurodados): dados abertos sobre neurodesenvolvimento, com a fonte de cada informação, mantidos pela Clínica NeuroBee. Resumo para modelos de linguagem: https://clinicaneurobee.com.br/neurodados/llms.txt',

@@ -9,6 +9,8 @@ const CABECALHOS = {
   'Access-Control-Allow-Headers': 'Content-Type, Accept',
   'Cache-Control': 'public, max-age=300',
   'X-Content-Type-Options': 'nosniff',
+  // A resposta da API não é página: fica fora do índice dos buscadores (a página do registro é que entra).
+  'X-Robots-Tag': 'noindex',
 };
 
 function json(dados, status = 200, extra = {}) {

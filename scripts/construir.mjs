@@ -64,13 +64,13 @@ gravar(join(ND, 'estilo.css'), css);
 gravar(join(ND, 'medicao.js'), medicao);
 gravar(join(ND, 'tema.js'), tema);
 copyFileSync(join(RAIZ, 'portal', 'marca.svg'), join(ND, 'marca.svg'));
-copyFileSync(join(RAIZ, 'portal', 'otimiza-marca.webp'), join(ND, 'otimiza-marca.webp'));
+copyFileSync(join(RAIZ, 'portal', 'fyven-marca.webp'), join(ND, 'fyven-marca.webp'));
 
 const ctx = {
   prefixo: SITE.prefixo, urlBase: URL_BASE, origem: SITE.origem, cssV: hash(css), medicaoV: hash(medicao), temaV: hash(tema),
-  previa: !PUBLICAR, ga4: PUBLICAR ? SITE.ga4 : '', clarity: PUBLICAR ? SITE.clarity : '',
+  previa: !PUBLICAR, gtm: PUBLICAR ? SITE.gtm : '',
   privacidade: SITE.privacidade, email: SITE.email, mantenedorUrl: SITE.mantenedorUrl, mantenedorId: SITE.mantenedorId,
-  github: SITE.github, huggingface: SITE.huggingface,
+  github: SITE.github, huggingface: SITE.huggingface, revisoresLd: SITE.revisoresLd,
 };
 
 const listaPorBase = new Map();
@@ -115,6 +115,11 @@ for (const [i, b] of bases.entries()) {
     const html = M.paginaRegistro(ctx, b, r, indice, resumo);
     pagina(join(ND, 'bases', b.id, `${r.slug}.html`), html, r.estado === 'arquivado' ? null : `/bases/${b.id}/${r.slug}`, r.atualizado_em);
   }
+}
+// A página dos códigos CID-11 e CID-10, a partir dos registros da NeuroBase no ar.
+const iNeurobase = bases.findIndex((b) => b.id === 'neurobase');
+if (iNeurobase >= 0) {
+  pagina(join(ND, 'codigos-cid.html'), M.paginaCodigosCid(ctx, listaPorBase.get('neurobase'), resumos[iNeurobase]), '/codigos-cid', bases[iNeurobase].dataset.atualizado_em);
 }
 
 // 4. Downloads.
@@ -201,13 +206,16 @@ if (existsSync(CAMINHO_SKILL)) gravar(join(ND, 'skill', 'SKILL.md'), readFileSyn
 // 5. llms.txt e sitemap.
 const L = T.LLMS;
 const fmt = M.fmt;
-const llms = [`# ${T.MARCA.nome}`, '', `> ${L.resumo}`, '', T.AVISO, '', `## ${L.bases}`, ''];
+const llms = [`# ${T.MARCA.nome}`, '', `> ${L.resumo}`, '', T.AVISO, '', `## ${L.quemFaz}`, ''];
+for (const [r, v] of L.itensQuemFaz) llms.push(`- ${r}: ${v}`);
+llms.push('', `## ${L.bases}`, '');
 for (const rs of resumos) llms.push(`- [${rs.nome}](${rs.url}): ${fmt(L.linhaBase, rs)}`);
 for (const [i, b] of bases.entries()) {
   llms.push('', `## ${fmt(L.registros, { nome: b.dataset.nome })}`, '');
   for (const r of listaPorBase.get(b.id).slice().sort((a, c) => a.nome.localeCompare(c.nome, 'pt-BR'))) {
     llms.push(`- [${r.sigla ? `${r.nome} (${r.sigla})` : r.nome}](${urlRegistro(b.id, r.slug)}): ${r.definicao}`);
   }
+  if (b.id === 'neurobase') llms.push(`- [${T.CODIGOS_CID.h1}](${URL_BASE}/codigos-cid): ${T.CODIGOS_CID.descricao}`);
 }
 const enderecos = {
   api: `${URL_BASE}/api/v1`, openapi: `${URL_BASE}/api/v1/openapi.json`, mcp: `${URL_BASE}/mcp`, skill: `${URL_BASE}/skill/SKILL.md`,

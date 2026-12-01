@@ -59,10 +59,35 @@ function cabecalhos(arquivo, url) {
     h.set('Cache-Control', 'public, max-age=3600');
     h.set('Access-Control-Allow-Origin', '*');
   }
+  // Arquivos de dados, schemas e a Skill não são páginas: ficam fora do índice dos buscadores.
+  if (/\/(dados|schemas|skill)\//.test(arquivo)) h.set('X-Robots-Tag', 'noindex');
   if (ext === '.csv' || ext === '.jsonl') {
     h.set('Content-Disposition', `inline; filename="${arquivo.split('/').pop()}"`);
   }
   return h;
+}
+
+// Endereço que não existe, mas tem conserto: respostas de IA costumam colar a
+// pontuação da frase no link ("/m-chat):", "/satepsi.") e, às vezes, tirar o
+// "/bases/" do caminho. Só redireciona para uma página que existe.
+const PONTUACAO_NO_FIM = /(?:[.,;:!?)\]}>'"*_`]|%2[29]|%22|%27|%5[dD]|%7[dD]|%3[bB]|%3[aA])+$/;
+const BASES = new Set(DADOS.bases.map((b) => (typeof b === 'string' ? b : b.id)));
+
+function candidatos(caminho) {
+  const lista = [];
+  const semPontuacao = caminho.replace(PONTUACAO_NO_FIM, '');
+  for (const c of new Set([caminho, semPontuacao])) {
+    if (c !== caminho) lista.push(c);
+    const partes = c.slice(P.length + 1).split('/');
+    if (partes.length >= 1 && partes.length <= 2 && BASES.has(partes[0])) lista.push(P + '/bases/' + partes.join('/'));
+  }
+  return [...new Set(lista)].filter((c) => c.length > P.length && c !== caminho);
+}
+
+async function existe(env, origem, caminho) {
+  const arquivo = caminho === P ? P + '.html' : (extensao(caminho) ? caminho : caminho + '.html');
+  const r = await env.ASSETS.fetch(new Request(origem + arquivo, { method: 'HEAD' }));
+  return r.status === 200;
 }
 
 export default {
@@ -88,6 +113,9 @@ export default {
     let status = resposta.status;
     let servido = arquivo;
     if (status === 404) {
+      for (const c of candidatos(caminho)) {
+        if (await existe(env, url.origin, c)) return Response.redirect(url.origin + c + url.search, 301);
+      }
       resposta = await env.ASSETS.fetch(new Request(url.origin + P + '/404.html', { method: request.method }));
       status = 404;
       servido = P + '/404.html';

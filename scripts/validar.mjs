@@ -116,7 +116,12 @@ for (const b of bases) {
       // O que é literal da fonte (trecho de lei, título de documento, título
       // oficial da classificação) fica como está na fonte: só a regra da marca vale.
       const literal = /\.fontes\[\d+\]\.(?:trecho|titulo|autor|referencia)$|\.classificacoes\[\d+\]\.titulo$|\.publicacao\.(?:titulo_original|veiculo|autores\[\d+\])$|\.instrumento\.nome_original$/.test(c);
-      const erros = errosDeTexto(t, { registro: true }).filter((e) => !literal || e.startsWith('nome da clínica'));
+      // A assinatura da revisão (quem revisou, o conselho e o registro, e a linha do histórico
+      // "Revisão de ...") é o único lugar do registro em que o nome da profissional entra.
+      const assinatura = /\.revisao\.revisores\[\d+\]\.(?:nome|conselho|registro)$/.test(c) || (/\.historico\[\d+\]\.mudanca$/.test(c) && /^Revisão de /.test(t));
+      const erros = errosDeTexto(t, { registro: true })
+        .filter((e) => !literal || e.startsWith('nome da clínica'))
+        .filter((e) => !assinatura || !e.startsWith('nome da clínica'));
       for (const e of erros) erro(local, `${e} em ${c}`);
     }
   }

@@ -1,0 +1,147 @@
+{
+  "$schema": "../../../schemas/avaliabase.schema.json",
+  "id": "avaliabase.wcst",
+  "slug": "wcst",
+  "base": "avaliabase",
+  "nome": "Teste Wisconsin de Classificação de Cartas",
+  "sigla": "WCST",
+  "categoria": "instrumento",
+  "instrumento": {
+    "construtos": [
+      "Processos neuropsicológicos",
+      "Processos perceptivos/cognitivos"
+    ],
+    "faixa_etaria": {
+      "de_meses": 72,
+      "ate_meses": 1079,
+      "descricao": "De 6 a 89 anos"
+    },
+    "uso": "privativo_do_psicologo",
+    "satepsi": {
+      "situacao": "favoravel",
+      "normas_validas_ate": "2033-12-07",
+      "consultado_em": "2026-11-29",
+      "fonte": "f1"
+    }
+  },
+  "definicao": "O WCST, Teste Wisconsin de Classificação de Cartas, é um teste psicológico de processos neuropsicológicos para pessoas de 6 a 89 anos, de aplicação individual e de uso privativo da psicóloga e do psicólogo. No Brasil, tem parecer favorável no SATEPSI, o sistema do Conselho Federal de Psicologia que avalia os testes.",
+  "afirmacoes": [
+    {
+      "texto": "Na consulta de 29 de novembro de 2026, o Teste Wisconsin de Classificação de Cartas (WCST) estava na lista de testes favoráveis do SATEPSI, com os construtos processos neuropsicológicos e processos perceptivos/cognitivos e o público-alvo de 6 a 89 anos. A amostra de normatização também vai de 6 a 89 anos.",
+      "fontes": [
+        "f1"
+      ]
+    },
+    {
+      "texto": "O parecer favorável cobre a aplicação individual e não informatizada, com correção não informatizada. A aplicação on-line remota não está entre as modalidades aprovadas, e o CFP orienta usar cada teste só na modalidade de aplicação que tem parecer favorável.",
+      "fontes": [
+        "f1",
+        "f3"
+      ]
+    },
+    {
+      "texto": "O teste foi aprovado em 7 de dezembro de 2018. O prazo dos estudos de normatização vai até 7 de dezembro de 2033, e o dos estudos de validade, até 7 de dezembro de 2038.",
+      "fontes": [
+        "f1"
+      ]
+    },
+    {
+      "texto": "Na ficha do SATEPSI, os autores são Bruna Gomes Mônego, Clarissa Marceli Trentini, Irani Iracema de Lima Argimon, José Humberto da Silva Filho, Larissa Leite Barboza, Maisa dos Santos Rigoni e Margareth da Silva Oliveira, e a editora é a Hogrefe CETEPP (Centro Editor de Testes e Pesquisas em Psicologia).",
+      "fontes": [
+        "f1"
+      ]
+    },
+    {
+      "texto": "Duas versões anteriores, publicadas pela Casapsi Livraria e Editora, estão na lista de testes desfavoráveis, com os estudos de normatização vencidos: o Teste Wisconsin de Classificação de Cartas, desde 31 de dezembro de 2022, e a versão para idosos, desde 19 de março de 2025.",
+      "fontes": [
+        "f4"
+      ]
+    },
+    {
+      "texto": "O uso profissional de testes psicológicos é privativo da psicóloga e do psicólogo, e cabe a quem avalia decidir quais métodos, técnicas e instrumentos usar em cada avaliação.",
+      "fontes": [
+        "f2"
+      ]
+    }
+  ],
+  "relacionados": [
+    {
+      "id": "avaliabase.satepsi",
+      "tipo": "relacionado"
+    },
+    {
+      "id": "avaliabase.avaliacao-neuropsicologica",
+      "tipo": "relacionado"
+    },
+    {
+      "id": "neurobase.funcoes-executivas",
+      "tipo": "relacionado"
+    }
+  ],
+  "limitacoes": [
+    "A situação no SATEPSI pode mudar com o tempo. Confira a lista do Conselho Federal de Psicologia na data do uso.",
+    "O parecer favorável atesta requisitos técnicos mínimos do teste. Ele não diz se o teste serve para uma pessoa ou para uma pergunta específica.",
+    "Os dados vêm da ficha do teste no SATEPSI, lida em 29 de novembro de 2026. O registro não descreve o conteúdo do teste."
+  ],
+  "fontes": [
+    {
+      "id": "f1",
+      "tipo": "site_institucional",
+      "titulo": "SATEPSI: Testes Favoráveis (resultado da busca)",
+      "autor": "Conselho Federal de Psicologia (CFP)",
+      "ano": 2026,
+      "url": "https://satepsi.cfp.org.br/testesFavoraveis.cfm",
+      "referencia": "ficha do Teste Wisconsin de Classificação de Cartas (WCST) na lista; busca sem filtro feita em 29/11/2026",
+      "consultado_em": "2026-11-29"
+    },
+    {
+      "id": "f2",
+      "tipo": "norma",
+      "titulo": "Resolução CFP nº 31, de 15 de dezembro de 2022: estabelece diretrizes para a realização de Avaliação Psicológica no exercício profissional da psicóloga e do psicólogo, regulamenta o Sistema de Avaliação de Testes Psicológicos (SATEPSI) e revoga a Resolução CFP nº 09/2018",
+      "autor": "Conselho Federal de Psicologia (CFP)",
+      "ano": 2022,
+      "url": "https://www.in.gov.br/en/web/dou/-/resolucao-n-31-de-15-de-dezembro-de-2022-451168039",
+      "referencia": "arts. 5º e 8º; DOU de 16/12/2022, seção 1, p. 223",
+      "trecho": "Art. 8º O uso profissional dos testes psicológicos é privativo da psicóloga e do psicólogo, conforme estabelece o art. 13, da Lei 4.119, de 27 de agosto de 1962.",
+      "consultado_em": "2026-11-08"
+    },
+    {
+      "id": "f3",
+      "tipo": "documento_oficial",
+      "titulo": "Nota Pública: orientações sobre o uso de testes psicológicos em diferentes modalidades de aplicação",
+      "autor": "Conselho Federal de Psicologia (CFP), Comissão Consultiva em Avaliação Psicológica (CCAP)",
+      "ano": 2026,
+      "url": "https://site.cfp.org.br/wp-content/uploads/2026/10/SEI_3109216_Nota_Publica-1.pdf",
+      "referencia": "documento SEI 3109216, processo 576600003.000277/2026-21, assinado em 30/09/2026",
+      "trecho": "A simples disponibilização de um teste em uma plataforma digital ou a existência de uma versão informatizada não autoriza, por si só, sua aplicação online (remota).",
+      "consultado_em": "2026-11-08"
+    },
+    {
+      "id": "f4",
+      "tipo": "site_institucional",
+      "titulo": "SATEPSI: Testes Desfavoráveis (resultado da busca)",
+      "autor": "Conselho Federal de Psicologia (CFP)",
+      "ano": 2026,
+      "url": "https://satepsi.cfp.org.br/testesDesfavoraveis.cfm",
+      "referencia": "fichas do Teste Wisconsin de Classificação de Cartas e da versão para idosos na lista; busca sem filtro feita em 29/11/2026",
+      "trecho": "Desfavorável desde 31/12/2022 - estudos de normatização vencidos",
+      "consultado_em": "2026-11-29"
+    }
+  ],
+  "estado": "publicado",
+  "revisao": {
+    "situacao": "conferido_nas_fontes",
+    "conferido_em": "2026-11-29",
+    "revisores": []
+  },
+  "versao": "1.0",
+  "criado_em": "2026-11-29",
+  "atualizado_em": "2026-11-29",
+  "historico": [
+    {
+      "versao": "1.0",
+      "data": "2026-11-29",
+      "mudanca": "Primeira versão."
+    }
+  ]
+}

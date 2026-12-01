@@ -21,9 +21,14 @@ export const SITE = {
   // Onde o NeuroDados também está: o código e as versões, e os dados para ciência de dados e IA.
   github: 'https://github.com/neurodados/neurodados',
   huggingface: 'https://huggingface.co/neurodados',
-  // Os mesmos do site da clínica (decisão D7 de 8/11/2026). Só entram na montagem --publicar.
-  ga4: 'G-77EPG3EWRK',
-  clarity: 'zamdf6a4tu',
+  // O container exclusivo do domínio da clínica (regra canônica de 24/11/2026), com o GA4
+  // G-77EPG3EWRK e o Clarity zamdf6a4tu dentro (antes, a decisão D7 de 8/11/2026 os ligava
+  // direto). Só entra na montagem --publicar.
+  gtm: 'GTM-53KHZW5R',
+  // Quem revisa registros e já tem nó no site da clínica: o reviewedBy aponta para o mesmo @id.
+  revisoresLd: {
+    'CRP 05/79764': { id: 'https://clinicaneurobee.com.br/#jessica', url: 'https://clinicaneurobee.com.br/jessica-costa' },
+  },
 };
 export const URL_BASE = SITE.origem + SITE.prefixo;
 

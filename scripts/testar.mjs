@@ -47,6 +47,32 @@ r = await pedir(P + '/sobre/');
 conferir(r.status === 301 && r.headers.get('location') === ORIGEM + P + '/sobre', '/sobre/ vai para /sobre');
 r = await pedir(P + '/nao-existe');
 conferir(r.status === 404 && (await r.text()).includes('Página não encontrada'), '404 com a página própria');
+for (const [errado, certo] of [
+  ['/bases/avaliabase/m-chat):', '/bases/avaliabase/m-chat'],
+  ['/bases/avaliabase/satepsi.', '/bases/avaliabase/satepsi'],
+  ['/bases/neurobase.', '/bases/neurobase'],
+  ['/bases/neurodireitos/lei-12764-2012%29', '/bases/neurodireitos/lei-12764-2012'],
+  ['/neurodireitos', '/bases/neurodireitos'],
+  ['/neurodireitos/lei-12764-2012', '/bases/neurodireitos/lei-12764-2012'],
+  ['/neurodireitos/lei-12764-2012).', '/bases/neurodireitos/lei-12764-2012'],
+]) {
+  r = await pedir(P + errado);
+  conferir(r.status === 301 && r.headers.get('location') === ORIGEM + P + certo, `${errado} vai para ${certo}`);
+}
+r = await pedir(P + '/bases/null');
+conferir(r.status === 404, 'endereço sem conserto segue no 404');
+r = await pedir(P + '/bases/avaliabase/nao-existe.');
+conferir(r.status === 404, 'pontuação num endereço que não existe segue no 404');
+r = await pedir(P + '/api/v1/neurobase/tdah');
+conferir(r.headers.get('x-robots-tag') === 'noindex', 'API: fora do índice dos buscadores');
+for (const a of ['/dados/neurobase.json', '/dados/neurobase.csv', '/schemas/neurobase.schema.json', '/skill/SKILL.md']) {
+  r = await pedir(P + a);
+  conferir(r.status === 200 && r.headers.get('x-robots-tag') === 'noindex', `${a} fora do índice dos buscadores`);
+}
+r = await pedir(P + '/bases/neurobase/tdah');
+conferir(r.status === 200 && !r.headers.get('x-robots-tag'), 'página do registro segue no índice');
+r = await pedir(P + '/llms.txt');
+conferir(r.status === 200 && !r.headers.get('x-robots-tag'), 'llms.txt segue sem noindex');
 r = await pedir('/neurodadosx');
 conferir(r.headers.get('x-origem') === 'site', '/neurodadosx segue para o site');
 r = await pedir('/contato');

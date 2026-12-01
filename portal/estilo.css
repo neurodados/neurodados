@@ -199,6 +199,8 @@ body {
 img, svg { display: block; max-width: 100%; height: auto; }
 h1, h2, h3, h4 { color: var(--titulo); font-weight: 600; line-height: 1.18; text-wrap: balance; }
 h1 { font-size: var(--passo-4); letter-spacing: -0.02em; }
+/* Palavra longa ("neurodesenvolvimento") não passa da tela no celular. */
+h1 { overflow-wrap: break-word; hyphens: auto; }
 h2 { font-size: var(--passo-3); letter-spacing: -0.015em; }
 h3 { font-size: var(--passo-2); }
 p { text-wrap: pretty; }
@@ -511,6 +513,9 @@ a.selo:hover { color: var(--selo-texto); text-decoration: underline; }
 .id { font-family: var(--fonte-codigo); font-size: 0.82rem; color: var(--texto-suave); overflow-wrap: anywhere; }
 .cabecalho-artigo .id { margin-top: 0.5rem; }
 .nota { font-size: var(--passo--1); color: var(--texto-suave); }
+/* A ponte para a página da clínica do mesmo tema, depois dos pontos principais. */
+.ponte { margin-block: 1.25rem; padding: 0.75rem 1rem; border-left: 3px solid var(--borda-destaque); background: var(--fundo-alt); border-radius: 0 0.5rem 0.5rem 0; }
+.ponte a { font-weight: 600; }
 
 /* ---- faixas ---- */
 .secao { padding-block: var(--secao); }
@@ -634,6 +639,15 @@ a.selo:hover { color: var(--selo-texto); text-decoration: underline; }
 .btn-primario::after { content: '\2192'; font-size: 1.05em; line-height: 1; transition: transform var(--transicao); }
 .btn-primario:hover::after { transform: translateX(5px); }
 .btn-pequeno { padding: 0.7em 1.3em; font-size: var(--passo--1); }
+.btn-contorno { background: transparent; color: var(--link); border-color: var(--botao); box-shadow: none; }
+.btn-contorno:hover { background: var(--botao); border-color: var(--botao); color: var(--botao-texto); }
+
+/* ---- quadro "Quem faz o NeuroDados", no fim de todas as páginas ---- */
+.quem-faz h2 { margin-bottom: var(--gap); }
+.quem-faz__papel { margin: 0 0 var(--gap-xs); font-size: var(--passo--1); font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--destaque); }
+.quem-faz .cartao p.quem-faz__papel { margin-top: 0; color: var(--destaque); }
+.quem-faz__cartao h3 { margin-bottom: var(--gap-xs); }
+.quem-faz__nota { margin-top: var(--gap); max-width: var(--largura-texto); font-size: var(--passo--1); color: var(--texto-suave); }
 .links-seta { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
 .links-seta a {
   font-weight: 700;
@@ -784,6 +798,8 @@ sup.ref a { text-decoration: none; font-weight: 700; padding: 0 0.1rem; color: v
 .tabela-normas td:first-child { min-width: 8.5rem; font-weight: 600; color: var(--titulo); }
 .tabela-normas th:last-child,
 .tabela-normas td:last-child { width: 1%; white-space: nowrap; }
+/* A tabela dos códigos CID: o código não quebra; no celular, cada linha vira um bloco. */
+.tabela-cid td:first-child { width: 1%; white-space: nowrap; }
 
 /* ---- rodapé: marrom no claro e preto no escuro, como o da NeuroBee ---- */
 .rodape {
@@ -843,23 +859,29 @@ sup.ref a { text-decoration: none; font-weight: 700; padding: 0 0.1rem; color: v
   padding-top: var(--gap-sm);
   border-top: 1px solid rgb(255 255 255 / 12%);
 }
-.rodape__credito a {
+/* Selo "Desenvolvido pela Fyven" desde 24/11/2026 (pai §8, linha de 2026-11-24 da Fyven): a pilula do modelo canonico de 23/11, com a cor da Fyven.
+   As cores sao do selo, nao do site: nao trocar para combinar com o rodape. */
+.rodape .rodape__credito a {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
   padding: 0.5rem 1rem;
-  border: 1px solid rgb(255 255 255 / 12%);
+  border: 1px solid rgb(255 255 255 / 14%);
   border-radius: 999px;
-  background: rgb(255 255 255 / 5%);
+  background: #0d0a26;
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
 }
 .rodape .rodape__credito a:hover {
-  border-color: rgb(241 151 1 / 45%);
-  background: rgb(241 151 1 / 12%);
+  border-color: rgb(163 150 255 / 50%);
+  background: #17123a;
+  color: inherit;
   text-decoration: none;
 }
-.rodape__credito img { width: 22px; height: 22px; }
-.rodape__credito span { color: #cdbfa8; }
-.rodape__credito strong { color: #f19701; font-size: var(--passo-0); font-weight: 700; letter-spacing: -0.01em; }
+.rodape__credito img { width: 22px; height: auto; display: block; }
+.rodape__credito span { color: #a9a4c9; font-size: 0.82rem; }
+.rodape__credito strong { color: #a396ff; font-size: 0.9rem; font-weight: 700; letter-spacing: 0.01em; }
 
 @media (max-width: 640px) {
   .tabela th,
@@ -871,4 +893,9 @@ sup.ref a { text-decoration: none; font-weight: 700; padding: 0 0.1rem; color: v
   .tabela-normas tr:last-child { border-bottom: 0; }
   .tabela-normas td { display: block; border: 0; padding: 0.15rem 0; width: auto; white-space: normal; }
   .tabela-normas td:not(:first-child)::before { content: attr(data-rotulo) ": "; font-weight: 600; color: var(--titulo); }
+  .tabela-cid thead { display: none; }
+  .tabela-cid tr { display: block; border-bottom: 1px solid var(--linha); padding: 0.6rem 0.8rem; }
+  .tabela-cid tr:last-child { border-bottom: 0; }
+  .tabela-cid td { display: block; border: 0; padding: 0.15rem 0; width: auto; white-space: normal; }
+  .tabela-cid td:not(:first-child)::before { content: attr(data-rotulo) ": "; font-weight: 600; color: var(--titulo); }
 }

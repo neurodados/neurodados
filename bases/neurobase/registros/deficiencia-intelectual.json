@@ -220,13 +220,20 @@
   ],
   "estado": "publicado",
   "revisao": {
-    "situacao": "conferido_nas_fontes",
+    "situacao": "revisado",
     "conferido_em": "2026-11-08",
-    "revisores": []
+    "revisores": [
+      {
+        "nome": "Jessica Costa",
+        "conselho": "CRP",
+        "registro": "05/79764",
+        "data": "2026-11"
+      }
+    ]
   },
-  "versao": "1.2",
+  "versao": "1.3",
   "criado_em": "2026-11-08",
-  "atualizado_em": "2026-11-09",
+  "atualizado_em": "2026-11-29",
   "historico": [
     {
       "versao": "1.0",
@@ -242,6 +249,11 @@
       "versao": "1.2",
       "data": "2026-11-09",
       "mudanca": "Ligações com registros novos da NeuroBase."
+    },
+    {
+      "versao": "1.3",
+      "data": "2026-11-29",
+      "mudanca": "Revisão de Jessica Costa, psicóloga (CRP 05/79764)."
     }
   ]
 }

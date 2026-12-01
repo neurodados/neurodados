@@ -1,0 +1,142 @@
+{
+  "$schema": "../../../schemas/avaliabase.schema.json",
+  "id": "avaliabase.srs-2",
+  "slug": "srs-2",
+  "base": "avaliabase",
+  "nome": "Social Responsiveness Scale, Second Edition",
+  "sigla": "SRS-2",
+  "categoria": "instrumento",
+  "instrumento": {
+    "construtos": [
+      "Sinais associados ao transtorno do espectro autista"
+    ],
+    "uso": "privativo_do_psicologo",
+    "satepsi": {
+      "situacao": "nao_consta",
+      "consultado_em": "2026-11-29",
+      "fonte": "f1"
+    }
+  },
+  "definicao": "O SRS-2 é a 2ª edição da Social Responsiveness Scale, uma escala estudada na literatura científica internacional como instrumento de rastreio de sinais do transtorno do espectro autista. Na consulta de 29 de novembro de 2026, ele não aparecia em nenhuma das quatro listas do SATEPSI, o sistema do Conselho Federal de Psicologia que avalia os testes.",
+  "afirmacoes": [
+    {
+      "texto": "Na consulta de 29 de novembro de 2026, o SRS-2 não aparecia na lista de testes favoráveis, na de desfavoráveis, na de não avaliados nem na de instrumentos não privativos do SATEPSI.",
+      "fontes": [
+        "f1",
+        "f2",
+        "f3",
+        "f4"
+      ]
+    },
+    {
+      "texto": "Segundo as perguntas frequentes do SATEPSI, os testes que não foram analisados pelo CFP não estão aprovados e não podem ser usados para fins profissionais. Quando um teste não está na lista, o CFP sugere procurar o Conselho Regional de Psicologia para pedir que ele seja enviado à análise.",
+      "fontes": [
+        "f5"
+      ]
+    },
+    {
+      "texto": "A literatura científica internacional estuda o SRS-2, por exemplo num estudo de 2020 com 40 crianças de 6 a 11 anos com síndrome de Down, que descreve a Social Responsiveness Scale como um instrumento comum de rastreio de risco para o transtorno do espectro autista.",
+      "fontes": [
+        "f6"
+      ]
+    }
+  ],
+  "relacionados": [
+    {
+      "id": "neurobase.tea",
+      "tipo": "relacionado"
+    },
+    {
+      "id": "avaliabase.satepsi",
+      "tipo": "relacionado"
+    },
+    {
+      "id": "avaliabase.m-chat",
+      "tipo": "relacionado"
+    }
+  ],
+  "limitacoes": [
+    "Nesta base, \"não consta\" quer dizer só que o SRS-2 não apareceu nas listas do SATEPSI na data da consulta. A situação pode mudar, e a lista do Conselho Federal de Psicologia deve ser conferida na data do uso.",
+    "O registro não descreve o conteúdo do instrumento, as normas nem os estudos feitos com ele."
+  ],
+  "fontes": [
+    {
+      "id": "f1",
+      "tipo": "site_institucional",
+      "titulo": "SATEPSI: Testes Favoráveis (resultado da busca)",
+      "autor": "Conselho Federal de Psicologia (CFP)",
+      "ano": 2026,
+      "url": "https://satepsi.cfp.org.br/testesFavoraveis.cfm",
+      "referencia": "busca sem filtro feita em 29/11/2026, que traz todos os testes favoráveis; o SRS-2 não aparece",
+      "consultado_em": "2026-11-29"
+    },
+    {
+      "id": "f2",
+      "tipo": "site_institucional",
+      "titulo": "SATEPSI: Testes Desfavoráveis (resultado da busca)",
+      "autor": "Conselho Federal de Psicologia (CFP)",
+      "ano": 2026,
+      "url": "https://satepsi.cfp.org.br/testesDesfavoraveis.cfm",
+      "referencia": "busca sem filtro feita em 29/11/2026; o SRS-2 não aparece",
+      "consultado_em": "2026-11-29"
+    },
+    {
+      "id": "f3",
+      "tipo": "site_institucional",
+      "titulo": "SATEPSI: Testes Não Avaliados (resultado da busca)",
+      "autor": "Conselho Federal de Psicologia (CFP)",
+      "ano": 2026,
+      "url": "https://satepsi.cfp.org.br/testesNaoAvaliados.cfm",
+      "referencia": "busca sem filtro feita em 29/11/2026; o SRS-2 não aparece",
+      "consultado_em": "2026-11-29"
+    },
+    {
+      "id": "f4",
+      "tipo": "site_institucional",
+      "titulo": "SATEPSI: Instrumentos Não Privativos (resultado da busca)",
+      "autor": "Conselho Federal de Psicologia (CFP)",
+      "ano": 2026,
+      "url": "https://satepsi.cfp.org.br/testesNaoPrivativos.cfm",
+      "referencia": "busca sem filtro feita em 29/11/2026; o SRS-2 não aparece",
+      "consultado_em": "2026-11-29"
+    },
+    {
+      "id": "f5",
+      "tipo": "site_institucional",
+      "titulo": "SATEPSI: Perguntas Frequentes",
+      "autor": "Conselho Federal de Psicologia (CFP)",
+      "ano": 2026,
+      "url": "https://satepsi.cfp.org.br/faq.cfm",
+      "referencia": "pergunta \"O que fazer quando um teste não está na lista do SATEPSI?\"",
+      "trecho": "os testes que não foram analisados pelo CFP não estão aprovados e, por isso, não podem ser utilizados para fins profissionais.",
+      "consultado_em": "2026-11-09"
+    },
+    {
+      "id": "f6",
+      "tipo": "artigo_revisado_por_pares",
+      "titulo": "The Social Responsiveness Scale (SRS-2) in school-age children with Down syndrome at low risk for autism spectrum disorder",
+      "autor": "Marie Moore Channell",
+      "ano": 2020,
+      "url": "https://doi.org/10.1177/2396941520962406",
+      "doi": "10.1177/2396941520962406",
+      "referencia": "Autism & Developmental Language Impairments, v. 5; resumo; título e metadados conferidos no Crossref",
+      "consultado_em": "2026-11-29"
+    }
+  ],
+  "estado": "publicado",
+  "revisao": {
+    "situacao": "conferido_nas_fontes",
+    "conferido_em": "2026-11-29",
+    "revisores": []
+  },
+  "versao": "1.0",
+  "criado_em": "2026-11-29",
+  "atualizado_em": "2026-11-29",
+  "historico": [
+    {
+      "versao": "1.0",
+      "data": "2026-11-29",
+      "mudanca": "Primeira versão."
+    }
+  ]
+}

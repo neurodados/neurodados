@@ -1,0 +1,94 @@
+{
+  "$schema": "../../../schemas/avaliabase.schema.json",
+  "id": "avaliabase.figuras-complexas-de-rey",
+  "slug": "figuras-complexas-de-rey",
+  "base": "avaliabase",
+  "nome": "Figuras Complexas de Rey",
+  "categoria": "instrumento",
+  "instrumento": {
+    "construtos": [
+      "Cópia e reprodução de memória de figuras geométricas complexas"
+    ],
+    "uso": "privativo_do_psicologo",
+    "satepsi": {
+      "situacao": "desfavoravel",
+      "consultado_em": "2026-11-29",
+      "fonte": "f1"
+    }
+  },
+  "definicao": "As Figuras Complexas de Rey são um teste de cópia e de reprodução de memória de figuras geométricas complexas. No Brasil, as duas versões que constam no SATEPSI, o sistema do Conselho Federal de Psicologia que avalia os testes, estão na lista de testes desfavoráveis.",
+  "afirmacoes": [
+    {
+      "texto": "Na consulta de 29 de novembro de 2026, as Figuras Complexas de Rey estavam na lista de testes desfavoráveis do SATEPSI desde 19 de março de 2025, com os estudos de normatização vencidos. Na ficha, as autoras são Maisa dos Santos Rigoni e Margareth da Silva Oliveira, a editora é a Casapsi Livraria e Editora e a data da plenária é 19 de março de 2010.",
+      "fontes": [
+        "f1"
+      ]
+    },
+    {
+      "texto": "Na mesma lista está a versão \"Figuras Complexas de Rey: teste de cópia e de reprodução de memória de figuras geométricas complexas\", de André Rey e Margareth da Silva Oliveira, com data da plenária de 18 de outubro de 2003.",
+      "fontes": [
+        "f1"
+      ]
+    },
+    {
+      "texto": "Testes desfavoráveis são os que o CFP avaliou, mas que não atenderam aos requisitos mínimos obrigatórios ou não apresentaram novos estudos de normatização ou de validade no prazo da Resolução CFP nº 31/2022. Para o CFP, usar um teste desfavorável na atividade profissional do psicólogo é falta ética.",
+      "fontes": [
+        "f1",
+        "f2"
+      ]
+    }
+  ],
+  "relacionados": [
+    {
+      "id": "avaliabase.satepsi",
+      "tipo": "relacionado"
+    },
+    {
+      "id": "avaliabase.ravlt",
+      "tipo": "relacionado"
+    }
+  ],
+  "limitacoes": [
+    "A situação no SATEPSI pode mudar com o tempo. Confira a lista do Conselho Federal de Psicologia na data do uso.",
+    "O registro não descreve o conteúdo do instrumento, as normas nem os estudos feitos com ele."
+  ],
+  "fontes": [
+    {
+      "id": "f1",
+      "tipo": "site_institucional",
+      "titulo": "SATEPSI: Testes Desfavoráveis (resultado da busca)",
+      "autor": "Conselho Federal de Psicologia (CFP)",
+      "ano": 2026,
+      "url": "https://satepsi.cfp.org.br/testesDesfavoraveis.cfm",
+      "referencia": "texto de apresentação da lista e fichas das duas versões das Figuras Complexas de Rey; busca sem filtro feita em 29/11/2026",
+      "trecho": "Testes Psicológicos Desfavoráveis: são aqueles avaliados pelo CFP, mas que não atenderam os requisitos mínimos obrigatórios e/ou não apresentaram novos estudos de normatização e/ou validade no prazo estipulado pela Resolução CFP nº 31/2022. É considerada falta ética o uso de testes desfavoráveis na atividade profissional do psicólogo.",
+      "consultado_em": "2026-11-29"
+    },
+    {
+      "id": "f2",
+      "tipo": "norma",
+      "titulo": "Resolução CFP nº 31, de 15 de dezembro de 2022: estabelece diretrizes para a realização de Avaliação Psicológica no exercício profissional da psicóloga e do psicólogo, regulamenta o Sistema de Avaliação de Testes Psicológicos (SATEPSI) e revoga a Resolução CFP nº 09/2018",
+      "autor": "Conselho Federal de Psicologia (CFP)",
+      "ano": 2022,
+      "url": "https://www.in.gov.br/en/web/dou/-/resolucao-n-31-de-15-de-dezembro-de-2022-451168039",
+      "referencia": "art. 12; DOU de 16/12/2022, seção 1, p. 223",
+      "consultado_em": "2026-11-08"
+    }
+  ],
+  "estado": "publicado",
+  "revisao": {
+    "situacao": "conferido_nas_fontes",
+    "conferido_em": "2026-11-29",
+    "revisores": []
+  },
+  "versao": "1.0",
+  "criado_em": "2026-11-29",
+  "atualizado_em": "2026-11-29",
+  "historico": [
+    {
+      "versao": "1.0",
+      "data": "2026-11-29",
+      "mudanca": "Primeira versão."
+    }
+  ]
+}

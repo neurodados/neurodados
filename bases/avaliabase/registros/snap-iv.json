@@ -1,0 +1,116 @@
+{
+  "$schema": "../../../schemas/avaliabase.schema.json",
+  "id": "avaliabase.snap-iv",
+  "slug": "snap-iv",
+  "base": "avaliabase",
+  "nome": "SNAP-IV",
+  "nomes_alternativos": [
+    "MTA-SNAP-IV"
+  ],
+  "categoria": "instrumento",
+  "instrumento": {
+    "construtos": [
+      "Sintomas de TDAH e de transtorno desafiador e de oposição"
+    ],
+    "faixa_etaria": {
+      "descricao": "Crianças e adolescentes"
+    },
+    "uso": "privativo_do_psicologo",
+    "satepsi": {
+      "situacao": "nao_avaliado",
+      "consultado_em": "2026-11-29",
+      "fonte": "f1"
+    }
+  },
+  "definicao": "O SNAP-IV é um questionário de avaliação de sintomas do transtorno do déficit de atenção com hiperatividade (TDAH) e do transtorno desafiador e de oposição em crianças e adolescentes, que pode ser preenchido por pais ou professores. No Brasil, está na lista de testes não avaliados do SATEPSI: foi reconhecido como teste psicológico, mas não foi submetido à avaliação do Conselho Federal de Psicologia.",
+  "afirmacoes": [
+    {
+      "texto": "Na consulta de 29 de novembro de 2026, o SNAP-IV estava na lista de testes não avaliados do SATEPSI, com autoria do Grupo de Estudos do Déficit de Atenção da UFRJ e do Serviço de Psiquiatria da Infância e Adolescência da UFRGS, editora não informada e sem data da análise.",
+      "fontes": [
+        "f1"
+      ]
+    },
+    {
+      "texto": "Testes não avaliados são os que a Comissão Consultiva em Avaliação Psicológica reconheceu como teste psicológico, mas cujos autores ou responsáveis técnicos não os submeteram ao SATEPSI. Para o CFP, usar um teste dessa lista na atividade profissional do psicólogo é falta ética; a Resolução CFP nº 31/2022 ressalva a pesquisa e as situações de ensino.",
+      "fontes": [
+        "f1",
+        "f2"
+      ]
+    },
+    {
+      "texto": "A versão em português para uso no Brasil foi apresentada em 2006, num artigo da Revista de Psiquiatria do Rio Grande do Sul. Segundo o artigo, o instrumento usa os sintomas do DSM-IV para o TDAH (critério A) e para o transtorno desafiador e de oposição e pode ser preenchido por pais ou professores.",
+      "fontes": [
+        "f3"
+      ]
+    }
+  ],
+  "relacionados": [
+    {
+      "id": "neurobase.tdah",
+      "tipo": "relacionado"
+    },
+    {
+      "id": "avaliabase.satepsi",
+      "tipo": "relacionado"
+    },
+    {
+      "id": "avaliabase.tavis-4",
+      "tipo": "relacionado"
+    }
+  ],
+  "limitacoes": [
+    "A situação no SATEPSI pode mudar com o tempo. Confira a lista do Conselho Federal de Psicologia na data do uso.",
+    "Este registro não reproduz as perguntas nem a pontuação do questionário.",
+    "Um questionário de sintomas não substitui a avaliação diagnóstica feita por profissionais habilitados."
+  ],
+  "fontes": [
+    {
+      "id": "f1",
+      "tipo": "site_institucional",
+      "titulo": "SATEPSI: Testes Não Avaliados (resultado da busca)",
+      "autor": "Conselho Federal de Psicologia (CFP)",
+      "ano": 2026,
+      "url": "https://satepsi.cfp.org.br/testesNaoAvaliados.cfm",
+      "referencia": "texto de apresentação da lista e ficha do SNAP-IV; busca sem filtro feita em 29/11/2026",
+      "trecho": "Testes Psicológicos Não Avaliados: são aqueles atestados pela Comissão Consultiva em Avaliação Psicológica como teste psicológico, mas os autores ou responsáveis técnicos não submeteram ao SATEPSI para avaliação. É considerada falta ética o uso de testes que constam na relação de “Testes Psicológicos Não Avaliados” na atividade profissional do psicólogo.",
+      "consultado_em": "2026-11-29"
+    },
+    {
+      "id": "f2",
+      "tipo": "norma",
+      "titulo": "Resolução CFP nº 31, de 15 de dezembro de 2022: estabelece diretrizes para a realização de Avaliação Psicológica no exercício profissional da psicóloga e do psicólogo, regulamenta o Sistema de Avaliação de Testes Psicológicos (SATEPSI) e revoga a Resolução CFP nº 09/2018",
+      "autor": "Conselho Federal de Psicologia (CFP)",
+      "ano": 2022,
+      "url": "https://www.in.gov.br/en/web/dou/-/resolucao-n-31-de-15-de-dezembro-de-2022-451168039",
+      "referencia": "art. 12; DOU de 16/12/2022, seção 1, p. 223",
+      "consultado_em": "2026-11-08"
+    },
+    {
+      "id": "f3",
+      "tipo": "artigo_revisado_por_pares",
+      "titulo": "Apresentação de uma versão em português para uso no Brasil do instrumento MTA-SNAP-IV de avaliação de sintomas de transtorno do déficit de atenção/hiperatividade e sintomas de transtorno desafiador e de oposição",
+      "autor": "Paulo Mattos, Maria Antonia Serra-Pinheiro, Luis Augusto Rohde e Diana Pinto",
+      "ano": 2006,
+      "url": "https://doi.org/10.1590/s0101-81082006000300008",
+      "doi": "10.1590/s0101-81082006000300008",
+      "referencia": "Revista de Psiquiatria do Rio Grande do Sul, v. 28, n. 3, p. 290-297; resumo; título e metadados conferidos no Crossref",
+      "consultado_em": "2026-11-29"
+    }
+  ],
+  "estado": "publicado",
+  "revisao": {
+    "situacao": "conferido_nas_fontes",
+    "conferido_em": "2026-11-29",
+    "revisores": []
+  },
+  "versao": "1.0",
+  "criado_em": "2026-11-29",
+  "atualizado_em": "2026-11-29",
+  "historico": [
+    {
+      "versao": "1.0",
+      "data": "2026-11-29",
+      "mudanca": "Primeira versão."
+    }
+  ]
+}

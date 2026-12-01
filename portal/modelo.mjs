@@ -5,8 +5,125 @@
 
 import {
   MARCA, AVISO, PULAR, MENU_ROTULO, MENU, RODAPE, TEMA, CATEGORIAS, RELACOES, REGISTRO, PAGINAS,
-  FERRAMENTAS_MCP, ROTULOS, TEMAS, CONDICOES, AREAS, REGULACAO,
+  FERRAMENTAS_MCP, ROTULOS, TEMAS, CONDICOES, AREAS, REGULACAO, QUEM_FAZ, PONTE, CODIGOS_CID,
 } from './textos.mjs';
+
+// A ponte para a página da clínica do mesmo tema (PONTE.paginas): qual página cada registro leva.
+// Registro fora daqui fica sem a linha. No NeuroDireitos vale a regra pela área principal e pela condição.
+const PONTE_POR_REGISTRO = {
+  'avaliabase.wisc-iv': 'wisc-iv',
+  'avaliabase.wais-iii': 'avaliacao-adultos',
+  'avaliabase.wisc-v': 'teste-de-qi',
+  'avaliabase.matrizes-progressivas-coloridas-de-raven': 'teste-de-qi',
+  'avaliabase.nepsy-ii': 'teste-neuropsicologico',
+  'avaliabase.neupsilin-inf': 'teste-neuropsicologico',
+  'avaliabase.m-chat': 'avaliacao-tea',
+  'avaliabase.satepsi': 'satepsi',
+  'avaliabase.laudo-psicologico': 'laudo',
+  'avaliabase.documentos-psicologicos': 'laudo',
+  'avaliabase.avaliacao-neuropsicologica': 'avaliacao',
+  'avaliabase.avaliacao-psicologica': 'avaliacao',
+  'avaliabase.etapas-da-avaliacao': 'passo-a-passo',
+  'avaliabase.entrevista-inicial-e-anamnese': 'passo-a-passo',
+  'avaliabase.devolutiva': 'passo-a-passo',
+  'avaliabase.encaminhamento-para-avaliacao': 'precisa-de-avaliacao',
+  // Lote 1 da AvaliaBase (aprovado em 01/12/2026).
+  'avaliabase.snap-iv': 'teste-de-tdah',
+  'avaliabase.srs-2': 'avaliacao-tea',
+  'avaliabase.ados-2': 'avaliacao-tea',
+  'avaliabase.vineland': 'deficiencia-intelectual',
+  'avaliabase.bayley-iii': 'idade-para-avaliar',
+  'avaliabase.wasi': 'teste-de-qi',
+  'avaliabase.wcst': 'teste-neuropsicologico',
+  'avaliabase.ravlt': 'teste-neuropsicologico',
+  'avaliabase.figuras-complexas-de-rey': 'teste-neuropsicologico',
+  'avaliabase.bpa-2': 'teste-neuropsicologico',
+  'avaliabase.fdt': 'teste-neuropsicologico',
+  'avaliabase.tavis-4': 'teste-neuropsicologico',
+  'neurobase.tdah': 'avaliacao-tdah',
+  'neurobase.tea': 'avaliacao-tea',
+  'neurobase.deficiencia-intelectual': 'deficiencia-intelectual',
+  'neurobase.transtornos-especificos-da-aprendizagem': 'aprendizagem',
+  'neurobase.transtorno-do-desenvolvimento-da-linguagem': 'tdl',
+  'neurobase.transtorno-do-desenvolvimento-dos-sons-da-fala': 'fonoaudiologia',
+  'neurobase.transtorno-do-desenvolvimento-da-fluencia-da-fala': 'fonoaudiologia',
+  'neurobase.desenvolvimento-da-linguagem': 'fonoaudiologia',
+  'neurobase.transtorno-do-desenvolvimento-da-coordenacao-motora': 'tdc',
+  'neurobase.funcoes-executivas': 'funcoes-executivas',
+  'neurobase.desenvolvimento-motor': 'psicomotricidade',
+  'neurobase.desenvolvimento-socioemocional': 'psicologia',
+  'neurobase.desenvolvimento-cognitivo': 'idade-para-avaliar',
+  'neurobase.marcos-do-desenvolvimento': 'idade-para-avaliar',
+  'neurobase.vigilancia-do-desenvolvimento': 'idade-para-avaliar',
+  'neurobase.neurodesenvolvimento': 'idade-para-avaliar',
+  'neurobase.rastreamento-e-diagnostico': 'precisa-de-avaliacao',
+  'neurobase.transtornos-do-neurodesenvolvimento': 'precisa-de-avaliacao',
+  'neurobase.comorbidade': 'precisa-de-avaliacao',
+  'intervenbase.analise-do-comportamento-aplicada': 'aba',
+  'intervenbase.fonoaudiologia': 'fonoaudiologia',
+  'intervenbase.terapia-ocupacional': 'terapia-ocupacional',
+  'intervenbase.psicopedagogia': 'psicopedagogia',
+  'intervenbase.terapia-cognitivo-comportamental-infantil': 'tcc-infantil',
+  'intervenbase.orientacao-parental': 'parentalidade',
+  'intervenbase.atendimento-multiprofissional': 'como-trabalhamos',
+  'intervenbase.intervencao-precoce': 'como-trabalhamos',
+  'intervenbase.cobertura-dos-planos-de-saude': 'reembolso',
+  'intervenbase.atendimento-educacional-especializado': 'escola',
+  'intervenbase.acompanhamento-terapeutico': 'escola',
+  'evidenciabase.bishop-2017-catalise-terminologia': 'fonoaudiologia',
+  'evidenciabase.norbury-2016-linguagem-e-habilidade-nao-verbal': 'fonoaudiologia',
+  'evidenciabase.diamond-2013-funcoes-executivas': 'funcoes-executivas',
+  'evidenciabase.grigorenko-2020-transtornos-especificos-da-aprendizagem': 'aprendizagem',
+  'evidenciabase.ibge-2025-censo-2022-autismo': 'autismo',
+  'evidenciabase.zeidan-2022-prevalencia-global-do-autismo': 'autismo',
+  'evidenciabase.lord-2018-transtorno-do-espectro-autista': 'autismo',
+  'evidenciabase.oono-2013-intervencao-mediada-pelos-pais-no-autismo': 'autismo',
+  'evidenciabase.james-2020-tcc-para-ansiedade-na-infancia': 'ansiedade',
+  'evidenciabase.lipkin-2020-vigilancia-e-triagem-do-desenvolvimento': 'idade-para-avaliar',
+  'evidenciabase.zubler-2022-marcos-do-desenvolvimento': 'idade-para-avaliar',
+  'evidenciabase.maulik-2011-prevalencia-da-deficiencia-intelectual': 'deficiencia-intelectual',
+  'evidenciabase.ms-2022-pcdt-tdah': 'tdah',
+  'evidenciabase.polanczyk-2007-prevalencia-mundial-do-tdah': 'tdah',
+  'evidenciabase.polanczyk-2014-tdah-tres-decadas': 'tdah',
+  'evidenciabase.reichow-2018-intervencao-comportamental-intensiva-precoce': 'aba',
+};
+// NeuroDireitos: a primeira regra que servir. A área que conta é a principal (a primeira da lista).
+function ponteDaNorma(r) {
+  const area = (r.areas || [])[0];
+  const condicoes = r.condicoes || [];
+  if (area === 'planos_de_saude') return 'reembolso';
+  if (area === 'educacao') return 'escola';
+  if (condicoes.includes('tea')) return 'autismo';
+  if (condicoes.includes('tdah')) return 'tdah';
+  return null;
+}
+export const chaveDaPonte = (baseId, r) => (baseId === 'neurodireitos' ? ponteDaNorma(r) : PONTE_POR_REGISTRO[r.id] || null);
+// O link da ponte: o título da página da clínica, com a origem (utm) e o evento de clique (medicao.js).
+const UTM_PONTE = 'utm_source=neurodados&utm_medium=referral&utm_campaign=ponte';
+function linkDaPonte(ctx, chave) {
+  const [caminho, titulo] = PONTE.paginas[chave];
+  return `<a href="${ctx.mantenedorUrl}${caminho}?${UTM_PONTE}" data-ponte="${chave}">${esc(titulo)}</a>`;
+}
+
+// O quadro "Quem faz o NeuroDados" (textos.mjs, QUEM_FAZ), no fim do conteúdo de todas as páginas.
+// O link para a Otimiza.pro leva a origem (utm), para a medição do site dela; os da clínica ficam no
+// mesmo domínio e são medidos pelo evento de clique (medicao.js), sem utm.
+const UTM_OTIMIZA = 'utm_source=neurodados&utm_medium=referral&utm_campaign=quem-faz';
+function quadroQuemFaz() {
+  const Q = QUEM_FAZ;
+  const C = Q.clinica;
+  const O = Q.otimiza;
+  const destinos = ['clinica-terapia-online', 'clinica-avaliacao'];
+  const botoesClinica = C.botoes.map(([rotulo, url], i) => `<a class="btn btn-pequeno${i ? ' btn-contorno' : ''}" href="${url}" data-quadro="${destinos[i] || 'clinica'}">${esc(rotulo)}</a>`).join('');
+  return `<section class="secao secao-alt quem-faz" aria-labelledby="quem-faz-titulo"><div class="container">
+<h2 id="quem-faz-titulo">${esc(Q.titulo)}</h2>
+<div class="grade grade-2 quem-faz__grade">
+<article class="cartao quem-faz__cartao"><p class="quem-faz__papel">${esc(C.papel)}</p><h3>${esc(C.nome)}</h3><p>${esc(C.texto)}</p><p class="meta">${esc(C.responsavel)}</p><p class="cartao__acao grupo-btn">${botoesClinica}</p></article>
+<article class="cartao quem-faz__cartao"><p class="quem-faz__papel">${esc(O.papel)}</p><h3>${esc(O.nome)}</h3><p>${esc(O.texto)}</p><p class="cartao__acao grupo-btn"><a class="btn btn-pequeno btn-contorno" href="${O.botao[1]}?${UTM_OTIMIZA}" target="_blank" rel="noopener" data-quadro="otimiza">${esc(O.botao[0])}</a></p></article>
+</div>
+<p class="quem-faz__nota">${esc(Q.nota)}</p>
+</div></section>`;
+}
 
 export function esc(s) {
   return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -21,9 +138,11 @@ function fmtHtml(modelo, vars = {}) {
 }
 
 const MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+// "2026-11-09" vira "9 de novembro de 2026"; o dia 1 vira "1º"; só o mês ("2026-11"), "novembro de 2026".
 export function porExtenso(iso) {
   const [a, m, d] = iso.split('-').map(Number);
-  return `${d} de ${MESES[m - 1]} de ${a}`;
+  if (!d) return `${MESES[m - 1]} de ${a}`;
+  return `${d === 1 ? '1º' : d} de ${MESES[m - 1]} de ${a}`;
 }
 
 // A marca do NeuroDados: o hexágono de dados. As cores vêm do CSS (.nd-a, .nd-o).
@@ -54,7 +173,7 @@ function trilhaHtml(ctx, itens) {
 // A trilha das páginas de texto: NeuroDados › página.
 const trilhaSimples = (caminho, rotulo) => [[REGISTRO.migalha[0], ''], [rotuloDoMenu(caminho) || rotulo, null]];
 
-// ctx: { prefixo, urlBase, origem, cssV, medicaoV, temaV, previa, ga4, clarity, privacidade, email,
+// ctx: { prefixo, urlBase, origem, cssV, medicaoV, temaV, previa, gtm, privacidade, email,
 //        mantenedorUrl, mantenedorId, github, bases: [{ nome, url }] }
 export function pagina(ctx, { caminho, titulo, descricao, corpo, grafo = [], extraHead = '', trilha = null }) {
   const url = ctx.urlBase + caminho;
@@ -76,14 +195,15 @@ export function pagina(ctx, { caminho, titulo, descricao, corpo, grafo = [], ext
   const legais = link(...doRodape('/licencas')) + `<li><a href="${ctx.privacidade}">${esc(RODAPE.privacidade)}</a></li>`;
   // O crédito de quem desenvolveu o portal: o logo decorativo (alt vazio) e o nome em destaque, como no site da T&D.
   // O link vai à LP da agência, sem a barra no fim (com ela, a página responde 307); o texto do link é a marca.
-  const credito = `<p class="rodape__credito"><a href="https://otimizapro.com/agencia-de-marketing-digital" target="_blank" rel="noopener"><img src="${ctx.prefixo}/otimiza-marca.webp" alt="" width="22" height="22" loading="lazy" decoding="async"><span>${esc(RODAPE.credito).replace('Otimiza.pro', '</span><strong>Otimiza.pro</strong>')}</a></p>`;
+  const credito = `<p class="rodape__credito"><a href="https://agenciafyven.com.br/" target="_blank" rel="noopener"><img src="${ctx.prefixo}/fyven-marca.webp" alt="" width="22" height="22" loading="lazy" decoding="async"><span>${esc(RODAPE.credito).replace('FYVEN', '</span><strong>FYVEN</strong>')}</a></p>`;
 
   const grafoCompleto = [
     { '@type': 'MedicalBusiness', '@id': ctx.mantenedorId, name: 'Clínica NeuroBee', url: ctx.mantenedorUrl },
     ...grafo,
   ];
-  const medicao = (ctx.ga4 || ctx.clarity)
-    ? `<script src="${ctx.prefixo}/medicao.js?v=${ctx.medicaoV}" defer data-ga4="${esc(ctx.ga4)}" data-clarity="${esc(ctx.clarity)}"></script>`
+  // A medição pelo container do domínio da clínica, sem tarja (só na montagem --publicar).
+  const medicao = ctx.gtm
+    ? `<script src="${ctx.prefixo}/medicao.js?v=${ctx.medicaoV}" defer data-gtm="${esc(ctx.gtm)}"></script>`
     : '';
   return `<!doctype html>
 <html lang="pt-BR">
@@ -119,6 +239,7 @@ ${seletorTema}
 </div></header>
 <main id="conteudo">
 ${trilhaHtml(ctx, trilha)}${corpo}
+${quadroQuemFaz()}
 </main>
 <footer class="rodape"><div class="container">
 <div class="rodape__grade">
@@ -303,7 +424,7 @@ export function paginaBase(ctx, base, publicos, resumo) {
       : (a, b) => a.nome.localeCompare(b.nome, 'pt-BR');
     const lista = registros.filter((r) => r.categoria === cat).sort(ordem);
     if (!lista.length) return '';
-    const cartoes = lista.map((r) => `<article class="cartao cartao--registro"><h3><a href="${resumo.url}/${r.slug}">${esc(nomeComSigla(r))}</a></h3><p class="id">${esc(r.id)}${ctx.previa && r.estado === 'rascunho' ? ' <span class="etiqueta">rascunho</span>' : ''}</p><p>${esc(r.definicao)}</p></article>`).join('');
+    const cartoes = lista.map((r) => `<article class="cartao cartao--registro"><h3><a href="${resumo.url}/${r.slug}">${esc(nomeComSigla(r))}</a></h3>${ctx.previa && r.estado === 'rascunho' ? '<p class="id"><span class="etiqueta">rascunho</span></p>' : ''}<p>${esc(r.definicao)}</p></article>`).join('');
     return `<div class="categoria"><${nivel}>${esc(rotulo)}</${nivel}><div class="grade grade-3">${cartoes}</div></div>`;
   }).join('');
   // NeuroDireitos com normas de estados ou municípios: um grupo por lugar (federal, cada UF, cada município).
@@ -451,6 +572,73 @@ function blocoPublicacao(r) {
   ])}`;
 }
 
+// O título e a descrição da página de um registro, pelas regras T1 a T4 e D1 a D5 aprovadas em 29/11/2026
+// (REGISTRO.tituloPagina e REGISTRO.descricaoPagina). Fora dos modelos, tudo vem do próprio registro.
+const minusc = (s) => s.charAt(0).toLowerCase() + s.slice(1);
+// A primeira frase da definição. "Learn the Signs. Act Early." é o nome de um programa, não fim de frase.
+const primeiraFrase = (t) => (t.replace(/Learn the Signs\. Act Early\./g, 'Learn the Signs§ Act Early§').match(/^.*?[.!?](?=\s+["“(]?[A-ZÁÉÍÓÚÂÊÔÃÕÇ0-9]|$)/) || [t])[0].replace(/§/g, '.');
+const LIMITE_DESCRICAO = 230;
+// A faixa etária curta do título: a descrição do registro, quando cabe, ou a conta pelos meses.
+function faixaDoTitulo(f) {
+  const T = REGISTRO.tituloPagina;
+  if (!f) return null;
+  if (f.descricao && f.descricao.length <= 32) return minusc(f.descricao);
+  const idade = (m) => (m % 12 === 0 ? fmt(REGISTRO.idade.anos, { n: m / 12 }) : fmt(REGISTRO.idade.meses, { n: m }));
+  if (f.de_meses != null && f.ate_meses != null) {
+    if (f.de_meses % 12 && f.ate_meses % 12) return fmt(T.entreMeses, { de: f.de_meses, ate: f.ate_meses });
+    return fmt(REGISTRO.idade.entre, { de: idade(f.de_meses), ate: idade(f.ate_meses) });
+  }
+  return null;
+}
+export function tituloDoRegistro(baseId, r) {
+  const T = REGISTRO.tituloPagina;
+  const rotulo = T.rotulos[r.slug] || r.sigla || r.nome;
+  let t = r.nome;
+  if (baseId === 'avaliabase' && r.instrumento) {
+    const s = r.instrumento.satepsi.situacao;
+    if (s === 'nao_consta') t = fmt(T.naoConsta, { rotulo, situacao: T.situacoes[s] });
+    else if (s === 'nao_avaliado' || s === 'desfavoravel') t = fmt(T.teste, { rotulo, resto: T.situacoes[s] });
+    else {
+      const c = (r.instrumento.construtos || [])[0];
+      const partes = [c && c.length <= 30 ? fmt(T.construto, { construto: minusc(c) }) : null, faixaDoTitulo(r.instrumento.faixa_etaria), T.situacoes[s]].filter(Boolean);
+      t = fmt(T.teste, { rotulo, resto: partes.join(', ') });
+    }
+  } else if (baseId === 'neurobase' && (r.classificacoes || []).length) {
+    const c11 = r.classificacoes.find((c) => c.sistema === 'CID-11');
+    const c10 = r.classificacoes.find((c) => c.sistema === 'CID-10');
+    // O nome popular curto (como "autismo" ou "gagueira"), quando o registro tem um.
+    const popular = (r.nomes_alternativos || []).find((a) => a.length <= 15 && !/[[\]]/.test(a));
+    const nome = r.sigla
+      ? (popular ? fmt(T.comPopular, { a: r.sigla, b: minusc(popular) }) : r.sigla)
+      : (popular && r.nome.length > 30 ? fmt(T.comPopular, { a: popular, b: minusc(r.nome) }) : r.nome);
+    const codigos = [c11 && fmt(T.cid11, { codigo: c11.codigo }), c10 && fmt(T.cid10, { codigo: c10.codigo })].filter(Boolean).join(T.e);
+    t = fmt(T.cid, { nome, codigos });
+  } else if (baseId === 'neurodireitos' && r.norma) {
+    const m = r.definicao.match(/^(?:A|O|As|Os) (.+? n[ºo°] [\d.]+\/\d{4})/);
+    const n = r.norma;
+    const lugar = n.abrangencia === 'estadual' ? ` (${n.uf})` : n.abrangencia === 'municipal' ? ` (${n.municipio})` : '';
+    const apelido = (r.nomes_alternativos || []).find((a) => a.length <= 30 && !/n[ºo°]/.test(a));
+    t = fmt(T.norma, { curto: m ? m[1] : r.nome, lugar, apelido: apelido ? ` (${apelido})` : '' });
+  }
+  return t + T.sufixo;
+}
+export function descricaoDoRegistro(baseId, r) {
+  const D = REGISTRO.descricaoPagina;
+  const f1 = primeiraFrase(r.definicao);
+  if (f1.length <= LIMITE_DESCRICAO) return f1;
+  if (baseId === 'avaliabase' && r.instrumento) {
+    const i = r.instrumento;
+    const partes = [(i.construtos || []).join(', '), i.faixa_etaria?.descricao ? minusc(i.faixa_etaria.descricao) : null].filter(Boolean).join(', ');
+    return fmt(D.teste, { rotulo: r.sigla || r.nome, partes: minusc(partes), situacao: D.situacoes[i.satepsi.situacao], data: porExtenso(i.satepsi.consultado_em) });
+  }
+  if (baseId === 'neurodireitos' && r.norma) {
+    const v = r.norma.vigencia || {};
+    return fmt(D.norma, { nome: r.nome, vigencia: D.vigencias[v.situacao] || D.semVigencia, data: porExtenso(v.conferido_em) });
+  }
+  if (baseId === 'neurobase' && (r.classificacoes || []).length) return fmt(D.cid, { nome: r.nome });
+  return fmt(D.geral, { nome: r.nome });
+}
+
 // Categorias da NeuroBase que são condições de saúde (MedicalCondition nos dados estruturados).
 const CONDICOES_MEDICAS = new Set(['condicao_do_neurodesenvolvimento', 'deficiencia_ou_condicao_associada']);
 
@@ -465,7 +653,11 @@ export function paginaRegistro(ctx, base, r, indice, resumo) {
   const afirmacoes = `<ul class="afirmacoes">${r.afirmacoes.map((a) => `<li>${esc(a.texto)}${refs(a.fontes)}</li>`).join('')}</ul>`;
   const classif = (r.classificacoes || []).length
     ? `<h2>${esc(R.classificacoes)}</h2><div class="tabela"><table><thead><tr><th>${esc(ROTULOS.sistema)}</th><th>${esc(ROTULOS.codigo)}</th><th>${esc(ROTULOS.titulo)}</th><th>${esc(ROTULOS.fonte)}</th></tr></thead><tbody>${r.classificacoes.map((c) => `<tr><td>${esc(c.sistema)}</td><td><code>${esc(c.codigo)}</code></td><td>${esc(c.titulo)}</td><td>${refs([c.fonte])}</td></tr>`).join('')}</tbody></table></div>`
+      + (base.id === 'neurobase' && r.classificacoes.some((c) => SISTEMAS_CID.includes(c.sistema)) ? `<p class="links-seta"><a href="${ctx.prefixo}/codigos-cid">${esc(CODIGOS_CID.h1)}</a></p>` : '')
     : '';
+  // A ponte para a página da clínica do mesmo tema, logo depois dos pontos principais.
+  const chavePonte = chaveDaPonte(base.id, r);
+  const ponte = chavePonte ? `<p class="ponte">${fmtHtml(PONTE.frase, { titulo: linkDaPonte(ctx, chavePonte) })}</p>` : '';
   const rel = (r.relacionados || []).filter((x) => indice.has(x.id));
   const relacionados = rel.length
     ? `<h2>${esc(R.relacionados)}</h2><ul>${rel.map((x) => `<li>${esc(RELACOES[x.tipo])}: <a href="${indice.get(x.id).url}">${esc(indice.get(x.id).nome)}</a></li>`).join('')}</ul>`
@@ -484,15 +676,14 @@ export function paginaRegistro(ctx, base, r, indice, resumo) {
     : fmt(R.situacoes[rev.situacao], { data: porExtenso(rev.conferido_em) });
   const estadoAviso = R.estados[r.estado] ? `<p class="aviso">${esc(R.estados[r.estado])}</p>` : '';
   const ano = r.atualizado_em.slice(0, 4);
-  const titulo = fmt(R.tituloPagina, { nome: nomeComSigla(r), base: nomeBase });
-  const descricao = r.definicao.length > 158 ? r.definicao.slice(0, 155).replace(/\s+\S*$/, '') + '...' : r.definicao;
+  const titulo = tituloDoRegistro(base.id, r);
+  const descricao = descricaoDoRegistro(base.id, r);
   const faixa = !r.instrumento && r.faixa_etaria ? `<p><strong>${esc(R.faixaEtaria)}:</strong> ${esc(faixaEtariaTexto(r.faixa_etaria))}</p>` : '';
   const categoria = (CATEGORIAS[base.id] || {})[r.categoria];
   const selos = `<p class="selos"><a class="selo" href="${resumo.url}">${esc(nomeBase)}</a>${categoria ? `<span class="selo">${esc(categoria)}</span>` : ''}${ctx.previa && r.estado === 'rascunho' ? '<span class="etiqueta">rascunho, ainda não publicado</span>' : ''}</p>`;
   const cabecalho = `<section class="cabecalho-artigo"><div class="container"><div class="cabecalho-artigo__texto">
 ${selos}
 <h1>${esc(nomeComSigla(r))}</h1>
-<p class="id">${esc(r.id)}</p>
 ${estadoAviso}
 <h2 class="visualmente-oculto">${esc(evidencia ? R.resumo : R.definicao)}</h2>
 <p class="definicao">${esc(r.definicao)}</p>
@@ -505,6 +696,7 @@ ${blocoInstrumento(r, refs)}
 ${blocoNorma(r, refs)}
 ${blocoIntervencao(r)}
 <h2>${esc(evidencia ? R.resultados : R.afirmacoes)}</h2>${afirmacoes}
+${ponte}
 ${classif}
 ${relacionados}
 <h2>${esc(R.limitacoes)}</h2><ul>${r.limitacoes.map((l) => `<li>${esc(l)}</li>`).join('')}</ul>
@@ -551,20 +743,65 @@ ${lateral}</div></section>
       principal.code = r.classificacoes.filter((c) => c.sistema !== 'DSM-5-TR').map((c) => ({ '@type': 'MedicalCode', codeValue: c.codigo, codingSystem: c.sistema === 'CID-10' ? 'ICD-10' : 'ICD-11' }));
     }
   }
+  // Registro revisado: reviewedBy e lastReviewed no WebPage, como nos artigos da clínica, e o nó de quem revisou
+  // (o mesmo @id do site da clínica, quando a pessoa está em ctx.revisoresLd).
+  let noRevisor = null;
+  let revisaoLd = {};
+  if (rev.situacao === 'revisado' && revisor) {
+    const ident = `${revisor.conselho} ${revisor.registro}`;
+    const conhecido = (ctx.revisoresLd || {})[ident];
+    noRevisor = { '@type': 'Person', ...(conhecido ? { '@id': conhecido.id, url: conhecido.url } : {}), name: revisor.nome, identifier: ident };
+    revisaoLd = { reviewedBy: conhecido ? { '@id': conhecido.id } : noRevisor, lastReviewed: revisor.data };
+  }
   const grafo = [
     principal,
     {
       '@type': 'WebPage', '@id': url, url, name: titulo, inLanguage: 'pt-BR', about: { '@id': principal['@id'] },
       isPartOf: { '@id': resumo.url + '#dataset' }, publisher: { '@id': ctx.mantenedorId }, license: base.dataset.licenca.url,
-      dateModified: r.atualizado_em, datePublished: r.criado_em,
+      dateModified: r.atualizado_em, datePublished: r.criado_em, ...revisaoLd,
       citation: r.fontes.map((f) => ({ '@type': 'CreativeWork', name: f.titulo, url: f.url, author: f.autor, datePublished: String(f.ano) })),
     },
+    ...(noRevisor && noRevisor['@id'] ? [noRevisor] : []),
   ];
   const trilha = [[R.migalha[0], ''], [R.migalha[1], '/bases'], [nomeBase, resumo.url], [nomeComSigla(r), null]];
   return pagina(ctx, {
     caminho: `/bases/${base.id}/${r.slug}`, titulo, descricao, corpo, grafo, trilha,
     extraHead: `<link rel="alternate" type="application/json" href="${api}">\n`,
   });
+}
+
+// A página dos códigos CID-11 e CID-10 do neurodesenvolvimento: uma tabela por sistema, com o código,
+// o título oficial e o registro da NeuroBase. Cada código tem a sua âncora ("F84.0" vira #f84-0).
+const SISTEMAS_CID = ['CID-11', 'CID-10'];
+export const ancoraDoCodigo = (codigo) => codigo.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+export function paginaCodigosCid(ctx, publicos, resumo) {
+  const P = CODIGOS_CID;
+  const caminho = '/codigos-cid';
+  const tabela = (sistema, tituloTabela) => {
+    const linhasCid = [];
+    for (const r of publicos) for (const c of r.classificacoes || []) if (c.sistema === sistema) linhasCid.push({ c, r });
+    // Os códigos têm largura fixa: a ordem dos caracteres basta (6A00, 8D20, 8D2Y, F70, F70-F79).
+    linhasCid.sort((a, b) => (a.c.codigo < b.c.codigo ? -1 : a.c.codigo > b.c.codigo ? 1 : a.r.nome.localeCompare(b.r.nome, 'pt-BR')));
+    const usadas = new Set();
+    const tr = linhasCid.map(({ c, r }) => {
+      const ancora = ancoraDoCodigo(c.codigo);
+      const id = usadas.has(ancora) ? '' : ` id="${ancora}"`;
+      usadas.add(ancora);
+      return `<tr${id}><td data-rotulo="${esc(P.colunas[0])}"><code>${esc(c.codigo)}</code></td><td data-rotulo="${esc(P.colunas[1])}">${esc(c.titulo)}</td><td data-rotulo="${esc(P.colunas[2])}"><a href="${resumo.url}/${r.slug}">${esc(nomeComSigla(r))}</a></td></tr>`;
+    }).join('');
+    return `<h2>${esc(tituloTabela)}</h2><div class="tabela tabela-cid"><table><thead><tr>${P.colunas.map((x) => `<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${tr}</tbody></table></div>`;
+  };
+  const ponte = fmtHtml(P.ponte, { autismo: linkDaPonte(ctx, 'cid-autismo'), tdah: linkDaPonte(ctx, 'cid-tdah') });
+  const texto = `<p class="lead">${esc(P.abertura)}</p>
+${tabela('CID-11', P.tabelaCid11)}
+${tabela('CID-10', P.tabelaCid10)}
+<p class="nota">${esc(P.notaCid10)}</p>
+<p class="ponte">${ponte}</p>
+${aviso()}`;
+  const corpo = abertura({ h1: P.h1, estreita: true }) + faixaTexto(texto, 'secao--junta');
+  const trilha = [[REGISTRO.migalha[0], ''], [REGISTRO.migalha[1], '/bases'], [resumo.nome, resumo.url], [P.h1, null]];
+  const grafo = [{ ...paginaWeb(ctx, caminho, P.titulo), about: { '@id': resumo.url + '#termos' } }];
+  return pagina(ctx, { caminho, titulo: P.titulo, descricao: P.descricao, corpo, grafo, trilha });
 }
 
 // Ferramenta do MCP que depende de uma base: só aparece na documentação quando a base está no ar,
