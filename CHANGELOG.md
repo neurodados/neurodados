@@ -1,5 +1,9 @@
 # Mudanças
 
+## IntervenBase 2026.12.14
+
+- O registro de psicopedagogia passou à versão 1.1, atualizado pela Lei nº 15.519/2026, pelo veto ao art. 2º e pela situação do PL nº 116/2024 em 14 de dezembro de 2026.
+
 ## 2026.12.01
 
 - NeuroBase 2026.11.29: Cinco registros revisados por Jessica Costa, psicóloga (CRP 05/79764): TDAH, TEA, transtornos específicos da aprendizagem, deficiência intelectual e transtornos de tique.

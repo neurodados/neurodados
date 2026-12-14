@@ -4,13 +4,13 @@
   "nome": "IntervenBase",
   "titulo": "IntervenBase: intervenções e atendimentos no desenvolvimento infantil",
   "descricao": "Base aberta sobre intervenções e modalidades de atendimento no desenvolvimento infantil: o que cada uma é, para quem costuma ser indicada, quem atende, o que as evidências mostram e os limites delas, com a fonte de cada informação. Nenhuma intervenção aparece como indicada para todos: a escolha depende de avaliação individual.",
-  "versao": "2026.11.09",
+  "versao": "2026.12.14",
   "mantenedor": {
     "nome": "Clínica NeuroBee",
     "url": "https://clinicaneurobee.com.br"
   },
   "criado_em": "2026-11-09",
-  "atualizado_em": "2026-11-09",
+  "atualizado_em": "2026-12-14",
   "licenca": {
     "nome": "Creative Commons Atribuição 4.0 Internacional",
     "sigla": "CC BY 4.0",
@@ -18,7 +18,7 @@
     "url": "https://creativecommons.org/licenses/by/4.0/deed.pt_BR"
   },
   "metodologia": "https://clinicaneurobee.com.br/neurodados/metodologia",
-  "doi": "10.5281/zenodo.24070455",
+  "doi": "10.5281/zenodo.25200631",
   "huggingface": "https://huggingface.co/datasets/neurodados/intervenbase",
   "palavras_chave": [
     "intervenção precoce",
@@ -42,6 +42,11 @@
       "versao": "2026.11.09",
       "data": "2026-11-09",
       "mudanca": "Primeira versão."
+    },
+    {
+      "versao": "2026.12.14",
+      "data": "2026-12-14",
+      "mudanca": "O registro de psicopedagogia passou à versão 1.1, atualizado pela Lei nº 15.519/2026, pelo veto ao art. 2º e pela situação do PL nº 116/2024 em 14 de dezembro de 2026."
     }
   ]
 }

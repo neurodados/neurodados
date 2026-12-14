@@ -16,16 +16,36 @@
   "definicao": "A psicopedagogia é um campo de atuação voltado ao processo de ensino e aprendizagem e às dificuldades que aparecem nele, com trabalho em escolas, em atendimento clínico e em outras instituições.",
   "afirmacoes": [
     {
-      "texto": "Em decisão de fevereiro de 2024, a Terceira Turma do Superior Tribunal de Justiça registrou que a psicopedagogia não tem regulamentação legal e que a atuação do psicopedagogo é reconhecida como ocupação pelo Ministério do Trabalho, com o código 2394-25 da Classificação Brasileira de Ocupações (CBO), na família dos programadores, avaliadores e orientadores de ensino.",
+      "texto": "A Lei nº 15.519, de 22 de setembro de 2026, publicada no Diário Oficial da União de 23 de setembro de 2026, dispõe sobre o exercício da atividade de psicopedagogia. Ela diz que esse exercício é livre em todo o território nacional, observadas as disposições da lei (art. 1º), e assegura a quem já ocupava cargo ou função de psicopedagogo, com início antes da publicação, o direito de continuar nas suas atividades (art. 3º).",
+      "fontes": [
+        "f6"
+      ]
+    },
+    {
+      "texto": "O art. 4º da lei lista as atividades e atribuições da psicopedagogia, sem prejuízo das atividades e atribuições dos profissionais da saúde e da educação habilitados. Entre elas estão a intervenção psicopedagógica nos contextos da educação e da saúde, a avaliação e a intervenção exclusivamente psicopedagógicas, com instrumentos e técnicas próprios da psicopedagogia, e a consultoria e a assessoria psicopedagógicas sobre problemas no processo de aprendizagem. O art. 5º trata do dever de sigilo do psicopedagogo.",
+      "fontes": [
+        "f6"
+      ]
+    },
+    {
+      "texto": "O art. 2º do projeto que deu origem à lei, o PL nº 1.675/2023, dizia quem poderia exercer a atividade, como os diplomados em psicopedagogia e os diplomados em psicologia, pedagogia, licenciatura ou fonoaudiologia com especialização em psicopedagogia. Esse artigo foi vetado pela Presidência da República (Mensagem nº 774/2026), com a razão de que ele restringiria o exercício da psicopedagogia a profissões regulamentadas e reduziria a oferta de atendimento nas redes de educação e de saúde. Na consulta de 14 de dezembro de 2026, o veto, VET 54/2026, ainda aguardava a análise do Congresso Nacional.",
+      "fontes": [
+        "f7",
+        "f8"
+      ]
+    },
+    {
+      "texto": "Em decisão de fevereiro de 2024, anterior à Lei nº 15.519/2026, a Terceira Turma do Superior Tribunal de Justiça registrou que a psicopedagogia não tinha regulamentação legal e que a atuação do psicopedagogo é reconhecida como ocupação pelo Ministério do Trabalho, com o código 2394-25 da Classificação Brasileira de Ocupações (CBO), na família dos programadores, avaliadores e orientadores de ensino.",
       "fontes": [
         "f1"
       ]
     },
     {
-      "texto": "O Projeto de Lei nº 116/2024, que propõe regulamentar o exercício da psicopedagogia, foi aprovado nas comissões de Educação, de Saúde e de Constituição e Justiça e de Cidadania da Câmara dos Deputados e, na consulta de 8 de novembro de 2026, aguardava a redação final; ainda não é lei. Na justificação, a autora afirma que a atuação do psicopedagogo não tem legislação federal específica e cita tentativas anteriores de regulamentação que não viraram lei.",
+      "texto": "O Projeto de Lei nº 116/2024, da Câmara dos Deputados, também propõe regulamentar o exercício da psicopedagogia. Foi aprovado nas comissões de Educação, de Saúde e de Constituição e Justiça e de Cidadania, e a redação final foi aprovada nesta última em 2 de dezembro de 2026. Em 8 de dezembro de 2026, foi enviado ao Senado Federal, onde, na consulta de 14 de dezembro, aguardava despacho. Na justificação, de 2024, a autora afirmava que a atuação do psicopedagogo não tinha legislação federal específica e citava tentativas anteriores de regulamentação que não viraram lei.",
       "fontes": [
         "f2",
-        "f3"
+        "f3",
+        "f9"
       ]
     },
     {
@@ -66,9 +86,10 @@
     }
   ],
   "limitacoes": [
-    "Não há definição legal da psicopedagogia em vigor. A descrição deste registro vem de documentos oficiais de terceiros: a justificação de um projeto de lei e um parecer do Conselho Federal de Psicologia, que é contrário ao projeto.",
-    "A situação do PL nº 116/2024 é a da consulta de 8 de novembro de 2026; o texto ainda pode mudar até virar lei, se virar.",
-    "A decisão do STJ citada foi tomada num caso concreto, em fevereiro de 2024, e outras decisões podem divergir."
+    "A Lei nº 15.519/2026 lista as atividades e atribuições da psicopedagogia, mas não traz uma definição da área, e o artigo que dizia quem poderia exercer a atividade foi vetado. A descrição deste registro vem também de documentos de terceiros: a justificação de um projeto de lei e um parecer do Conselho Federal de Psicologia, contrário a esse projeto.",
+    "O texto da Lei nº 15.519/2026 não menciona a neuropsicopedagogia.",
+    "A situação do veto ao art. 2º e a do PL nº 116/2024 são as da consulta de 14 de dezembro de 2026: o Congresso Nacional ainda pode manter ou derrubar o veto, e o projeto ainda pode mudar até virar lei, se virar.",
+    "A decisão do STJ citada foi tomada num caso concreto, em fevereiro de 2024, antes da Lei nº 15.519/2026, e outras decisões podem divergir."
   ],
   "fontes": [
     {
@@ -89,8 +110,8 @@
       "autor": "Câmara dos Deputados",
       "ano": 2026,
       "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2417141/tramitacoes",
-      "referencia": "Dados abertos da Câmara; situação de 26/08/2026: Aguardando Redação Final (CCJC). Ficha: camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2417141",
-      "consultado_em": "2026-11-08"
+      "referencia": "Dados abertos da Câmara; situação de 08/12/2026: enviada ao Senado Federal, aguardando a apreciação dele. Ficha: camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2417141",
+      "consultado_em": "2026-12-14"
     },
     {
       "id": "f3",
@@ -123,22 +144,69 @@
       "url": "https://www.gov.br/conitec/pt-br/midias/protocolos/portariaconjuntan14pcdttranstornododeficitdeatencaocomhiperatividadetdah.pdf/@@display-file/file",
       "referencia": "Anexo: 8 Monitoramento, Quadro 4, Equipe multidisciplinar, avaliações e exames complementares (p. 13 do arquivo)",
       "consultado_em": "2026-11-08"
+    },
+    {
+      "id": "f6",
+      "tipo": "lei",
+      "titulo": "Lei nº 15.519, de 22 de setembro de 2026: dispõe sobre o exercício da atividade de psicopedagogia",
+      "autor": "Brasil",
+      "ano": 2026,
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/L15519.htm",
+      "referencia": "arts. 1º a 6º; DOU de 23/9/2026",
+      "trecho": "Art. 1º É livre, em todo o território nacional, o exercício da atividade de psicopedagogia, observadas as disposições desta Lei.",
+      "consultado_em": "2026-12-04"
+    },
+    {
+      "id": "f7",
+      "tipo": "documento_oficial",
+      "titulo": "Mensagem nº 774, de 22 de setembro de 2026: veto parcial ao Projeto de Lei nº 1.675, de 2023, que dispõe sobre o exercício da atividade de psicopedagogia",
+      "autor": "Presidência da República",
+      "ano": 2026,
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/msg/vep/vep-774-26.htm",
+      "referencia": "Razões do veto ao art. 2º; DOU de 23/9/2026",
+      "trecho": "A proposição legislativa contraria o interesse público ao criar restrições ao exercício da psicopedagogia a profissões regulamentadas e habilitadas para atuar nos processos de aprendizagem, o que reduziria a oferta de atendimento nas redes de educação e de saúde.",
+      "consultado_em": "2026-12-04"
+    },
+    {
+      "id": "f8",
+      "tipo": "documento_oficial",
+      "titulo": "Veto nº 54/2026: veto parcial aposto ao Projeto de Lei nº 1.675, de 2023 (tramitação)",
+      "autor": "Congresso Nacional",
+      "ano": 2026,
+      "url": "https://legis.senado.leg.br/dadosabertos/processo?sigla=VET&numero=54&ano=2026",
+      "referencia": "Dados abertos do Senado; situação de 23/10/2026: sobrestando a pauta do Congresso Nacional, em tramitação",
+      "consultado_em": "2026-12-14"
+    },
+    {
+      "id": "f9",
+      "tipo": "documento_oficial",
+      "titulo": "Projeto de Lei nº 116, de 2024: dispõe sobre o exercício profissional da atividade de psicopedagogia (tramitação no Senado Federal)",
+      "autor": "Senado Federal",
+      "ano": 2026,
+      "url": "https://legis.senado.leg.br/dadosabertos/processo?sigla=PL&numero=116&ano=2024",
+      "referencia": "Dados abertos do Senado; apresentado em 08/12/2026, como casa revisora; situação de 09/12/2026: aguardando despacho",
+      "consultado_em": "2026-12-14"
     }
   ],
   "estado": "publicado",
   "revisao": {
     "situacao": "conferido_nas_fontes",
-    "conferido_em": "2026-11-08",
+    "conferido_em": "2026-12-14",
     "revisores": []
   },
-  "versao": "1.0",
+  "versao": "1.1",
   "criado_em": "2026-11-08",
-  "atualizado_em": "2026-11-08",
+  "atualizado_em": "2026-12-14",
   "historico": [
     {
       "versao": "1.0",
       "data": "2026-11-08",
       "mudanca": "Primeira versão."
+    },
+    {
+      "versao": "1.1",
+      "data": "2026-12-14",
+      "mudanca": "Atualizado pela Lei nº 15.519/2026, pelo veto ao art. 2º e pela situação do PL nº 116/2024 em 14 de dezembro de 2026."
     }
   ]
 }
