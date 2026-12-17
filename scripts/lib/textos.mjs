@@ -10,7 +10,7 @@ import { carregarBases, textosDe, RAIZ } from './dados.mjs';
 const EXPORTS_PORTAL = [
   'MARCA', 'AVISO', 'PULAR', 'MENU_ROTULO', 'TEMA', 'ROTULOS', 'LLMS', 'MENU', 'RODAPE', 'CATEGORIAS',
   'RELACOES', 'REGISTRO', 'PAGINAS', 'FERRAMENTAS_MCP', 'MENSAGENS', 'INSTRUCOES_MCP', 'NO_SITE', 'TEMAS',
-  'CONDICOES', 'AREAS', 'REGULACAO', 'QUEM_FAZ', 'PONTE', 'CODIGOS_CID',
+  'CONDICOES', 'AREAS', 'REGULACAO', 'QUEM_FAZ', 'PONTE', 'CODIGOS_CID', 'PROFISSIONAIS',
 ];
 
 export const CAMINHO_SKILL = join(RAIZ, 'skill', 'neurodados', 'SKILL.md');

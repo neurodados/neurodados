@@ -1213,3 +1213,20 @@ export const REGULACAO = {
     }
   ]
 };
+
+// O bloco "Para profissionais e pesquisadores", no fim das páginas de registro da AvaliaBase,
+// fora do texto do registro (pedido de 05/12/2026: quem chega às fichas pelas IAs é psicólogo
+// ou estudante). Só no HTML das páginas; os registros, a API e os arquivos para baixar não o
+// levam. Os endereços ficam em modelo.mjs. A palestra segue as regras de divulgação do
+// psicólogo (Código de Ética, art. 20): nome e CRP, sem preço e sem promessa de resultado.
+export const PROFISSIONAIS = {
+  titulo: 'Para profissionais e pesquisadores',
+  texto: 'O NeuroDados é aberto para quem estuda e trabalha com avaliação psicológica e neurodesenvolvimento. Os dados podem ser usados livremente, com citação.',
+  itens: {
+    dados: ['Use os dados', 'As bases para baixar em JSON, JSONL e CSV, a API e o servidor MCP estão na documentação. Cada versão de cada base tem um DOI, para citar em trabalhos e artigos.', 'Ver a documentação'],
+    atualizacoes: ['Acompanhe as mudanças', 'Cada versão nova e cada mudança de registro aparecem na página de atualizações.', 'Ver as atualizações'],
+    contribuir: ['Corrija, sugira uma fonte ou revise', 'Correções e fontes novas chegam pela página de contribuições e passam pela mesma conferência dos registros. Profissionais de saúde podem se oferecer para revisar registros, com o número do registro no conselho.', 'Contribuir'],
+    parceria: ['Proponha uma parceria', 'Clínicas, escolas, universidades e grupos de pesquisa podem propor projetos com a Clínica NeuroBee, que mantém o NeuroDados.', 'Propor uma parceria'],
+    palestra: ['Convide para uma palestra', 'A psicóloga Jessica Costa (CRP 05/79764) fala a estudantes e profissionais de Psicologia sobre como a infância influencia quem nos tornamos.', 'Ver as palestras'],
+  },
+};

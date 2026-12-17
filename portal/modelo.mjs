@@ -5,7 +5,7 @@
 
 import {
   MARCA, AVISO, PULAR, MENU_ROTULO, MENU, RODAPE, TEMA, CATEGORIAS, RELACOES, REGISTRO, PAGINAS,
-  FERRAMENTAS_MCP, ROTULOS, TEMAS, CONDICOES, AREAS, REGULACAO, QUEM_FAZ, PONTE, CODIGOS_CID,
+  FERRAMENTAS_MCP, ROTULOS, TEMAS, CONDICOES, AREAS, REGULACAO, QUEM_FAZ, PONTE, CODIGOS_CID, PROFISSIONAIS,
 } from './textos.mjs';
 
 // A ponte para a página da clínica do mesmo tema (PONTE.paginas): qual página cada registro leva.
@@ -123,6 +123,26 @@ function quadroQuemFaz() {
 </div>
 <p class="quem-faz__nota">${esc(Q.nota)}</p>
 </div></section>`;
+}
+
+// O bloco "Para profissionais e pesquisadores" (textos.mjs, PROFISSIONAIS), no fim das páginas
+// de registro da AvaliaBase. Os cliques vão pelo evento do quadro (data-quadro, medicao.js), com o
+// destino prof-*, que a tag neurodados_quadro do container já manda ao GA4 com o parâmetro destino.
+// Os links para a clínica levam a origem (utm), como a ponte, para o formulário dela registrar de onde veio.
+const UTM_PROFISSIONAIS = 'utm_source=neurodados&utm_medium=referral&utm_campaign=profissionais';
+const CAMINHO_PARCERIA = '/parcerias';
+function blocoProfissionais(ctx) {
+  const P = PROFISSIONAIS;
+  const destinos = {
+    dados: `${ctx.prefixo}/documentacao`,
+    atualizacoes: `${ctx.prefixo}/atualizacoes`,
+    contribuir: `${ctx.prefixo}/contribuicoes`,
+    parceria: `${ctx.mantenedorUrl}${CAMINHO_PARCERIA}?${UTM_PROFISSIONAIS}`,
+    palestra: `${ctx.mantenedorUrl}/palestras?${UTM_PROFISSIONAIS}`,
+  };
+  const itens = Object.entries(P.itens).map(([chave, [titulo, texto, rotulo]]) =>
+    `<li><strong>${esc(titulo)}.</strong> ${esc(texto)} <a href="${destinos[chave]}" data-quadro="prof-${chave}">${esc(rotulo)}</a></li>`).join('');
+  return `<section class="profissionais" aria-labelledby="profissionais-titulo"><h2 id="profissionais-titulo">${esc(P.titulo)}</h2><p>${esc(P.texto)}</p><ul class="profissionais__lista">${itens}</ul></section>`;
 }
 
 export function esc(s) {
@@ -700,7 +720,8 @@ ${ponte}
 ${classif}
 ${relacionados}
 <h2>${esc(R.limitacoes)}</h2><ul>${r.limitacoes.map((l) => `<li>${esc(l)}</li>`).join('')}</ul>
-<h2>${esc(R.fontes)}</h2>${fontes}`;
+<h2>${esc(R.fontes)}</h2>${fontes}
+${base.id === 'avaliabase' ? blocoProfissionais(ctx) : ''}`;
   const lateral = `<aside class="artigo__lateral">
 <div class="lateral__bloco${rev.situacao === 'revisado' ? ' revisado' : ''}"><h2>${esc(R.situacao)}</h2><p>${esc(situacaoTexto)}</p><p>${esc(fmt(R.versao, { versao: r.versao, data: porExtenso(r.atualizado_em) }))}</p></div>
 <div class="lateral__bloco"><h2>${esc(R.citar)}</h2><p>${esc(fmt(R.citacao, { nome: nomeComSigla(r), base: nomeBase, versaoBase: base.dataset.versao, ano, url }))}</p></div>

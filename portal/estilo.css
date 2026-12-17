@@ -516,6 +516,10 @@ a.selo:hover { color: var(--selo-texto); text-decoration: underline; }
 /* A ponte para a página da clínica do mesmo tema, depois dos pontos principais. */
 .ponte { margin-block: 1.25rem; padding: 0.75rem 1rem; border-left: 3px solid var(--borda-destaque); background: var(--fundo-alt); border-radius: 0 0.5rem 0.5rem 0; }
 .ponte a { font-weight: 600; }
+.profissionais { margin-block: 2rem 0.5rem; padding: 1rem 1.25rem; border-left: 3px solid var(--borda-destaque); background: var(--fundo-alt); border-radius: 0 0.5rem 0.5rem 0; }
+.profissionais h2 { margin-top: 0; }
+.profissionais__lista li { margin-block: 0.5rem; }
+.profissionais__lista a { font-weight: 600; white-space: nowrap; }
 
 /* ---- faixas ---- */
 .secao { padding-block: var(--secao); }

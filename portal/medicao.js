@@ -12,7 +12,8 @@
    como no site da clínica, porque a política de privacidade de 24/11/2026 não diz mais que o
    navegador guarda a escolha.
    O NeuroDados não tem formulário; os eventos próprios são o download de uma base (o nome do
-   arquivo, mais nada) e o clique num botão do quadro "Quem faz o NeuroDados" (o destino).
+   arquivo, mais nada) e o clique num botão do quadro "Quem faz o NeuroDados" (o destino), que vale também
+   para os links do bloco "Para profissionais e pesquisadores" da AvaliaBase (destino prof-*).
    O Cloudflare Web Analytics não passa por aqui: a zona injeta o beacon sozinha. */
 (function () {
   'use strict';
