@@ -55,7 +55,7 @@
     }
   ],
   "limitacoes": [
-    "Nesta base, \"não consta\" quer dizer só que as escalas Vineland não apareceu nas listas do SATEPSI na data da consulta. A situação pode mudar, e a lista do Conselho Federal de Psicologia deve ser conferida na data do uso.",
+    "Nesta base, \"não consta\" quer dizer só que as escalas Vineland não apareceram nas listas do SATEPSI na data da consulta. A situação pode mudar, e a lista do Conselho Federal de Psicologia deve ser conferida na data do uso.",
     "O registro não descreve o conteúdo do instrumento, as normas nem os estudos feitos com ele."
   ],
   "fontes": [
@@ -66,7 +66,7 @@
       "autor": "Conselho Federal de Psicologia (CFP)",
       "ano": 2026,
       "url": "https://satepsi.cfp.org.br/testesFavoraveis.cfm",
-      "referencia": "busca sem filtro feita em 29/11/2026, que traz todos os testes favoráveis; as escalas Vineland não aparece",
+      "referencia": "busca sem filtro feita em 29/11/2026, que traz todos os testes favoráveis; as escalas Vineland não aparecem",
       "consultado_em": "2026-11-29"
     },
     {
@@ -76,7 +76,7 @@
       "autor": "Conselho Federal de Psicologia (CFP)",
       "ano": 2026,
       "url": "https://satepsi.cfp.org.br/testesDesfavoraveis.cfm",
-      "referencia": "busca sem filtro feita em 29/11/2026; as escalas Vineland não aparece",
+      "referencia": "busca sem filtro feita em 29/11/2026; as escalas Vineland não aparecem",
       "consultado_em": "2026-11-29"
     },
     {
@@ -86,7 +86,7 @@
       "autor": "Conselho Federal de Psicologia (CFP)",
       "ano": 2026,
       "url": "https://satepsi.cfp.org.br/testesNaoAvaliados.cfm",
-      "referencia": "busca sem filtro feita em 29/11/2026; as escalas Vineland não aparece",
+      "referencia": "busca sem filtro feita em 29/11/2026; as escalas Vineland não aparecem",
       "consultado_em": "2026-11-29"
     },
     {
@@ -96,7 +96,7 @@
       "autor": "Conselho Federal de Psicologia (CFP)",
       "ano": 2026,
       "url": "https://satepsi.cfp.org.br/testesNaoPrivativos.cfm",
-      "referencia": "busca sem filtro feita em 29/11/2026; as escalas Vineland não aparece",
+      "referencia": "busca sem filtro feita em 29/11/2026; as escalas Vineland não aparecem",
       "consultado_em": "2026-11-29"
     },
     {
@@ -124,18 +124,30 @@
   ],
   "estado": "publicado",
   "revisao": {
-    "situacao": "conferido_nas_fontes",
+    "situacao": "revisado",
     "conferido_em": "2026-11-29",
-    "revisores": []
+    "revisores": [
+      {
+        "nome": "Jessica Costa",
+        "conselho": "CRP",
+        "registro": "05/79764",
+        "data": "2026-12"
+      }
+    ]
   },
-  "versao": "1.0",
+  "versao": "1.1",
   "criado_em": "2026-11-29",
-  "atualizado_em": "2026-11-29",
+  "atualizado_em": "2026-12-20",
   "historico": [
     {
       "versao": "1.0",
       "data": "2026-11-29",
       "mudanca": "Primeira versão."
+    },
+    {
+      "versao": "1.1",
+      "data": "2026-12-20",
+      "mudanca": "Revisão de Jessica Costa, psicóloga (CRP 05/79764), e correção de concordância nas limitações e nas fontes."
     }
   ]
 }

@@ -4,13 +4,13 @@
   "nome": "AvaliaBase",
   "titulo": "AvaliaBase: avaliação psicológica e neuropsicológica",
   "descricao": "Base aberta sobre a avaliação psicológica e neuropsicológica: o que é, como acontece, os documentos que ela gera, como o Conselho Federal de Psicologia avalia os testes psicológicos no Sistema de Avaliação de Testes Psicológicos (SATEPSI) e a situação de testes e instrumentos nele, com a data da consulta. Nenhum registro traz item, prancha, estímulo ou resposta de teste.",
-  "versao": "2026.12.01",
+  "versao": "2026.12.20",
   "mantenedor": {
     "nome": "Clínica NeuroBee",
     "url": "https://clinicaneurobee.com.br"
   },
   "criado_em": "2026-11-09",
-  "atualizado_em": "2026-12-01",
+  "atualizado_em": "2026-12-20",
   "licenca": {
     "nome": "Creative Commons Atribuição 4.0 Internacional",
     "sigla": "CC BY 4.0",
@@ -18,7 +18,7 @@
     "url": "https://creativecommons.org/licenses/by/4.0/deed.pt_BR"
   },
   "metodologia": "https://clinicaneurobee.com.br/neurodados/metodologia",
-  "doi": "10.5281/zenodo.24724881",
+  "doi": "10.5281/zenodo.25462076",
   "huggingface": "https://huggingface.co/datasets/neurodados/avaliabase",
   "palavras_chave": [
     "avaliação psicológica",
@@ -56,6 +56,11 @@
       "versao": "2026.12.01",
       "data": "2026-12-01",
       "mudanca": "Doze instrumentos novos, com a situação no SATEPSI na consulta de 29/11/2026: SNAP-IV, SRS-2, Vineland, WCST, RAVLT, Figuras Complexas de Rey, ADOS-2, Bayley-III, WASI, BPA-2, FDT e TAVIS-4."
+    },
+    {
+      "versao": "2026.12.20",
+      "data": "2026-12-20",
+      "mudanca": "Doze instrumentos revisados por Jessica Costa, psicóloga (CRP 05/79764): SNAP-IV, SRS-2, Vineland, WCST, RAVLT, Figuras Complexas de Rey, ADOS-2, Bayley-III, WASI, BPA-2, FDT e TAVIS-4. Na Vineland, correção de concordância no texto."
     }
   ]
 }

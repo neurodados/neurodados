@@ -1,5 +1,9 @@
 # Mudanças
 
+## AvaliaBase 2026.12.20
+
+- Doze instrumentos revisados por Jessica Costa, psicóloga (CRP 05/79764): SNAP-IV, SRS-2, Vineland, WCST, RAVLT, Figuras Complexas de Rey, ADOS-2, Bayley-III, WASI, BPA-2, FDT e TAVIS-4. Na Vineland, correção de concordância no texto.
+
 ## IntervenBase 2026.12.14
 
 - O registro de psicopedagogia passou à versão 1.1, atualizado pela Lei nº 15.519/2026, pelo veto ao art. 2º e pela situação do PL nº 116/2024 em 14 de dezembro de 2026.
