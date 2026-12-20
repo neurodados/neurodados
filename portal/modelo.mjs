@@ -87,6 +87,17 @@ const PONTE_POR_REGISTRO = {
   'evidenciabase.polanczyk-2014-tdah-tres-decadas': 'tdah',
   'evidenciabase.reichow-2018-intervencao-comportamental-intensiva-precoce': 'aba',
 };
+// O artigo da responsável técnica no site dela (PONTE.artigos), logo abaixo da ponte para a clínica.
+const ARTIGO_POR_REGISTRO = {
+  'avaliabase.laudo-psicologico': 'jessica-laudo',
+  'intervenbase.cobertura-dos-planos-de-saude': 'jessica-planos',
+};
+function linhaDoArtigo(r) {
+  const chave = ARTIGO_POR_REGISTRO[r.id];
+  if (!chave) return '';
+  const [url, titulo] = PONTE.artigos[chave];
+  return `\n<p class="ponte">${fmtHtml(PONTE.fraseArtigo, { titulo: `<a href="${url}" target="_blank" rel="noopener" data-ponte="${chave}">${esc(titulo)}</a>` })}</p>`;
+}
 // NeuroDireitos: a primeira regra que servir. A área que conta é a principal (a primeira da lista).
 function ponteDaNorma(r) {
   const area = (r.areas || [])[0];
@@ -109,16 +120,29 @@ function linkDaPonte(ctx, chave) {
 // O link para a Otimiza.pro leva a origem (utm), para a medição do site dela; os da clínica ficam no
 // mesmo domínio e são medidos pelo evento de clique (medicao.js), sem utm.
 const UTM_OTIMIZA = 'utm_source=neurodados&utm_medium=referral&utm_campaign=quem-faz';
-function quadroQuemFaz() {
+// O nome da responsável técnica leva ao site dela só nas páginas que falam de quem responde pelo portal.
+const PAGINAS_LINK_RESPONSAVEL = ['/sobre', '/governanca'];
+
+// O texto com o nome da pessoa (achada pelo registro no conselho, que está no próprio texto) como link para
+// a página dela (ctx.revisoresLd). O texto não muda; sem a pessoa ou sem a página, volta só escapado.
+function comLinkDaPessoa(ctx, texto, destino) {
+  const achado = Object.entries(ctx.revisoresLd || {}).find(([ident, p]) => p.site && texto.includes(ident) && texto.includes(p.nome));
+  if (!achado) return esc(texto);
+  const { nome, site } = achado[1];
+  return esc(texto).replace(esc(nome), () => `<a href="${site}" target="_blank" rel="noopener" data-quadro="${destino}">${esc(nome)}</a>`);
+}
+
+function quadroQuemFaz(ctx, caminho) {
   const Q = QUEM_FAZ;
   const C = Q.clinica;
   const O = Q.otimiza;
+  const responsavel = PAGINAS_LINK_RESPONSAVEL.includes(caminho) ? comLinkDaPessoa(ctx, C.responsavel, 'jessicacostapsi') : esc(C.responsavel);
   const destinos = ['clinica-terapia-online', 'clinica-avaliacao'];
   const botoesClinica = C.botoes.map(([rotulo, url], i) => `<a class="btn btn-pequeno${i ? ' btn-contorno' : ''}" href="${url}" data-quadro="${destinos[i] || 'clinica'}">${esc(rotulo)}</a>`).join('');
   return `<section class="secao secao-alt quem-faz" aria-labelledby="quem-faz-titulo"><div class="container">
 <h2 id="quem-faz-titulo">${esc(Q.titulo)}</h2>
 <div class="grade grade-2 quem-faz__grade">
-<article class="cartao quem-faz__cartao"><p class="quem-faz__papel">${esc(C.papel)}</p><h3>${esc(C.nome)}</h3><p>${esc(C.texto)}</p><p class="meta">${esc(C.responsavel)}</p><p class="cartao__acao grupo-btn">${botoesClinica}</p></article>
+<article class="cartao quem-faz__cartao"><p class="quem-faz__papel">${esc(C.papel)}</p><h3>${esc(C.nome)}</h3><p>${esc(C.texto)}</p><p class="meta">${responsavel}</p><p class="cartao__acao grupo-btn">${botoesClinica}</p></article>
 <article class="cartao quem-faz__cartao"><p class="quem-faz__papel">${esc(O.papel)}</p><h3>${esc(O.nome)}</h3><p>${esc(O.texto)}</p><p class="cartao__acao grupo-btn"><a class="btn btn-pequeno btn-contorno" href="${O.botao[1]}?${UTM_OTIMIZA}" target="_blank" rel="noopener" data-quadro="otimiza">${esc(O.botao[0])}</a></p></article>
 </div>
 <p class="quem-faz__nota">${esc(Q.nota)}</p>
@@ -259,7 +283,7 @@ ${seletorTema}
 </div></header>
 <main id="conteudo">
 ${trilhaHtml(ctx, trilha)}${corpo}
-${quadroQuemFaz()}
+${quadroQuemFaz(ctx, caminho)}
 </main>
 <footer class="rodape"><div class="container">
 <div class="rodape__grade">
@@ -363,7 +387,11 @@ export function paginaInicio(ctx, resumos) {
 
 export function paginaTexto(ctx, chave, caminho) {
   const P = PAGINAS[chave];
-  const corpo = abertura({ h1: P.h1, chamada: P.intro, estreita: true }) + faixaTexto(secoes(P.secoes, { email: mailto(ctx) }), 'secao--junta');
+  const vars = { email: mailto(ctx) };
+  // Link de fora no meio do parágrafo (a página Sobre): o mesmo rel do quadro, sem nofollow, e o clique
+  // pelo evento do quadro (data-quadro, medicao.js).
+  if (P.evolario) vars.evolario = `<a href="${P.evolario[1]}" target="_blank" rel="noopener" data-quadro="evolario">${esc(P.evolario[0])}</a>`;
+  const corpo = abertura({ h1: P.h1, chamada: P.intro, estreita: true }) + faixaTexto(secoes(P.secoes, vars), 'secao--junta');
   return pagina(ctx, { caminho, titulo: P.titulo, descricao: P.descricao, corpo, grafo: [paginaWeb(ctx, caminho, P.titulo)], trilha: trilhaSimples(caminho, P.h1) });
 }
 
@@ -716,14 +744,14 @@ ${blocoInstrumento(r, refs)}
 ${blocoNorma(r, refs)}
 ${blocoIntervencao(r)}
 <h2>${esc(evidencia ? R.resultados : R.afirmacoes)}</h2>${afirmacoes}
-${ponte}
+${ponte}${linhaDoArtigo(r)}
 ${classif}
 ${relacionados}
 <h2>${esc(R.limitacoes)}</h2><ul>${r.limitacoes.map((l) => `<li>${esc(l)}</li>`).join('')}</ul>
 <h2>${esc(R.fontes)}</h2>${fontes}
 ${base.id === 'avaliabase' ? blocoProfissionais(ctx) : ''}`;
   const lateral = `<aside class="artigo__lateral">
-<div class="lateral__bloco${rev.situacao === 'revisado' ? ' revisado' : ''}"><h2>${esc(R.situacao)}</h2><p>${esc(situacaoTexto)}</p><p>${esc(fmt(R.versao, { versao: r.versao, data: porExtenso(r.atualizado_em) }))}</p></div>
+<div class="lateral__bloco${rev.situacao === 'revisado' ? ' revisado' : ''}"><h2>${esc(R.situacao)}</h2><p>${rev.situacao === 'revisado' ? comLinkDaPessoa(ctx, situacaoTexto, 'jessicacostapsi-revisao') : esc(situacaoTexto)}</p><p>${esc(fmt(R.versao, { versao: r.versao, data: porExtenso(r.atualizado_em) }))}</p></div>
 <div class="lateral__bloco"><h2>${esc(R.citar)}</h2><p>${esc(fmt(R.citacao, { nome: nomeComSigla(r), base: nomeBase, versaoBase: base.dataset.versao, ano, url }))}</p></div>
 <div class="lateral__bloco"><h2>${esc(R.dados)}</h2><p>${fmtHtml(R.dadosTexto, { api: `<a href="${api}">${esc(api.replace('https://', ''))}</a>` })}</p></div>
 </aside>`;
@@ -771,7 +799,7 @@ ${lateral}</div></section>
   if (rev.situacao === 'revisado' && revisor) {
     const ident = `${revisor.conselho} ${revisor.registro}`;
     const conhecido = (ctx.revisoresLd || {})[ident];
-    noRevisor = { '@type': 'Person', ...(conhecido ? { '@id': conhecido.id, url: conhecido.url } : {}), name: revisor.nome, identifier: ident };
+    noRevisor = { '@type': 'Person', ...(conhecido ? { '@id': conhecido.id, url: conhecido.url, ...(conhecido.site ? { sameAs: [conhecido.site] } : {}) } : {}), name: revisor.nome, identifier: ident };
     revisaoLd = { reviewedBy: conhecido ? { '@id': conhecido.id } : noRevisor, lastReviewed: revisor.data };
   }
   const grafo = [

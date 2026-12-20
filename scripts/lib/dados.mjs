@@ -26,8 +26,9 @@ export const SITE = {
   // direto). Só entra na montagem --publicar.
   gtm: 'GTM-53KHZW5R',
   // Quem revisa registros e já tem nó no site da clínica: o reviewedBy aponta para o mesmo @id.
+  // O `site` é a página da pessoa no site dela: recebe o link no nome e entra como sameAs.
   revisoresLd: {
-    'CRP 05/79764': { id: 'https://clinicaneurobee.com.br/#jessica', url: 'https://clinicaneurobee.com.br/jessica-costa' },
+    'CRP 05/79764': { nome: 'Jessica Costa', id: 'https://clinicaneurobee.com.br/#jessica', url: 'https://clinicaneurobee.com.br/jessica-costa', site: 'https://jessicacostapsi.com/biografia' },
   },
 };
 export const URL_BASE = SITE.origem + SITE.prefixo;

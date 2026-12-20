@@ -155,6 +155,12 @@ export const PONTE = {
     'cid-tdah': ['/artigos/cid-do-tdah', 'CID do TDAH: o que significam os códigos F90 da CID-10 e 6A05 da CID-11'],
     'teste-de-tdah': ['/artigos/teste-de-tdah', 'Teste de TDAH: por que nenhum exame confirma sozinho e o que a avaliação usa'],
   },
+  // O artigo da responsável técnica no site dela, só nos registros em que o tema é o mesmo (aprovado em 20/12/2026).
+  fraseArtigo: 'A psicóloga Jessica Costa (CRP 05/79764), Responsável Técnica da Clínica NeuroBee, tem um artigo sobre este tema: {titulo}.',
+  artigos: {
+    'jessica-laudo': ['https://jessicacostapsi.com/artigos/laudo-psicologico', 'Laudo psicológico: o que é, para que serve e como pedir'],
+    'jessica-planos': ['https://jessicacostapsi.com/artigos/plano-de-saude-cobre-avaliacao-neuropsicologica', 'Plano de saúde cobre avaliação neuropsicológica? E o SUS?'],
+  },
 };
 
 // A página dos códigos CID do neurodesenvolvimento (aprovada em 29/11/2026). Os códigos e os títulos oficiais vêm dos registros da NeuroBase.
@@ -492,6 +498,8 @@ export const PAGINAS = {
     titulo: 'Sobre o NeuroDados Brasil | Quem mantém e como funciona',
     descricao: 'O NeuroDados Brasil é uma iniciativa de dados abertos mantida pela Clínica NeuroBee, com governança própria e a fonte de cada informação.',
     h1: 'Sobre o NeuroDados Brasil',
+    // O link do {evolario} em "Conflito de interesse": rótulo e endereço.
+    evolario: ['Evolário', 'https://otimizapro.com/evolario'],
     secoes: [
       {
         titulo: 'Quem mantém',
@@ -504,6 +512,7 @@ export const PAGINAS = {
         titulo: 'Conflito de interesse',
         paragrafos: [
           'A Clínica NeuroBee presta serviços de psicologia e de avaliação neuropsicológica, e a Otimiza.pro vende software e serviços. Por isso, nenhum registro indica, recomenda ou cita a clínica, a Otimiza.pro, os profissionais ou os preços delas.',
+          'A Clínica NeuroBee usa na gestão da clínica o {evolario}, sistema para clínica de terapias da Otimiza.pro. Os registros do NeuroDados não vêm do Evolário nem de prontuários de pacientes: cada afirmação é conferida em fontes públicas, como diz a metodologia.',
         ],
       },
       {
