@@ -122,6 +122,8 @@ export const PONTE = {
   // A terapia online, para quem lê de todo o Brasil, nas páginas de condição e de norma: depois da ponte, ou sozinha quando não há ponte.
   online: 'A clínica também tem psicologia online para crianças e adolescentes de todo o Brasil: {titulo}.',
   soOnline: 'A Clínica NeuroBee, que mantém o NeuroDados, tem psicologia online para crianças e adolescentes de todo o Brasil: {titulo}.',
+  // O guia dos testes da clínica, na mesma linha da ponte, nos testes que estão nele e no SATEPSI.
+  guiaTestes: 'A clínica também tem o {titulo}.',
   paginas: {
     'wisc-iv': ['/artigos/wisc-iv', 'WISC-IV: o que é a escala, para que idade serve e como ler os índices'],
     'avaliacao-adultos': ['/avaliacao-neuropsicologica-adultos', 'Avaliação neuropsicológica de adultos: um retrato de como a sua mente funciona hoje'],
@@ -158,6 +160,7 @@ export const PONTE = {
     'cid-tdah': ['/artigos/cid-do-tdah', 'CID do TDAH: o que significam os códigos F90 da CID-10 e 6A05 da CID-11'],
     'teste-de-tdah': ['/artigos/teste-de-tdah', 'Teste de TDAH: por que nenhum exame confirma sozinho e o que a avaliação usa'],
     ciptea: ['/artigos/ciptea-no-rio-de-janeiro', 'Ciptea no Rio de Janeiro: como pedir a carteira da pessoa com autismo'],
+    'guia-testes': ['/testes-para-criancas-e-adolescentes', 'Guia dos testes para crianças e adolescentes, por idade'],
     'terapia-online': ['/atendimento-online', 'Terapia online para crianças e adolescentes: como é a sessão por vídeo e o que é presencial'],
   },
   // O artigo da responsável técnica no site dela, só nos registros em que o tema é o mesmo (aprovado em 20/12/2026).

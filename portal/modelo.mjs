@@ -92,6 +92,10 @@ const PONTE_POR_REGISTRO = {
   'evidenciabase.polanczyk-2014-tdah-tres-decadas': 'tdah',
   'evidenciabase.reichow-2018-intervencao-comportamental-intensiva-precoce': 'aba',
 };
+// Os registros que também levam ao guia dos testes da clínica (PONTE.guiaTestes): só os testes que estão nele, e o SATEPSI.
+const COM_GUIA_DOS_TESTES = new Set([
+  'wisc-iv', 'wasi', 'wais-iii', 'matrizes-progressivas-coloridas-de-raven', 'bpa-2', 'fdt', 'tavis-4', 'wcst', 'neupsilin-inf', 'ravlt', 'satepsi',
+].map((s) => `avaliabase.${s}`));
 // O artigo da responsável técnica no site dela (PONTE.artigos), logo abaixo da ponte para a clínica.
 const ARTIGO_POR_REGISTRO = {
   'avaliabase.laudo-psicologico': 'jessica-laudo',
@@ -731,7 +735,7 @@ export function paginaRegistro(ctx, base, r, indice, resumo) {
   // Nas condições da NeuroBase e nas normas, a terapia online entra depois da ponte, ou sozinha quando não há ponte.
   const online = base.id === 'neurodireitos' || (base.id === 'neurobase' && CONDICOES_MEDICAS.has(r.categoria)) ? linkDaPonte(ctx, 'terapia-online') : null;
   const ponte = chavePonte
-    ? `<p class="ponte">${fmtHtml(PONTE.frase, { titulo: linkDaPonte(ctx, chavePonte) })}${online ? ' ' + fmtHtml(PONTE.online, { titulo: online }) : ''}</p>`
+    ? `<p class="ponte">${fmtHtml(PONTE.frase, { titulo: linkDaPonte(ctx, chavePonte) })}${COM_GUIA_DOS_TESTES.has(r.id) ? ' ' + fmtHtml(PONTE.guiaTestes, { titulo: linkDaPonte(ctx, 'guia-testes') }) : ''}${online ? ' ' + fmtHtml(PONTE.online, { titulo: online }) : ''}</p>`
     : online ? `<p class="ponte">${fmtHtml(PONTE.soOnline, { titulo: online })}</p>` : '';
   const rel = (r.relacionados || []).filter((x) => indice.has(x.id));
   const relacionados = rel.length
