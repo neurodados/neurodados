@@ -1,5 +1,9 @@
 # Mudanças
 
+## NeuroDireitos 2026.12.20
+
+- Dez normas revisadas por Jessica Costa, psicóloga (CRP 05/79764): Portaria de Consolidação GM/MS nº 3/2017, Lei nº 14.937/2003 de Minas Gerais, RN ANS nº 539/2022, Lei nº 8.742/1993, Decreto nº 6.214/2007, RN ANS nº 541/2022, Decreto nº 8.368/2014, Lei nº 13.146/2015, Decreto nº 7.611/2011 e Lei nº 12.764/2012.
+
 ## AvaliaBase 2026.12.20
 
 - Doze instrumentos revisados por Jessica Costa, psicóloga (CRP 05/79764): SNAP-IV, SRS-2, Vineland, WCST, RAVLT, Figuras Complexas de Rey, ADOS-2, Bayley-III, WASI, BPA-2, FDT e TAVIS-4. Na Vineland, correção de concordância no texto.

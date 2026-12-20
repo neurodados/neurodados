@@ -195,6 +195,8 @@ export const CODIGOS_CID = {
   colunas: ['Código', 'Título oficial', 'Registro'],
   notaCid10: 'Os títulos da CID-10 são os oficiais da versão em português, como "Retardo mental". O registro de cada condição traz o nome usado hoje.',
   ponte: 'A Clínica NeuroBee, que mantém o NeuroDados, explica os códigos do autismo e do TDAH em: {autismo}; {tdah}.',
+  // Quem revisou a página (a frase é a de REGISTRO.situacoes.revisado). Aprovado em 20/12/2026.
+  revisao: { nome: 'Jessica Costa', conselho: 'CRP', registro: '05/79764', data: '2026-12' },
 };
 
 // As categorias de cada base, na ordem em que aparecem na página da base.

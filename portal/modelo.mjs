@@ -876,6 +876,7 @@ export function paginaCodigosCid(ctx, publicos, resumo) {
 ${tabela('CID-11', P.tabelaCid11)}
 ${tabela('CID-10', P.tabelaCid10)}
 <p class="nota">${esc(P.notaCid10)}</p>
+${P.revisao ? `<p class="nota">${esc(fmt(REGISTRO.situacoes.revisado, { ...P.revisao, data: porExtenso(P.revisao.data) }))}</p>` : ''}
 <p class="ponte">${ponte}</p>
 ${aviso()}`;
   const corpo = abertura({ h1: P.h1, estreita: true }) + faixaTexto(texto, 'secao--junta');
