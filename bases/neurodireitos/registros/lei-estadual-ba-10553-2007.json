@@ -1,0 +1,141 @@
+{
+  "$schema": "../../../schemas/neurodireitos.schema.json",
+  "id": "neurodireitos.lei-estadual-ba-10553-2007",
+  "slug": "lei-estadual-ba-10553-2007",
+  "base": "neurodireitos",
+  "nome": "Lei nº 10.553, de 23 de março de 2007, do Estado da Bahia",
+  "categoria": "lei",
+  "norma": {
+    "tipo": "lei",
+    "numero": "10.553",
+    "data": "2007-03-23",
+    "orgao": "Assembleia Legislativa do Estado da Bahia",
+    "ementa": "Determina a obrigatoriedade do Governo do Estado da Bahia proporcionar tratamento especializado, educação e assistência específicas a todos os autistas do Estado, independentemente de idade.",
+    "abrangencia": "estadual",
+    "uf": "BA",
+    "vigencia": {
+      "situacao": "vigente",
+      "conferido_em": "2026-12-17"
+    },
+    "fonte": "f1"
+  },
+  "condicoes": [
+    "tea"
+  ],
+  "areas": [
+    "saude",
+    "educacao",
+    "assistencia_social",
+    "transporte"
+  ],
+  "definicao": "A Lei estadual nº 10.553/2007 diz que é obrigação do Estado da Bahia manter unidades de atendimento integrado de saúde e educação para pessoas com autismo e prestar a elas assistência que inclui diagnóstico precoce e tratamento integrado. Prevê também transporte para o ensino e a saúde e o uso de vagas de estacionamento reservadas a pessoas com deficiência.",
+  "afirmacoes": [
+    {
+      "texto": "É obrigação do Estado manter unidades específicas para o atendimento integrado de saúde e educação a pessoas com autismo, por convênio ou parceria com a iniciativa privada, separadas das unidades que atendem pessoas com outros transtornos mentais (art. 1º, caput).",
+      "fontes": [
+        "f1"
+      ]
+    },
+    {
+      "texto": "O Estado deve fazer campanhas de esclarecimento sobre o autismo, inclusive com informações às Polícias Civil e Militar e ao Corpo de Bombeiros (art. 1º, § 2º).",
+      "fontes": [
+        "f1"
+      ]
+    },
+    {
+      "texto": "A assistência que o Estado deve prestar à pessoa com autismo e outro transtorno global do desenvolvimento inclui o diagnóstico precoce, entre os 14 e os 20 meses de idade, e o tratamento integrado em fonoaudiologia, pedagogia, psicologia, psiquiatria infantil, fisioterapia e neurologia (art. 2º, I e II).",
+      "fontes": [
+        "f1"
+      ]
+    },
+    {
+      "texto": "A lei prevê ainda uma unidade de pronto-socorro para atendimento exclusivo de pessoas autistas e a criação de um Centro de Atenção Psicossocial (CAPS3) com leitos para permanência provisória em crise, com atendimento 24 horas (art. 2º, IV e V).",
+      "fontes": [
+        "f1"
+      ]
+    },
+    {
+      "texto": "Para o aluno autista em condições de frequentar a escola regular, a rede pública estadual e as escolas conveniadas municipais e da rede privada devem ter assistentes sociais e orientadores pedagógicos com especialização no atendimento a autistas (art. 2º, parágrafo único).",
+      "fontes": [
+        "f1"
+      ]
+    },
+    {
+      "texto": "O Governo do Estado deve capacitar os seus profissionais que atendem pessoas com autismo e incluí-las no Programa de Distribuição de Medicamentos de Alto Custo do Ministério da Saúde, por meio da Secretaria da Saúde (art. 4º).",
+      "fontes": [
+        "f1"
+      ]
+    },
+    {
+      "texto": "É dever do Estado arcar com o transporte coletivo ou individual de pessoas autistas para o ensino e a assistência à saúde, e o veículo que conduz pessoa autista pode usar as vagas de estacionamento reservadas às pessoas com deficiência (art. 5º e parágrafo único).",
+      "fontes": [
+        "f1"
+      ]
+    }
+  ],
+  "relacionados": [
+    {
+      "id": "neurodireitos.lei-12764-2012",
+      "tipo": "relacionado"
+    },
+    {
+      "id": "neurodireitos.lei-13146-2015",
+      "tipo": "relacionado"
+    },
+    {
+      "id": "neurobase.tea",
+      "tipo": "relacionado"
+    },
+    {
+      "id": "neurodireitos.lei-estadual-rj-9395-2021",
+      "tipo": "relacionado"
+    },
+    {
+      "id": "neurodireitos.lei-estadual-sp-17158-2019",
+      "tipo": "relacionado"
+    },
+    {
+      "id": "neurodireitos.lei-estadual-mg-24786-2024",
+      "tipo": "relacionado"
+    },
+    {
+      "id": "neurodireitos.lei-estadual-pr-21964-2024",
+      "tipo": "relacionado"
+    }
+  ],
+  "limitacoes": [
+    "Conteúdo informativo: não é orientação jurídica. O texto oficial, no Legisla Bahia, base de legislação da Casa Civil do Estado da Bahia, é o que vale.",
+    "A lei foi promulgada pela Presidência da Assembleia Legislativa (art. 80, § 7º, da Constituição do Estado da Bahia), como diz o preâmbulo do texto. A página do Legisla Bahia não informa a data de publicação no Diário Oficial, que não foi conferida.",
+    "A lei usa termos e referências da época (\"portadores de autismo\", \"transtorno global do desenvolvimento\", Portaria GM nº 1.635/2002). O registro não afirma como o Estado executa hoje cada medida nem se as unidades previstas existem.",
+    "Vigência conferida no Legisla Bahia em 17 de dezembro de 2026: a página não traz nota de alteração nem de revogação. Não foi achado regulamento. Não foi feita busca de ações de inconstitucionalidade no STF nem no Tribunal de Justiça do Estado."
+  ],
+  "fontes": [
+    {
+      "id": "f1",
+      "tipo": "lei",
+      "titulo": "Lei nº 10.553, de 23 de março de 2007, do Estado da Bahia: atendimento integrado a pessoas com autismo (texto no Legisla Bahia, da Casa Civil)",
+      "autor": "Estado da Bahia",
+      "ano": 2007,
+      "url": "https://www.legislabahia.ba.gov.br/documentos/lei-no-10553-de-23-de-marco-de-2007",
+      "referencia": "arts. 1º a 9º",
+      "trecho": "Art. 1º - É obrigação do Estado manter unidades específicas para o atendimento integrado de Saúde e Educação a pessoas portadoras de autismo, seja por convênio ou através de parcerias com a iniciativa privada, de acordo com a Portaria/GM nº 1635, de 12 de setembro de 2002, do Ministério da Saúde, e dissociadas das unidades com finalidade de atender às pessoas com distúrbios mentais genéricos.",
+      "consultado_em": "2026-12-17"
+    }
+  ],
+  "estado": "publicado",
+  "revisao": {
+    "situacao": "conferido_nas_fontes",
+    "conferido_em": "2026-12-17",
+    "revisores": []
+  },
+  "versao": "1.0",
+  "criado_em": "2026-12-20",
+  "atualizado_em": "2026-12-20",
+  "historico": [
+    {
+      "versao": "1.0",
+      "data": "2026-12-20",
+      "mudanca": "Primeira versão."
+    }
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "$schema": "../../../schemas/neurodireitos.schema.json",
+  "id": "neurodireitos.lei-estadual-pr-14260-2003",
+  "slug": "lei-estadual-pr-14260-2003",
+  "base": "neurodireitos",
+  "nome": "Lei nº 14.260, de 22 de dezembro de 2003, do Estado do Paraná",
+  "categoria": "lei",
+  "norma": {
+    "tipo": "lei",
+    "numero": "14.260",
+    "data": "2003-12-22",
+    "orgao": "Governo do Estado do Paraná",
+    "ementa": "Estabelece normas sobre o tratamento tributário pertinente ao Imposto Sobre a Propriedade de Veículos Automotores - IPVA.",
+    "publicacao": "Diário Oficial do Estado nº 6632, de 23/12/2003",
+    "abrangencia": "estadual",
+    "uf": "PR",
+    "vigencia": {
+      "situacao": "vigente",
+      "conferido_em": "2026-12-17",
+      "alteracoes": [
+        "Lei nº 15.336, de 22 de dezembro de 2006",
+        "Lei nº 19.635, de 24 de agosto de 2018",
+        "Lei nº 22.262, de 13 de dezembro de 2024",
+        "Lei nº 22.645, de 23 de setembro de 2025"
+      ]
+    },
+    "fonte": "f1"
+  },
+  "condicoes": [
+    "deficiencia",
+    "tea"
+  ],
+  "areas": [
+    "tributos"
+  ],
+  "definicao": "A Lei estadual nº 14.260/2003 trata do IPVA no Paraná. Este registro trata só da isenção para veículos de pessoas com deficiência física, visual, mental severa ou profunda, síndrome de Down ou autistas (art. 14, V), limitada a um veículo por beneficiário e a motores de até 155 cv.",
+  "afirmacoes": [
+    {
+      "texto": "São isentos do IPVA os veículos terrestres de propriedade de pessoas com deficiência física, visual, mental severa ou profunda, síndrome de Down ou autistas, ou que elas tenham por arrendamento mercantil, com motor de até 155 cv ou equivalente, limitado a um veículo por beneficiário (art. 14, V, na redação da Lei nº 22.645/2025).",
+      "fontes": [
+        "f1"
+      ]
+    },
+    {
+      "texto": "O veículo deve ser adquirido ou arrendado em nome da pessoa com deficiência ou do seu representante legal e, no caso dos interditos, pelos curadores, que respondem solidariamente pelo imposto que deixar de ser pago por causa da isenção (art. 14, V, alíneas c e e).",
+      "fontes": [
+        "f1"
+      ]
+    },
+    {
+      "texto": "Para a isenção, valem os conceitos de deficiência física, visual, mental severa ou profunda, síndrome de Down e autismo da legislação estadual do ICMS, e a condição é comprovada na forma de ato da Secretaria de Estado da Fazenda (art. 14, § 5º, I e II, incluídos pela Lei nº 22.262/2024).",
+      "fontes": [
+        "f1"
+      ]
+    },
+    {
+      "texto": "A isenção vale a partir da compra do veículo novo, se pedida em até noventa dias dessa data; para o veículo usado, a partir do fato gerador seguinte à compra, se pedida em até noventa dias da transferência; e, nos demais casos, a partir do fato gerador seguinte ao pedido (art. 14, § 5º, III).",
+      "fontes": [
+        "f1"
+      ]
+    }
+  ],
+  "relacionados": [
+    {
+      "id": "neurodireitos.lei-8989-1995",
+      "tipo": "relacionado"
+    },
+    {
+      "id": "neurodireitos.lei-12764-2012",
+      "tipo": "relacionado"
+    },
+    {
+      "id": "neurodireitos.lei-13146-2015",
+      "tipo": "relacionado"
+    },
+    {
+      "id": "neurobase.tea",
+      "tipo": "relacionado"
+    },
+    {
+      "id": "neurodireitos.lei-estadual-mg-14937-2003",
+      "tipo": "relacionado"
+    },
+    {
+      "id": "neurodireitos.decreto-estadual-sp-66470-2022",
+      "tipo": "relacionado"
+    },
+    {
+      "id": "neurodireitos.lei-estadual-ba-6348-1991",
+      "tipo": "relacionado"
+    },
+    {
+      "id": "neurodireitos.lei-estadual-pr-21964-2024",
+      "tipo": "relacionado"
+    }
+  ],
+  "limitacoes": [
+    "Conteúdo informativo: não é orientação jurídica. O texto oficial, no sistema de legislação da Casa Civil do Estado do Paraná, é o que vale.",
+    "A lei trata do IPVA em geral, e este registro cobre só a isenção para pessoa com deficiência ou autista. A forma de comprovar a condição está em ato da Secretaria de Estado da Fazenda, que não foi lido: confira o texto atualizado e o site da Receita Estadual do Paraná.",
+    "Na ementa, o travessão do texto oficial foi trocado por hífen, por regra de escrita da base; o texto oficial tem o travessão.",
+    "Vigência conferida na página da Casa Civil do Paraná em 17 de dezembro de 2026, no texto com as alterações anotadas. As alterações listadas são as que a página anota no art. 14, V, e no § 5º; outros dispositivos da lei foram alterados ou revogados, fora do tema deste registro. A página diz que o texto não substitui o publicado no Diário Oficial. Não foi feita busca de ações de inconstitucionalidade no STF nem no Tribunal de Justiça do Estado."
+  ],
+  "fontes": [
+    {
+      "id": "f1",
+      "tipo": "lei",
+      "titulo": "Lei nº 14.260, de 22 de dezembro de 2003, do Estado do Paraná: tratamento tributário do Imposto Sobre a Propriedade de Veículos Automotores (IPVA) (texto com as alterações, no sistema de legislação da Casa Civil do Paraná)",
+      "autor": "Estado do Paraná",
+      "ano": 2003,
+      "url": "https://www.legislacao.pr.gov.br/legislacao/pesquisarAto.do?action=exibir&codAto=6253&indice=1&totalRegistros=1&site=1",
+      "referencia": "art. 14, V e § 5º, com as alterações indicadas no texto",
+      "trecho": "V - terrestres de propriedade, ou cuja posse decorra de contrato de arrendamento mercantil, de pessoas com deficiência física, visual, mental severa ou profunda, síndrome de Down ou autistas, equipados com motores de potência não superior a 155 CV (cento e cinquenta e cinco cavalos), ou equivalente, quando se tratar de motor que não seja a combustão ou de veículo híbrido, considerada, nesse último caso, a potência total combinada dos motores, nos termos de ato da Secretaria de Estado da Fazenda - SEFA, limitado a um veículo por beneficiário, observando-se que:",
+      "consultado_em": "2026-12-17"
+    }
+  ],
+  "estado": "publicado",
+  "revisao": {
+    "situacao": "conferido_nas_fontes",
+    "conferido_em": "2026-12-17",
+    "revisores": []
+  },
+  "versao": "1.0",
+  "criado_em": "2026-12-20",
+  "atualizado_em": "2026-12-20",
+  "historico": [
+    {
+      "versao": "1.0",
+      "data": "2026-12-20",
+      "mudanca": "Primeira versão."
+    }
+  ]
+}

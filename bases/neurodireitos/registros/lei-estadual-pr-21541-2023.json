@@ -1,0 +1,117 @@
+{
+  "$schema": "../../../schemas/neurodireitos.schema.json",
+  "id": "neurodireitos.lei-estadual-pr-21541-2023",
+  "slug": "lei-estadual-pr-21541-2023",
+  "base": "neurodireitos",
+  "nome": "Lei nº 21.541, de 3 de julho de 2023, do Estado do Paraná",
+  "categoria": "lei",
+  "norma": {
+    "tipo": "lei",
+    "numero": "21.541",
+    "data": "2023-07-03",
+    "orgao": "Governo do Estado do Paraná",
+    "ementa": "Institui o Cordão de Girassol como símbolo e instrumento auxiliar na identificação de pessoa com deficiência oculta no Estado do Paraná.",
+    "publicacao": "Diário Oficial do Estado nº 11451, de 03/07/2023",
+    "abrangencia": "estadual",
+    "uf": "PR",
+    "vigencia": {
+      "situacao": "vigente",
+      "conferido_em": "2026-12-17"
+    },
+    "fonte": "f1"
+  },
+  "condicoes": [
+    "deficiencia"
+  ],
+  "areas": [
+    "identificacao",
+    "atendimento_prioritario"
+  ],
+  "definicao": "A Lei estadual nº 21.541/2023 institui no Paraná o Cordão de Girassol como símbolo e instrumento auxiliar para identificar a pessoa com deficiência oculta, e manda os estabelecimentos públicos e privados orientarem os seus funcionários sobre o significado do cordão.",
+  "afirmacoes": [
+    {
+      "texto": "O Cordão de Girassol é símbolo e instrumento auxiliar na identificação de pessoa com deficiência oculta no Paraná (art. 1º, caput).",
+      "fontes": [
+        "f1"
+      ]
+    },
+    {
+      "texto": "O cordão é uma faixa estreita verde, com figuras de girassóis, que sinaliza a preferência de atendimento e o suporte diferenciado à pessoa com deficiência oculta (art. 1º, § 1º).",
+      "fontes": [
+        "f1"
+      ]
+    },
+    {
+      "texto": "Pessoa com deficiência oculta, para a lei, é a que tem impedimento de longo prazo de natureza mental, intelectual ou sensorial que, em interação com barreiras, pode obstruir a participação plena na sociedade (art. 1º, § 2º).",
+      "fontes": [
+        "f1"
+      ]
+    },
+    {
+      "texto": "Os estabelecimentos públicos e privados devem orientar servidores e colaboradores sobre o significado do cordão e proporcionar, na medida do possível, atendimento e suporte adequados (art. 2º).",
+      "fontes": [
+        "f1"
+      ]
+    }
+  ],
+  "relacionados": [
+    {
+      "id": "neurodireitos.lei-14624-2023",
+      "tipo": "relacionado"
+    },
+    {
+      "id": "neurodireitos.lei-13146-2015",
+      "tipo": "relacionado"
+    },
+    {
+      "id": "neurodireitos.lei-estadual-rj-9894-2022",
+      "tipo": "relacionado"
+    },
+    {
+      "id": "neurodireitos.lei-estadual-sp-17897-2024",
+      "tipo": "relacionado"
+    },
+    {
+      "id": "neurodireitos.lei-estadual-mg-25078-2024",
+      "tipo": "relacionado"
+    },
+    {
+      "id": "neurodireitos.lei-municipal-rio-de-janeiro-7126-2021",
+      "tipo": "relacionado"
+    }
+  ],
+  "limitacoes": [
+    "Conteúdo informativo: não é orientação jurídica. O texto oficial, no sistema de legislação da Casa Civil do Estado do Paraná, é o que vale.",
+    "A lei não diz como se obtém o cordão, não exige documento para usá-lo e não prevê multa. O cordão não substitui os documentos que comprovam a deficiência para outros direitos.",
+    "Vigência conferida na página da Casa Civil do Paraná em 17 de dezembro de 2026, no texto com as alterações anotadas. A página diz que o texto não substitui o publicado no Diário Oficial. Não foi feita busca de ações de inconstitucionalidade no STF nem no Tribunal de Justiça do Estado."
+  ],
+  "fontes": [
+    {
+      "id": "f1",
+      "tipo": "lei",
+      "titulo": "Lei nº 21.541, de 3 de julho de 2023, do Estado do Paraná: Cordão de Girassol para identificação de pessoa com deficiência oculta (texto com as alterações, no sistema de legislação da Casa Civil do Paraná)",
+      "autor": "Estado do Paraná",
+      "ano": 2023,
+      "url": "https://www.legislacao.pr.gov.br/legislacao/pesquisarAto.do?action=exibir&codAto=298974&indice=1&totalRegistros=1&site=1",
+      "referencia": "arts. 1º a 3º",
+      "trecho": "Art. 1º Institui o Cordão de Girassol como símbolo e instrumento auxiliar na identificação de pessoa com deficiência oculta no Estado do Paraná. § 1º O Cordão de Girassol de que trata o caput deste artigo é composto por uma faixa estreita verde e estampada com figuras de girassóis para sinalizar a preferência de atendimento e suporte diferenciado à pessoa com deficiência oculta.",
+      "consultado_em": "2026-12-17"
+    }
+  ],
+  "estado": "publicado",
+  "revisao": {
+    "situacao": "conferido_nas_fontes",
+    "conferido_em": "2026-12-17",
+    "revisores": []
+  },
+  "versao": "1.0",
+  "criado_em": "2026-12-20",
+  "atualizado_em": "2026-12-20",
+  "historico": [
+    {
+      "versao": "1.0",
+      "data": "2026-12-20",
+      "mudanca": "Primeira versão."
+    }
+  ]
+}

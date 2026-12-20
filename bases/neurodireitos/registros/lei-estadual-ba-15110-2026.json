@@ -1,0 +1,115 @@
+{
+  "$schema": "../../../schemas/neurodireitos.schema.json",
+  "id": "neurodireitos.lei-estadual-ba-15110-2026",
+  "slug": "lei-estadual-ba-15110-2026",
+  "base": "neurodireitos",
+  "nome": "Lei nº 15.110, de 28 de janeiro de 2026, do Estado da Bahia",
+  "categoria": "lei",
+  "norma": {
+    "tipo": "lei",
+    "numero": "15.110",
+    "data": "2026-01-28",
+    "orgao": "Assembleia Legislativa do Estado da Bahia",
+    "ementa": "Dispõe sobre a substituição dos sinais sonoros estridentes nas unidades da rede pública estadual de ensino do Estado da Bahia por música, a fim de não gerar incômodos sensoriais aos alunos com Transtorno do Espectro Autista (TEA).",
+    "publicacao": "Diário Oficial do Estado de 29/01/2026",
+    "abrangencia": "estadual",
+    "uf": "BA",
+    "vigencia": {
+      "situacao": "vigente",
+      "conferido_em": "2026-12-17"
+    },
+    "fonte": "f1"
+  },
+  "condicoes": [
+    "tea"
+  ],
+  "areas": [
+    "educacao",
+    "acessibilidade"
+  ],
+  "definicao": "A Lei estadual nº 15.110/2026 determina que as escolas da rede pública estadual da Bahia troquem os sinais sonoros estridentes por música, para evitar incômodos sensoriais a alunos com TEA, com prazo de 120 dias para a adequação.",
+  "afirmacoes": [
+    {
+      "texto": "As unidades da rede pública estadual de ensino devem substituir os sinais sonoros estridentes por músicas, de preferência tranquilas e suaves, para que alunos com TEA não sejam submetidos a incômodos sensoriais ou risco de crise de pânico (art. 1º).",
+      "fontes": [
+        "f1"
+      ]
+    },
+    {
+      "texto": "As escolas têm 120 dias, contados da publicação, para se adequar (art. 3º).",
+      "fontes": [
+        "f1"
+      ]
+    },
+    {
+      "texto": "O descumprimento leva a multa graduada pela gravidade, pelo porte econômico do infrator, pela conduta e pelo resultado, destinada ao Fundo Estadual de Educação (art. 2º e parágrafo único).",
+      "fontes": [
+        "f1"
+      ]
+    },
+    {
+      "texto": "A fiscalização fica com os órgãos competentes da administração, e o Executivo regulamentará a lei no que couber (arts. 4º e 5º).",
+      "fontes": [
+        "f1"
+      ]
+    }
+  ],
+  "relacionados": [
+    {
+      "id": "neurodireitos.lei-12764-2012",
+      "tipo": "relacionado"
+    },
+    {
+      "id": "neurobase.tea",
+      "tipo": "relacionado"
+    },
+    {
+      "id": "neurodireitos.lei-estadual-sp-18182-2025",
+      "tipo": "relacionado"
+    },
+    {
+      "id": "neurodireitos.lei-estadual-mg-13799-2000",
+      "tipo": "relacionado"
+    },
+    {
+      "id": "neurodireitos.lei-estadual-pr-21964-2024",
+      "tipo": "relacionado"
+    }
+  ],
+  "limitacoes": [
+    "Conteúdo informativo: não é orientação jurídica. O texto oficial, no Legisla Bahia, base de legislação da Casa Civil do Estado da Bahia, é o que vale.",
+    "A lei vale para a rede pública estadual. Ela não trata das escolas particulares nem das redes municipais.",
+    "O art. 2º fala em multa de 10 a 20 \"unidades de valor\" sem dizer qual unidade. Não foi achado regulamento.",
+    "A lei foi promulgada pela Presidência da Assembleia Legislativa (art. 80, § 7º, da Constituição do Estado da Bahia), como diz o preâmbulo do texto.",
+    "Vigência conferida no Legisla Bahia em 17 de dezembro de 2026: a página não traz nota de alteração nem de revogação. Não foi feita busca de ações de inconstitucionalidade no STF nem no Tribunal de Justiça do Estado."
+  ],
+  "fontes": [
+    {
+      "id": "f1",
+      "tipo": "lei",
+      "titulo": "Lei nº 15.110, de 28 de janeiro de 2026, do Estado da Bahia: substituição dos sinais sonoros estridentes por música na rede pública estadual de ensino (texto no Legisla Bahia, da Casa Civil)",
+      "autor": "Estado da Bahia",
+      "ano": 2026,
+      "url": "https://www.legislabahia.ba.gov.br/documentos/lei-no-15110-de-28-de-janeiro-de-2026",
+      "referencia": "arts. 1º a 6º",
+      "trecho": "Art. 1º - Ficam as unidades da rede pública estadual de ensino do Estado da Bahia, determinadas a substituir os sinais sonoros estridentes por músicas, de preferência tranquilas e suaves, adequadas aos alunos portadores de Transtorno do Espectro Autista (TEA), para que estes não sejam submetidos a incômodos sensoriais ou risco de crise de pânico.",
+      "consultado_em": "2026-12-17"
+    }
+  ],
+  "estado": "publicado",
+  "revisao": {
+    "situacao": "conferido_nas_fontes",
+    "conferido_em": "2026-12-17",
+    "revisores": []
+  },
+  "versao": "1.0",
+  "criado_em": "2026-12-20",
+  "atualizado_em": "2026-12-20",
+  "historico": [
+    {
+      "versao": "1.0",
+      "data": "2026-12-20",
+      "mudanca": "Primeira versão."
+    }
+  ]
+}

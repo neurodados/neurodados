@@ -102,6 +102,14 @@
     {
       "id": "neurodireitos.decreto-estadual-sp-66470-2022",
       "tipo": "relacionado"
+    },
+    {
+      "id": "neurodireitos.lei-estadual-ba-6348-1991",
+      "tipo": "relacionado"
+    },
+    {
+      "id": "neurodireitos.lei-estadual-pr-14260-2003",
+      "tipo": "relacionado"
     }
   ],
   "limitacoes": [
@@ -147,7 +155,7 @@
       }
     ]
   },
-  "versao": "1.1",
+  "versao": "1.2",
   "criado_em": "2026-11-10",
   "atualizado_em": "2026-12-20",
   "historico": [
@@ -160,6 +168,11 @@
       "versao": "1.1",
       "data": "2026-12-20",
       "mudanca": "Revisão de Jessica Costa, psicóloga (CRP 05/79764)."
+    },
+    {
+      "versao": "1.2",
+      "data": "2026-12-20",
+      "mudanca": "Ligações com normas novas dos Estados da Bahia e do Paraná."
     }
   ]
 }

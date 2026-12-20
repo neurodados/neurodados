@@ -1,0 +1,126 @@
+{
+  "$schema": "../../../schemas/neurodireitos.schema.json",
+  "id": "neurodireitos.decreto-estadual-ba-22293-2023",
+  "slug": "decreto-estadual-ba-22293-2023",
+  "base": "neurodireitos",
+  "nome": "Decreto nº 22.293, de 27 de setembro de 2023, do Estado da Bahia",
+  "categoria": "decreto",
+  "norma": {
+    "tipo": "decreto",
+    "numero": "22.293",
+    "data": "2023-09-27",
+    "orgao": "Governo do Estado da Bahia",
+    "ementa": "Dispõe sobre a emissão da Carteira de Identificação da Pessoa com Transtorno do Espectro Autista - CIPTEA, no âmbito do Estado da Bahia, na forma que indica.",
+    "publicacao": "Diário Oficial do Estado de 28/09/2023",
+    "abrangencia": "estadual",
+    "uf": "BA",
+    "vigencia": {
+      "situacao": "vigente",
+      "conferido_em": "2026-12-17"
+    },
+    "fonte": "f1"
+  },
+  "condicoes": [
+    "tea"
+  ],
+  "areas": [
+    "identificacao",
+    "atendimento_prioritario"
+  ],
+  "definicao": "O Decreto estadual nº 22.293/2023 regula a emissão, na Bahia, da Carteira de Identificação da Pessoa com Transtorno do Espectro Autista (CIPTEA), prevista na Lei federal nº 12.764/2012: gratuita, emitida pela Secretaria de Justiça e Direitos Humanos e válida por cinco anos.",
+  "afirmacoes": [
+    {
+      "texto": "A CIPTEA é o documento que visa garantir atenção integral, pronto atendimento e prioridade no atendimento e no acesso a serviços públicos e privados, em especial de saúde, educação e assistência social (art. 1º, parágrafo único, e art. 2º, § 2º).",
+      "fontes": [
+        "f1"
+      ]
+    },
+    {
+      "texto": "A CIPTEA é expedida de forma gratuita pela Secretaria de Justiça e Direitos Humanos (SJDH), com numeração que permite contar as pessoas com TEA no Estado (art. 3º).",
+      "fontes": [
+        "f1"
+      ]
+    },
+    {
+      "texto": "O pedido é feito pela pessoa com TEA, pelo responsável legal ou pelo cuidador, na sede da SJDH ou pelo site da Secretaria, com relatório médico que indique o código da CID (art. 4º, caput).",
+      "fontes": [
+        "f1"
+      ]
+    },
+    {
+      "texto": "A carteira é emitida só para quem mora na Bahia, em formato físico ou digital, vale por cinco anos e é revalidada com o mesmo número; a segunda via sai com boletim de ocorrência ou declaração de perda ou extravio (art. 4º, §§ 2º, 4º e 5º).",
+      "fontes": [
+        "f1"
+      ]
+    }
+  ],
+  "relacionados": [
+    {
+      "id": "neurodireitos.lei-12764-2012",
+      "tipo": "relacionado"
+    },
+    {
+      "id": "neurodireitos.lei-13977-2020",
+      "tipo": "relacionado"
+    },
+    {
+      "id": "neurobase.tea",
+      "tipo": "relacionado"
+    },
+    {
+      "id": "neurodireitos.lei-estadual-rj-8879-2020",
+      "tipo": "relacionado"
+    },
+    {
+      "id": "neurodireitos.lei-estadual-sp-17651-2023",
+      "tipo": "relacionado"
+    },
+    {
+      "id": "neurodireitos.lei-estadual-mg-24532-2023",
+      "tipo": "relacionado"
+    },
+    {
+      "id": "neurodireitos.lei-estadual-ba-14869-2025",
+      "tipo": "relacionado"
+    },
+    {
+      "id": "neurodireitos.lei-estadual-pr-21964-2024",
+      "tipo": "relacionado"
+    }
+  ],
+  "limitacoes": [
+    "Conteúdo informativo: não é orientação jurídica. O texto oficial, no Legisla Bahia, base de legislação da Casa Civil do Estado da Bahia, é o que vale.",
+    "Na ficha do Legisla Bahia, o número do ato aparece como \"2293\", mas o texto do decreto diz \"Decreto nº 22.293\", número usado aqui.",
+    "A Lei estadual nº 14.869/2025 criou depois outra carteira, a Carteira de Identificação do Autista (CIA), com validade mínima de dez anos. O registro não afirma como as duas convivem.",
+    "Vigência conferida no Legisla Bahia em 17 de dezembro de 2026: a página não traz nota de alteração nem de revogação. Não foi feita busca de ações de inconstitucionalidade no STF nem no Tribunal de Justiça do Estado."
+  ],
+  "fontes": [
+    {
+      "id": "f1",
+      "tipo": "norma",
+      "titulo": "Decreto nº 22.293, de 27 de setembro de 2023, do Estado da Bahia: emissão da Carteira de Identificação da Pessoa com Transtorno do Espectro Autista - CIPTEA (texto no Legisla Bahia, da Casa Civil)",
+      "autor": "Estado da Bahia",
+      "ano": 2023,
+      "url": "https://www.legislabahia.ba.gov.br/documentos/decreto-no-22293-de-27-de-setembro-de-2023",
+      "referencia": "arts. 1º a 8º",
+      "trecho": "Art. 3º - A CIPTEA será expedida, de maneira gratuita, pela Secretaria de Justiça e Direitos Humanos - SJDH, a qual competirá:",
+      "consultado_em": "2026-12-17"
+    }
+  ],
+  "estado": "publicado",
+  "revisao": {
+    "situacao": "conferido_nas_fontes",
+    "conferido_em": "2026-12-17",
+    "revisores": []
+  },
+  "versao": "1.0",
+  "criado_em": "2026-12-20",
+  "atualizado_em": "2026-12-20",
+  "historico": [
+    {
+      "versao": "1.0",
+      "data": "2026-12-20",
+      "mudanca": "Primeira versão."
+    }
+  ]
+}

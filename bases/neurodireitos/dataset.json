@@ -4,7 +4,7 @@
   "nome": "NeuroDireitos",
   "titulo": "NeuroDireitos: leis e normas sobre neurodesenvolvimento, deficiência e saúde",
   "descricao": "Base aberta de leis, decretos, tratados e normas infralegais brasileiras ligadas ao neurodesenvolvimento, à deficiência, à saúde mental e a doenças: o que cada norma garante, a quem se aplica, a situação de vigência e o endereço do texto oficial. Conteúdo informativo: não é orientação jurídica.",
-  "versao": "2026.12.20",
+  "versao": "2026.12.20.2",
   "mantenedor": {
     "nome": "Clínica NeuroBee",
     "url": "https://clinicaneurobee.com.br"
@@ -18,7 +18,7 @@
     "url": "https://creativecommons.org/licenses/by/4.0/deed.pt_BR"
   },
   "metodologia": "https://clinicaneurobee.com.br/neurodados/metodologia",
-  "doi": "10.5281/zenodo.25462182",
+  "doi": "10.5281/zenodo.25462463",
   "huggingface": "https://huggingface.co/datasets/neurodados/neurodireitos",
   "palavras_chave": [
     "legislação",
@@ -34,11 +34,13 @@
     "legislação estadual",
     "legislação municipal",
     "São Paulo",
-    "Minas Gerais"
+    "Minas Gerais",
+    "Bahia",
+    "Paraná"
   ],
   "limitacoes": [
     "Conteúdo informativo: não é orientação jurídica e não substitui a leitura do texto oficial nem a consulta a um advogado ou à Defensoria Pública.",
-    "Esta versão traz as normas federais, as dos Estados do Rio de Janeiro, de São Paulo e de Minas Gerais e as do Município do Rio de Janeiro. Os outros estados e municípios podem ter leis próprias, que ainda não estão na base.",
+    "Esta versão traz as normas federais, as dos Estados do Rio de Janeiro, de São Paulo, de Minas Gerais, da Bahia e do Paraná e as do Município do Rio de Janeiro. Os outros estados e municípios podem ter leis próprias, que ainda não estão na base.",
     "A vigência foi conferida no texto oficial na data indicada em cada registro. As normas mudam: confira o texto oficial na data do uso."
   ],
   "historico_de_versoes": [
@@ -61,6 +63,11 @@
       "versao": "2026.12.20",
       "data": "2026-12-20",
       "mudanca": "Dez normas revisadas por Jessica Costa, psicóloga (CRP 05/79764): Portaria de Consolidação GM/MS nº 3/2017, Lei nº 14.937/2003 de Minas Gerais, RN ANS nº 539/2022, Lei nº 8.742/1993, Decreto nº 6.214/2007, RN ANS nº 541/2022, Decreto nº 8.368/2014, Lei nº 13.146/2015, Decreto nº 7.611/2011 e Lei nº 12.764/2012."
+    },
+    {
+      "versao": "2026.12.20.2",
+      "data": "2026-12-20",
+      "mudanca": "Normas dos Estados da Bahia e do Paraná: 10 da Bahia (9 leis e 1 decreto) e 10 leis do Paraná, cada uma com a abrangência e a UF. Ligações entre as normas locais que tratam do mesmo direito."
     }
   ]
 }

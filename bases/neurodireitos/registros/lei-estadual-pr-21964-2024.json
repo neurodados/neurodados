@@ -1,0 +1,198 @@
+{
+  "$schema": "../../../schemas/neurodireitos.schema.json",
+  "id": "neurodireitos.lei-estadual-pr-21964-2024",
+  "slug": "lei-estadual-pr-21964-2024",
+  "base": "neurodireitos",
+  "nome": "Lei nº 21.964, de 30 de abril de 2024, do Estado do Paraná",
+  "nomes_alternativos": [
+    "Código Estadual da Pessoa com Transtorno do Espectro Autista do Paraná"
+  ],
+  "categoria": "lei",
+  "norma": {
+    "tipo": "lei",
+    "numero": "21.964",
+    "data": "2024-04-30",
+    "orgao": "Governo do Estado do Paraná",
+    "ementa": "Código Estadual da Pessoa com Transtorno do Espectro Autista.",
+    "publicacao": "Diário Oficial do Estado nº 11650, de 30/04/2024",
+    "abrangencia": "estadual",
+    "uf": "PR",
+    "vigencia": {
+      "situacao": "vigente",
+      "conferido_em": "2026-12-17",
+      "alteracoes": [
+        "Lei nº 23.468, de 27 de outubro de 2026"
+      ]
+    },
+    "fonte": "f1"
+  },
+  "condicoes": [
+    "tea"
+  ],
+  "areas": [
+    "direitos_gerais",
+    "identificacao",
+    "saude",
+    "educacao",
+    "trabalho",
+    "planos_de_saude",
+    "cultura_e_lazer",
+    "acessibilidade"
+  ],
+  "definicao": "A Lei estadual nº 21.964/2024 institui o Código Estadual da Pessoa com TEA no Paraná. Reúne numa lei só regras sobre laudo, Ciptea, animal de suporte emocional, saúde, educação, trabalho, planos de saúde, eventos e sinalização, e revogou onze leis estaduais anteriores sobre o tema.",
+  "afirmacoes": [
+    {
+      "texto": "A pessoa com TEA é pessoa com deficiência para todos os efeitos legais, e as regras do Código se aplicam, no que couber, aos demais transtornos do neurodesenvolvimento (art. 1º, §§ 2º e 3º).",
+      "fontes": [
+        "f1"
+      ]
+    },
+    {
+      "texto": "O laudo médico pericial ou a avaliação biopsicossocial que ateste o TEA tem prazo de validade indeterminado e pode ser emitido por profissional da rede de saúde pública ou privada (art. 2º e parágrafo único).",
+      "fontes": [
+        "f1"
+      ]
+    },
+    {
+      "texto": "O Estado deve expedir a Ciptea mediante requerimento com o laudo e a indicação do CID. A carteira vale por cinco anos e é revalidada com o mesmo número (art. 3º, §§ 1º e 3º).",
+      "fontes": [
+        "f1"
+      ]
+    },
+    {
+      "texto": "A pessoa com TEA pode entrar e permanecer com o seu animal de suporte emocional em locais públicos e privados de uso coletivo, com atestado de profissional de saúde, identificação do animal e vacinação em dia, salvo em setores de saúde como isolamento, centro cirúrgico e UTI. É proibido cobrar pela presença do animal, e impedir o direito sujeita a multa de 50 UPF/PR (arts. 11 a 17).",
+      "fontes": [
+        "f1"
+      ]
+    },
+    {
+      "texto": "Na saúde, o Estado disponibilizará avaliação por equipe multiprofissional para rastreamento e diagnóstico precoce, e a atenção integral inclui nutrientes, fraldas e medicamentos indicados no tratamento, comprovada a situação de vulnerabilidade social. As mães de crianças com TEA têm prioridade para atendimento psicossocial no SUS (arts. 29, parágrafo único, 35 e 38).",
+      "fontes": [
+        "f1"
+      ]
+    },
+    {
+      "texto": "Na educação, o Código garante matrícula prioritária e veda a recusa de matrícula nas redes municipal, estadual e privada. Em casos de comprovada necessidade, o aluno com TEA em classe comum tem direito a acompanhamento por professor de apoio (PrAEE), e o gestor que recusar a matrícula de forma discriminatória fica sujeito às penalidades da legislação (art. 43, § 1º, III, e § 2º, e art. 60).",
+      "fontes": [
+        "f1"
+      ]
+    },
+    {
+      "texto": "O Plano Educacional Individualizado (PEI) só é executado com a anuência e a assinatura dos familiares ou responsáveis. Deve ser elaborado antes do começo das aulas, para o aluno já matriculado, ou em até trinta dias depois do início das aulas, para o aluno em fase inicial de escolarização, e a família recebe uma cópia (art. 52, caput, I, III e VI).",
+      "fontes": [
+        "f1"
+      ]
+    },
+    {
+      "texto": "As empresas com mais de cem empregados que recebem incentivos fiscais do Estado devem destinar no mínimo dois por cento das suas vagas de trabalho a pessoas com TEA (art. 66).",
+      "fontes": [
+        "f1"
+      ]
+    },
+    {
+      "texto": "Estádios e arenas com capacidade igual ou superior a dez mil pessoas devem fornecer abafadores de ruído a pessoas com TEA, e a pessoa com TEA tem gratuidade em eventos esportivos quando a equipe mandante for punida pela Justiça Desportiva com jogo sem público pagante ou perda de renda, com até dois acompanhantes (arts. 89 e 90).",
+      "fontes": [
+        "f1"
+      ]
+    },
+    {
+      "texto": "As operadoras de planos de saúde não podem impedir a adesão da pessoa com TEA por causa da sua condição, nem suspender ou cancelar o serviço sem justa causa e sem aviso prévio de noventa dias, nem impor carências ou custos abusivos em comparação com os demais usuários (arts. 91 a 93).",
+      "fontes": [
+        "f1"
+      ]
+    },
+    {
+      "texto": "O símbolo do autismo, a fita quebra-cabeça, deve constar nas vagas de estacionamento e no atendimento prioritário para pessoas com deficiência, nos assentos preferenciais dos ônibus, nos espaços preferenciais de embarque e nos banheiros família (art. 99).",
+      "fontes": [
+        "f1"
+      ]
+    },
+    {
+      "texto": "O Código entrou em vigor 180 dias depois da publicação, revogou onze leis estaduais sobre TEA e manda aplicar, no que couber, outras leis, entre elas a Lei nº 18.419/2015 (Estatuto da Pessoa com Deficiência do Paraná) quanto à jornada reduzida do servidor, ao passe livre e à prioridade de atendimento (arts. 110, 112 e 113). A Lei nº 23.468/2026 incluiu o incentivo a práticas esportivas adaptadas (art. 64A).",
+      "fontes": [
+        "f1"
+      ]
+    }
+  ],
+  "relacionados": [
+    {
+      "id": "neurodireitos.lei-12764-2012",
+      "tipo": "relacionado"
+    },
+    {
+      "id": "neurodireitos.lei-13146-2015",
+      "tipo": "relacionado"
+    },
+    {
+      "id": "neurodireitos.lei-13977-2020",
+      "tipo": "relacionado"
+    },
+    {
+      "id": "neurobase.tea",
+      "tipo": "relacionado"
+    },
+    {
+      "id": "neurodireitos.lei-estadual-rj-9395-2021",
+      "tipo": "relacionado"
+    },
+    {
+      "id": "neurodireitos.lei-estadual-sp-17158-2019",
+      "tipo": "relacionado"
+    },
+    {
+      "id": "neurodireitos.lei-estadual-mg-24786-2024",
+      "tipo": "relacionado"
+    },
+    {
+      "id": "neurodireitos.lei-estadual-ba-10553-2007",
+      "tipo": "relacionado"
+    },
+    {
+      "id": "neurodireitos.lei-estadual-pr-18419-2015",
+      "tipo": "relacionado"
+    },
+    {
+      "id": "neurodireitos.lei-estadual-pr-17677-2013",
+      "tipo": "relacionado"
+    },
+    {
+      "id": "neurodireitos.lei-estadual-pr-19928-2019",
+      "tipo": "relacionado"
+    }
+  ],
+  "limitacoes": [
+    "Conteúdo informativo: não é orientação jurídica. O texto oficial, no sistema de legislação da Casa Civil do Estado do Paraná, é o que vale.",
+    "O Código tem 113 artigos, e este registro resume só uma parte deles. Vários dispositivos dizem que o Estado \"disponibilizará\", \"incentivará\" ou \"concentrará esforços\" (como o art. 45, sobre a troca dos sinais sonoros nas escolas), e outros dependem de regulamento. O registro não afirma como cada regra é aplicada hoje.",
+    "O art. 1º, § 3º, manda aplicar o Código, no que couber, aos demais transtornos do neurodesenvolvimento, sem dizer quais regras. O registro não afirma quais direitos valem para TDAH, dislexia ou outras condições.",
+    "Vigência conferida na página da Casa Civil do Paraná em 17 de dezembro de 2026, no texto com as alterações anotadas. A Lei nº 23.468/2026 incluiu o art. 64A. As onze leis revogadas pelo art. 113 não têm registro nesta base. A página diz que o texto não substitui o publicado no Diário Oficial. Não foi feita busca de ações de inconstitucionalidade no STF nem no Tribunal de Justiça do Estado."
+  ],
+  "fontes": [
+    {
+      "id": "f1",
+      "tipo": "lei",
+      "titulo": "Lei nº 21.964, de 30 de abril de 2024, do Estado do Paraná: Código Estadual da Pessoa com Transtorno do Espectro Autista (texto com as alterações, no sistema de legislação da Casa Civil do Paraná)",
+      "autor": "Estado do Paraná",
+      "ano": 2024,
+      "url": "https://www.legislacao.pr.gov.br/legislacao/pesquisarAto.do?action=exibir&codAto=324797&indice=1&totalRegistros=1&site=1",
+      "referencia": "arts. 1º a 3º, 11 a 17, 29, 35, 38, 43, 45, 52, 60, 64A, 66, 89 a 93, 99, 110, 112 e 113, com as alterações indicadas no texto",
+      "trecho": "§ 2º A pessoa com TEA é a pessoa com deficiência para todos os efeitos legais, nos termos da legislação vigente. § 3º As disposições do presente Código se aplicam, no que couber, aos demais transtornos do neurodesenvolvimento. Art. 2º O laudo médico pericial ou a avaliação biopsicossocial que ateste o TEA possui prazo de validade indeterminado.",
+      "consultado_em": "2026-12-17"
+    }
+  ],
+  "estado": "publicado",
+  "revisao": {
+    "situacao": "conferido_nas_fontes",
+    "conferido_em": "2026-12-17",
+    "revisores": []
+  },
+  "versao": "1.0",
+  "criado_em": "2026-12-20",
+  "atualizado_em": "2026-12-20",
+  "historico": [
+    {
+      "versao": "1.0",
+      "data": "2026-12-20",
+      "mudanca": "Primeira versão."
+    }
+  ]
+}

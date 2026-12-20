@@ -1,0 +1,114 @@
+{
+  "$schema": "../../../schemas/neurodireitos.schema.json",
+  "id": "neurodireitos.lei-estadual-ba-14865-2025",
+  "slug": "lei-estadual-ba-14865-2025",
+  "base": "neurodireitos",
+  "nome": "Lei nº 14.865, de 12 de fevereiro de 2025, do Estado da Bahia",
+  "categoria": "lei",
+  "norma": {
+    "tipo": "lei",
+    "numero": "14.865",
+    "data": "2025-02-12",
+    "orgao": "Assembleia Legislativa do Estado da Bahia",
+    "ementa": "Dispõe sobre a obrigatoriedade de reserva de 10% das vagas para idosos, autistas e para pessoas com mobilidade reduzida, nas embarcações utilizadas como transporte de passageiros e veículos hidroviários no Estado da Bahia, e dá outras providências.",
+    "publicacao": "Diário Oficial do Estado de 13/02/2025",
+    "abrangencia": "estadual",
+    "uf": "BA",
+    "vigencia": {
+      "situacao": "vigente",
+      "conferido_em": "2026-12-17"
+    },
+    "fonte": "f1"
+  },
+  "condicoes": [
+    "tea"
+  ],
+  "areas": [
+    "transporte",
+    "acessibilidade"
+  ],
+  "definicao": "A Lei estadual nº 14.865/2025 manda reservar dez por cento das vagas nas embarcações de transporte de passageiros e veículos na Bahia para idosos, autistas e pessoas com mobilidade reduzida. O texto tem uma incoerência na divisão das vagas (ver limitações).",
+  "afirmacoes": [
+    {
+      "texto": "A lei obriga a reservar dez por cento das vagas para idosos, autistas e pessoas com mobilidade reduzida nas embarcações usadas no transporte de passageiros e veículos no Estado (art. 1º, caput).",
+      "fontes": [
+        "f1"
+      ]
+    },
+    {
+      "texto": "O parágrafo único manda dividir as vagas de forma igual entre os grupos citados, mas reparte só cinco por cento para idosos e cinco por cento para pessoas com mobilidade reduzida (art. 1º, parágrafo único).",
+      "fontes": [
+        "f1"
+      ]
+    },
+    {
+      "texto": "Os equipamentos devem ser planejados ou adaptados conforme as normas de ergonomia da ABNT, e cada assento deve ser adaptado e identificado para uso ou prioridade dos idosos e das pessoas com mobilidade reduzida (art. 3º e parágrafo único).",
+      "fontes": [
+        "f1"
+      ]
+    },
+    {
+      "texto": "A lei entrou em vigor 60 dias depois da publicação (art. 5º).",
+      "fontes": [
+        "f1"
+      ]
+    }
+  ],
+  "relacionados": [
+    {
+      "id": "neurodireitos.lei-12764-2012",
+      "tipo": "relacionado"
+    },
+    {
+      "id": "neurodireitos.lei-13146-2015",
+      "tipo": "relacionado"
+    },
+    {
+      "id": "neurobase.tea",
+      "tipo": "relacionado"
+    },
+    {
+      "id": "neurodireitos.lei-estadual-pr-21964-2024",
+      "tipo": "relacionado"
+    },
+    {
+      "id": "neurodireitos.lei-estadual-ba-12575-2012",
+      "tipo": "relacionado"
+    }
+  ],
+  "limitacoes": [
+    "Conteúdo informativo: não é orientação jurídica. O texto oficial, no Legisla Bahia, base de legislação da Casa Civil do Estado da Bahia, é o que vale.",
+    "A ementa e o art. 1º citam os autistas, mas a divisão do parágrafo único do art. 1º e o parágrafo único do art. 3º não os mencionam. O registro não afirma quantas vagas cabem às pessoas com TEA na prática.",
+    "A lei foi promulgada pela Presidência da Assembleia Legislativa (art. 80, § 7º, da Constituição do Estado da Bahia), como diz o preâmbulo do texto. O art. 2º define pessoa com deficiência, termo que o resto da lei não usa.",
+    "Vigência conferida no Legisla Bahia em 17 de dezembro de 2026: a página não traz nota de alteração nem de revogação. Não foi feita busca de ações de inconstitucionalidade no STF nem no Tribunal de Justiça do Estado."
+  ],
+  "fontes": [
+    {
+      "id": "f1",
+      "tipo": "lei",
+      "titulo": "Lei nº 14.865, de 12 de fevereiro de 2025, do Estado da Bahia: reserva de vagas para idosos, autistas e pessoas com mobilidade reduzida nas embarcações (texto no Legisla Bahia, da Casa Civil)",
+      "autor": "Estado da Bahia",
+      "ano": 2025,
+      "url": "https://www.legislabahia.ba.gov.br/documentos/lei-ndeg-14865-de-12-de-fevereiro-de-2025",
+      "referencia": "arts. 1º a 5º",
+      "trecho": "Art. 1º - Fica assegurada a obrigatoriedade de reserva de 10% das vagas para idosos, autistas e para pessoas com mobilidade reduzida nas embarcações utilizadas como transporte de passageiros e veículos hidroviários, no Estado da Bahia. Parágrafo único - Os 10% de vagas citadas no caput desse artigo deverão ser divididas de forma igual para cada grupo de pessoas citadas, a saber, 5% para idosos e 5% para pessoas com mobilidade reduzida.",
+      "consultado_em": "2026-12-17"
+    }
+  ],
+  "estado": "publicado",
+  "revisao": {
+    "situacao": "conferido_nas_fontes",
+    "conferido_em": "2026-12-17",
+    "revisores": []
+  },
+  "versao": "1.0",
+  "criado_em": "2026-12-20",
+  "atualizado_em": "2026-12-20",
+  "historico": [
+    {
+      "versao": "1.0",
+      "data": "2026-12-20",
+      "mudanca": "Primeira versão."
+    }
+  ]
+}

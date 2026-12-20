@@ -1,0 +1,111 @@
+{
+  "$schema": "../../../schemas/neurodireitos.schema.json",
+  "id": "neurodireitos.lei-estadual-pr-21743-2023",
+  "slug": "lei-estadual-pr-21743-2023",
+  "base": "neurodireitos",
+  "nome": "Lei nº 21.743, de 10 de novembro de 2023, do Estado do Paraná",
+  "categoria": "lei",
+  "norma": {
+    "tipo": "lei",
+    "numero": "21.743",
+    "data": "2023-11-10",
+    "orgao": "Governo do Estado do Paraná",
+    "ementa": "Estabelece preceitos para implantação de campanhas estaduais destinadas ao desenvolvimento das potencialidades de educandos com altas habilidades/ superdotação na rede de ensino pública do Estado do Paraná, e dá outras providências.",
+    "publicacao": "Diário Oficial do Estado nº 11539, de 10/11/2023",
+    "abrangencia": "estadual",
+    "uf": "PR",
+    "vigencia": {
+      "situacao": "vigente",
+      "conferido_em": "2026-12-17",
+      "alteracoes": [
+        "Lei nº 23.560, de 3 de dezembro de 2026"
+      ]
+    },
+    "fonte": "f1"
+  },
+  "condicoes": [
+    "altas_habilidades"
+  ],
+  "areas": [
+    "educacao"
+  ],
+  "definicao": "A Lei estadual nº 21.743/2023 traça preceitos para campanhas estaduais de identificação e atendimento de estudantes com altas habilidades ou superdotação na rede pública de ensino do Paraná, da educação infantil ao ensino médio, e cria o Dia Estadual das Altas Habilidades/Superdotação, em 10 de agosto.",
+  "afirmacoes": [
+    {
+      "texto": "As campanhas estaduais compreendem capacitar os profissionais da rede pública para identificar e atender estudantes com altas habilidades ou superdotação, da educação infantil ao ensino médio, promover a identificação desses estudantes com critérios validados por evidências científicas e encaminhá-los para atendimento em ambiente apropriado (art. 2º).",
+      "fontes": [
+        "f1"
+      ]
+    },
+    {
+      "texto": "Entre os preceitos estão a formação de docentes, parcerias com universidades e centros de pesquisa para avaliação e atendimento educacional especializado, programas de enriquecimento curricular, planos de desenvolvimento individual feitos com a escola e a família, e a inclusão dos estudantes identificados no Censo Escolar do INEP (art. 3º, I a V).",
+      "fontes": [
+        "f1"
+      ]
+    },
+    {
+      "texto": "A lei incentiva as escolas a inscrever os alunos em olimpíadas do conhecimento, como forma de identificar altas habilidades, e, desde a Lei nº 23.560/2026, prevê ações nas áreas de cultura, arte, literatura e esportes (art. 3º, VI e VII).",
+      "fontes": [
+        "f1"
+      ]
+    },
+    {
+      "texto": "O Poder Público poderá firmar convênio com instituições privadas sem fins lucrativos de educação especial para o atendimento desses estudantes no contraturno, e a lei institui o Dia Estadual das Altas Habilidades/Superdotação, em 10 de agosto (arts. 4º e 5º).",
+      "fontes": [
+        "f1"
+      ]
+    }
+  ],
+  "relacionados": [
+    {
+      "id": "neurodireitos.lei-9394-1996",
+      "tipo": "relacionado"
+    },
+    {
+      "id": "neurodireitos.lei-13146-2015",
+      "tipo": "relacionado"
+    },
+    {
+      "id": "neurodireitos.decreto-estadual-sp-67635-2023",
+      "tipo": "relacionado"
+    },
+    {
+      "id": "neurodireitos.lei-estadual-mg-24844-2024",
+      "tipo": "relacionado"
+    }
+  ],
+  "limitacoes": [
+    "Conteúdo informativo: não é orientação jurídica. O texto oficial, no sistema de legislação da Casa Civil do Estado do Paraná, é o que vale.",
+    "É uma lei de campanhas e preceitos: vários dispositivos falam em \"possibilidade\" ou dizem que o Poder Público \"poderá\" agir. Eles não criam, por si, um serviço que a família possa exigir.",
+    "Vigência conferida na página da Casa Civil do Paraná em 17 de dezembro de 2026, no texto com as alterações anotadas. A Lei nº 23.560/2026 incluiu o inciso VII do art. 3º. A página diz que o texto não substitui o publicado no Diário Oficial. Não foi feita busca de ações de inconstitucionalidade no STF nem no Tribunal de Justiça do Estado."
+  ],
+  "fontes": [
+    {
+      "id": "f1",
+      "tipo": "lei",
+      "titulo": "Lei nº 21.743, de 10 de novembro de 2023, do Estado do Paraná: campanhas estaduais para educandos com altas habilidades ou superdotação (texto com as alterações, no sistema de legislação da Casa Civil do Paraná)",
+      "autor": "Estado do Paraná",
+      "ano": 2023,
+      "url": "https://www.legislacao.pr.gov.br/legislacao/pesquisarAto.do?action=exibir&codAto=308247&indice=1&totalRegistros=1&site=1",
+      "referencia": "arts. 1º a 6º, com as alterações indicadas no texto",
+      "trecho": "Art. 1º Estabelece orientações e preceitos para implantação de campanhas estaduais destinadas ao desenvolvimento das potencialidades de educandos com altas habilidades/superdotação na rede de ensino pública do Estado do Paraná.",
+      "consultado_em": "2026-12-17"
+    }
+  ],
+  "estado": "publicado",
+  "revisao": {
+    "situacao": "conferido_nas_fontes",
+    "conferido_em": "2026-12-17",
+    "revisores": []
+  },
+  "versao": "1.0",
+  "criado_em": "2026-12-20",
+  "atualizado_em": "2026-12-20",
+  "historico": [
+    {
+      "versao": "1.0",
+      "data": "2026-12-20",
+      "mudanca": "Primeira versão."
+    }
+  ]
+}

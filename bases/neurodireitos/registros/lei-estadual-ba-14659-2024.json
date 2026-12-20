@@ -1,0 +1,134 @@
+{
+  "$schema": "../../../schemas/neurodireitos.schema.json",
+  "id": "neurodireitos.lei-estadual-ba-14659-2024",
+  "slug": "lei-estadual-ba-14659-2024",
+  "base": "neurodireitos",
+  "nome": "Lei nº 14.659, de 8 de abril de 2024, do Estado da Bahia",
+  "categoria": "lei",
+  "norma": {
+    "tipo": "lei",
+    "numero": "14.659",
+    "data": "2024-04-08",
+    "orgao": "Governo do Estado da Bahia",
+    "ementa": "Estabelece prazo de validade indeterminado para os laudos médicos periciais que atestam o Transtorno do Espectro Autista - TEA, Síndrome de Down e demais transtornos e deficiências permanentes, bem como para as requisições médicas necessárias ao seu tratamento.",
+    "publicacao": "Diário Oficial do Estado de 09/04/2024",
+    "abrangencia": "estadual",
+    "uf": "BA",
+    "vigencia": {
+      "situacao": "vigente",
+      "conferido_em": "2026-12-17"
+    },
+    "fonte": "f1"
+  },
+  "condicoes": [
+    "tea",
+    "deficiencia"
+  ],
+  "areas": [
+    "direitos_gerais",
+    "saude"
+  ],
+  "definicao": "A Lei estadual nº 14.659/2024 dá prazo de validade indeterminado aos laudos médicos periciais que atestam TEA, síndrome de Down e outros transtornos e deficiências permanentes, e às requisições médicas para o tratamento ou o acompanhamento dessas condições, para todos os fins legais.",
+  "afirmacoes": [
+    {
+      "texto": "Os laudos médicos periciais que atestam o TEA, a síndrome de Down e outros transtornos e deficiências permanentes têm prazo de validade indeterminado (art. 1º, caput).",
+      "fontes": [
+        "f1"
+      ]
+    },
+    {
+      "texto": "A lei considera pessoa com deficiência permanente quem tem impedimento permanente de natureza física, mental, intelectual ou sensorial que, em interação com barreiras, pode obstruir a participação plena na sociedade (art. 1º, parágrafo único).",
+      "fontes": [
+        "f1"
+      ]
+    },
+    {
+      "texto": "As requisições médicas para o tratamento ou o acompanhamento das enfermidades permanentes também têm validade indeterminada, e os laudos e as requisições valem para todos os fins legais (art. 2º e parágrafo único).",
+      "fontes": [
+        "f1"
+      ]
+    },
+    {
+      "texto": "Cabe ao médico com especialização, da rede pública ou privada, ao emitir o laudo, informar o nome completo do paciente, os códigos da CID e da CIF, carimbo, data e número de registro no conselho profissional, além dos demais requisitos da legislação (art. 3º).",
+      "fontes": [
+        "f1"
+      ]
+    }
+  ],
+  "relacionados": [
+    {
+      "id": "neurodireitos.lei-12764-2012",
+      "tipo": "relacionado"
+    },
+    {
+      "id": "neurodireitos.lei-13146-2015",
+      "tipo": "relacionado"
+    },
+    {
+      "id": "neurobase.tea",
+      "tipo": "relacionado"
+    },
+    {
+      "id": "neurodireitos.lei-estadual-rj-9425-2021",
+      "tipo": "relacionado"
+    },
+    {
+      "id": "neurodireitos.lei-estadual-sp-17669-2023",
+      "tipo": "relacionado"
+    },
+    {
+      "id": "neurodireitos.lei-estadual-mg-23676-2020",
+      "tipo": "relacionado"
+    },
+    {
+      "id": "neurodireitos.lei-estadual-mg-26035-2026",
+      "tipo": "relacionado"
+    },
+    {
+      "id": "neurodireitos.lei-municipal-rio-de-janeiro-7346-2022",
+      "tipo": "relacionado"
+    },
+    {
+      "id": "neurodireitos.lei-estadual-pr-21575-2023",
+      "tipo": "relacionado"
+    },
+    {
+      "id": "neurodireitos.lei-estadual-pr-21964-2024",
+      "tipo": "relacionado"
+    }
+  ],
+  "limitacoes": [
+    "Conteúdo informativo: não é orientação jurídica. O texto oficial, no Legisla Bahia, base de legislação da Casa Civil do Estado da Bahia, é o que vale.",
+    "A lei trata da validade do laudo e da requisição. Cada benefício tem as suas regras e os seus outros requisitos.",
+    "Vigência conferida no Legisla Bahia em 17 de dezembro de 2026: a página não traz nota de alteração nem de revogação. Não foi feita busca de ações de inconstitucionalidade no STF nem no Tribunal de Justiça do Estado."
+  ],
+  "fontes": [
+    {
+      "id": "f1",
+      "tipo": "lei",
+      "titulo": "Lei nº 14.659, de 8 de abril de 2024, do Estado da Bahia: prazo de validade indeterminado para os laudos que atestam o TEA, a síndrome de Down e deficiências permanentes (texto no Legisla Bahia, da Casa Civil)",
+      "autor": "Estado da Bahia",
+      "ano": 2024,
+      "url": "https://www.legislabahia.ba.gov.br/documentos/lei-no-14659-de-08-de-abril-de-2024",
+      "referencia": "arts. 1º a 4º",
+      "trecho": "Art. 1º - Os laudos médicos periciais que atestam o Transtorno do Espectro Autista - TEA, a Síndrome de Down e outros transtornos e deficiências permanentes, terão prazo de validade indeterminado.",
+      "consultado_em": "2026-12-17"
+    }
+  ],
+  "estado": "publicado",
+  "revisao": {
+    "situacao": "conferido_nas_fontes",
+    "conferido_em": "2026-12-17",
+    "revisores": []
+  },
+  "versao": "1.0",
+  "criado_em": "2026-12-20",
+  "atualizado_em": "2026-12-20",
+  "historico": [
+    {
+      "versao": "1.0",
+      "data": "2026-12-20",
+      "mudanca": "Primeira versão."
+    }
+  ]
+}

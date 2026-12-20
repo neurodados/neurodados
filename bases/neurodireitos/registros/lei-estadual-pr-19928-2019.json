@@ -1,0 +1,114 @@
+{
+  "$schema": "../../../schemas/neurodireitos.schema.json",
+  "id": "neurodireitos.lei-estadual-pr-19928-2019",
+  "slug": "lei-estadual-pr-19928-2019",
+  "base": "neurodireitos",
+  "nome": "Lei nº 19.928, de 11 de setembro de 2019, do Estado do Paraná",
+  "categoria": "lei",
+  "norma": {
+    "tipo": "lei",
+    "numero": "19.928",
+    "data": "2019-09-11",
+    "orgao": "Governo do Estado do Paraná",
+    "ementa": "Dispõe sobre a obrigatoriedade de realização de sessão de cinema adaptada às pessoas com Transtorno do Espectro Autista, Portadores de Síndrome de Down ou outras síndromes, transtornos ou doenças que acarretem hipersensibilidade sensorial em geral.",
+    "publicacao": "Diário Oficial do Estado nº 10519, de 11/09/2019",
+    "abrangencia": "estadual",
+    "uf": "PR",
+    "vigencia": {
+      "situacao": "vigente",
+      "conferido_em": "2026-12-17"
+    },
+    "fonte": "f1"
+  },
+  "condicoes": [
+    "tea",
+    "deficiencia"
+  ],
+  "areas": [
+    "cultura_e_lazer",
+    "acessibilidade"
+  ],
+  "definicao": "A Lei estadual nº 19.928/2019 obriga as empresas que operam salas de cinema no Paraná a fazer pelo menos uma sessão mensal adaptada, sem sobrepreço, para pessoas com TEA, síndrome de Down ou outras condições que causem hipersensibilidade sensorial, e suas famílias.",
+  "afirmacoes": [
+    {
+      "texto": "As empresas operadoras de salas de cinema no Paraná devem promover no mínimo uma sessão mensal adaptada, sem sobrepreço, para pessoas com TEA, síndrome de Down ou outras síndromes, transtornos ou doenças que causem hipersensibilidade sensorial, e suas famílias (art. 1º, caput).",
+      "fontes": [
+        "f1"
+      ]
+    },
+    {
+      "texto": "Na sessão adaptada, as luzes ficam acesas e o volume do som é levemente reduzido, e as pessoas e os familiares podem entrar e sair da sala sempre que quiserem (art. 1º, §§ 1º e 2º).",
+      "fontes": [
+        "f1"
+      ]
+    },
+    {
+      "texto": "As sessões devem ser identificadas com o símbolo mundial do espectro autista e da síndrome de Down, e não são restritas a esse público: são preferenciais, para promover a inclusão (arts. 2º e 3º).",
+      "fontes": [
+        "f1"
+      ]
+    },
+    {
+      "texto": "As empresas tiveram 120 dias para se adequar (art. 4º).",
+      "fontes": [
+        "f1"
+      ]
+    }
+  ],
+  "relacionados": [
+    {
+      "id": "neurodireitos.lei-12764-2012",
+      "tipo": "relacionado"
+    },
+    {
+      "id": "neurobase.tea",
+      "tipo": "relacionado"
+    },
+    {
+      "id": "neurobase.sindrome-de-down",
+      "tipo": "relacionado"
+    },
+    {
+      "id": "neurodireitos.lei-estadual-ba-14661-2024",
+      "tipo": "relacionado"
+    },
+    {
+      "id": "neurodireitos.lei-estadual-pr-21964-2024",
+      "tipo": "relacionado"
+    }
+  ],
+  "limitacoes": [
+    "Conteúdo informativo: não é orientação jurídica. O texto oficial, no sistema de legislação da Casa Civil do Estado do Paraná, é o que vale.",
+    "A lei não prevê multa nem diz quem fiscaliza.",
+    "Vigência conferida na página da Casa Civil do Paraná em 17 de dezembro de 2026, no texto com as alterações anotadas. A página diz que o texto não substitui o publicado no Diário Oficial. Não foi feita busca de ações de inconstitucionalidade no STF nem no Tribunal de Justiça do Estado."
+  ],
+  "fontes": [
+    {
+      "id": "f1",
+      "tipo": "lei",
+      "titulo": "Lei nº 19.928, de 11 de setembro de 2019, do Estado do Paraná: sessão de cinema adaptada às pessoas com TEA, síndrome de Down ou hipersensibilidade sensorial (texto com as alterações, no sistema de legislação da Casa Civil do Paraná)",
+      "autor": "Estado do Paraná",
+      "ano": 2019,
+      "url": "https://www.legislacao.pr.gov.br/legislacao/pesquisarAto.do?action=exibir&codAto=226269&indice=1&totalRegistros=1&site=1",
+      "referencia": "arts. 1º a 5º",
+      "trecho": "Art. 1.º Obriga as empresas operadoras de salas de cinema, situadas no Estado do Paraná, a promover, no mínimo, uma sessão mensal de cinema adaptada, sem sobrepreço ao ordinariamente praticado, às pessoas com Transtorno do Espectro Autista - TEA, Portadores de Síndrome de Down ou outras síndromes, transtornos ou doenças que acarretem hipersensibilidade sensorial em geral e suas famílias.",
+      "consultado_em": "2026-12-17"
+    }
+  ],
+  "estado": "publicado",
+  "revisao": {
+    "situacao": "conferido_nas_fontes",
+    "conferido_em": "2026-12-17",
+    "revisores": []
+  },
+  "versao": "1.0",
+  "criado_em": "2026-12-20",
+  "atualizado_em": "2026-12-20",
+  "historico": [
+    {
+      "versao": "1.0",
+      "data": "2026-12-20",
+      "mudanca": "Primeira versão."
+    }
+  ]
+}

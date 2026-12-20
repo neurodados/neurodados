@@ -1,0 +1,160 @@
+{
+  "$schema": "../../../schemas/neurodireitos.schema.json",
+  "id": "neurodireitos.lei-estadual-ba-12575-2012",
+  "slug": "lei-estadual-ba-12575-2012",
+  "base": "neurodireitos",
+  "nome": "Lei nº 12.575, de 26 de abril de 2012, do Estado da Bahia",
+  "categoria": "lei",
+  "norma": {
+    "tipo": "lei",
+    "numero": "12.575",
+    "data": "2012-04-26",
+    "orgao": "Governo do Estado da Bahia",
+    "ementa": "Dispõe sobre a gratuidade para pessoas com deficiência nos transportes coletivos intermunicipais do Estado da Bahia.",
+    "abrangencia": "estadual",
+    "uf": "BA",
+    "vigencia": {
+      "situacao": "vigente",
+      "conferido_em": "2026-12-17"
+    },
+    "regulamentada_por": [
+      "Decreto nº 20.230, de 15 de fevereiro de 2021"
+    ],
+    "fonte": "f1"
+  },
+  "condicoes": [
+    "deficiencia"
+  ],
+  "areas": [
+    "transporte",
+    "assistencia_social"
+  ],
+  "definicao": "A Lei estadual nº 12.575/2012 garante gratuidade no transporte coletivo intermunicipal da Bahia (rodoviário, ferroviário, aquaviário e metroviário) à pessoa com deficiência comprovadamente carente, com cadastro prévio, e ao acompanhante de quem precisa de auxílio. O Decreto nº 20.230/2021 regulamenta o Passe Livre.",
+  "afirmacoes": [
+    {
+      "texto": "É assegurada às pessoas com deficiência comprovadamente carentes a gratuidade no transporte coletivo intermunicipal do Estado, nos modais rodoviário, ferroviário, aquaviário e metroviário, com cadastro prévio no órgão competente do Executivo (art. 1º, caput e § 2º).",
+      "fontes": [
+        "f1"
+      ]
+    },
+    {
+      "texto": "A lei define pessoa com deficiência pelos impedimentos de longo prazo de natureza física, mental, intelectual ou sensorial que, em interação com barreiras, podem obstruir a participação plena na sociedade (art. 1º, § 1º).",
+      "fontes": [
+        "f1"
+      ]
+    },
+    {
+      "texto": "A gratuidade se estende ao acompanhante da pessoa com deficiência que precisa de auxílio no deslocamento, quando estiver auxiliando e desde que cadastrado (art. 2º e parágrafo único).",
+      "fontes": [
+        "f1"
+      ]
+    },
+    {
+      "texto": "Ficam reservados até dois assentos por veículo no transporte rodoviário intermunicipal convencional e até seis por cento dos assentos no aquaviário, ferroviário e metroviário (art. 3º).",
+      "fontes": [
+        "f1"
+      ]
+    },
+    {
+      "texto": "Pelo regulamento, é carente a pessoa com deficiência com renda familiar mensal por pessoa igual ou inferior a um salário mínimo, e receber o Benefício de Prestação Continuada (BPC) basta para comprovar a carência (Decreto nº 20.230/2021, art. 2º, caput e § 2º).",
+      "fontes": [
+        "f2"
+      ]
+    },
+    {
+      "texto": "O Passe Livre é pedido por cadastro na Secretaria de Justiça, Direitos Humanos e Desenvolvimento Social (SJDHDS), por meio da Superintendência dos Direitos da Pessoa com Deficiência (SUDEF), com atestado e relatório médico, de preferência do SUS, documento com foto e CPF e comprovante de residência (Decreto nº 20.230/2021, art. 3º, caput e § 3º).",
+      "fontes": [
+        "f2"
+      ]
+    },
+    {
+      "texto": "A carteira do Passe Livre vale por cinco anos e pode ser renovada. O direito a acompanhante depende de laudo que ateste a necessidade, e podem ser indicadas até cinco pessoas como acompanhantes, uma por viagem (Decreto nº 20.230/2021, art. 4º, caput e §§ 1º, 3º e 5º).",
+      "fontes": [
+        "f2"
+      ]
+    },
+    {
+      "texto": "Nas viagens acima de 150 quilômetros, o beneficiário deve reservar a passagem com pelo menos quatro horas de antecedência; até essa distância, vale a ordem de chegada (Decreto nº 20.230/2021, art. 8º, § 3º).",
+      "fontes": [
+        "f2"
+      ]
+    }
+  ],
+  "relacionados": [
+    {
+      "id": "neurodireitos.lei-13146-2015",
+      "tipo": "relacionado"
+    },
+    {
+      "id": "neurodireitos.lei-8899-1994",
+      "tipo": "relacionado"
+    },
+    {
+      "id": "neurodireitos.lei-12764-2012",
+      "tipo": "relacionado"
+    },
+    {
+      "id": "neurodireitos.lei-estadual-rj-4510-2005",
+      "tipo": "relacionado"
+    },
+    {
+      "id": "neurodireitos.lc-estadual-sp-666-1991",
+      "tipo": "relacionado"
+    },
+    {
+      "id": "neurodireitos.lei-estadual-mg-21121-2014",
+      "tipo": "relacionado"
+    },
+    {
+      "id": "neurodireitos.lei-estadual-pr-18419-2015",
+      "tipo": "relacionado"
+    }
+  ],
+  "limitacoes": [
+    "Conteúdo informativo: não é orientação jurídica. O texto oficial, no Legisla Bahia, base de legislação da Casa Civil do Estado da Bahia, é o que vale.",
+    "A gratuidade é para a pessoa com deficiência comprovadamente carente, pelo critério de renda do regulamento. A lei não cita o autismo pelo nome; a pessoa com TEA é pessoa com deficiência pela Lei federal nº 12.764/2012, e o pedido segue a avaliação prevista no decreto.",
+    "Os nomes da secretaria e da superintendência são os do decreto de 2021. O Decreto nº 22.293/2023 já cita a Secretaria de Justiça e Direitos Humanos (SJDH), então o órgão que recebe o pedido pode ter outro nome hoje.",
+    "A página da lei no Legisla Bahia ainda cita como regulamento o Decreto nº 14.108/2012, que o Decreto nº 20.230/2021, publicado no Diário Oficial de 16/02/2021, revogou (art. 13). A página da lei não informa a data de publicação no Diário Oficial, que não foi conferida.",
+    "Vigência conferida no Legisla Bahia em 17 de dezembro de 2026: a página não traz nota de alteração nem de revogação. Não foi feita busca de ações de inconstitucionalidade no STF nem no Tribunal de Justiça do Estado."
+  ],
+  "fontes": [
+    {
+      "id": "f1",
+      "tipo": "lei",
+      "titulo": "Lei nº 12.575, de 26 de abril de 2012, do Estado da Bahia: gratuidade para pessoas com deficiência nos transportes coletivos intermunicipais (texto no Legisla Bahia, da Casa Civil)",
+      "autor": "Estado da Bahia",
+      "ano": 2012,
+      "url": "https://www.legislabahia.ba.gov.br/documentos/lei-no-12575-de-26-de-abril-de-2012",
+      "referencia": "arts. 1º a 5º",
+      "trecho": "Art. 1º - Fica assegurada às pessoas com deficiência, comprovadamente carentes, a gratuidade no sistema de transporte coletivo intermunicipal do Estado da Bahia, nos modais rodoviário, ferroviário, aquaviário e metroviário.",
+      "consultado_em": "2026-12-17"
+    },
+    {
+      "id": "f2",
+      "tipo": "norma",
+      "titulo": "Decreto nº 20.230, de 15 de fevereiro de 2021, do Estado da Bahia: regulamenta a Lei nº 12.575/2012 (texto no Legisla Bahia, da Casa Civil)",
+      "autor": "Estado da Bahia",
+      "ano": 2021,
+      "url": "https://www.legislabahia.ba.gov.br/documentos/decreto-no-20230-de-15-de-fevereiro-de-2021",
+      "referencia": "arts. 1º a 4º, 8º e 13",
+      "trecho": "Art. 2º - Considera-se carente, para os efeitos deste Decreto, a pessoa com deficiência que possui renda familiar mensal per capita igual ou inferior 01 (um) salário-mínimo nacional.",
+      "consultado_em": "2026-12-17"
+    }
+  ],
+  "estado": "publicado",
+  "revisao": {
+    "situacao": "conferido_nas_fontes",
+    "conferido_em": "2026-12-17",
+    "revisores": []
+  },
+  "versao": "1.0",
+  "criado_em": "2026-12-20",
+  "atualizado_em": "2026-12-20",
+  "historico": [
+    {
+      "versao": "1.0",
+      "data": "2026-12-20",
+      "mudanca": "Primeira versão."
+    }
+  ]
+}

@@ -72,6 +72,14 @@
     {
       "id": "neurodireitos.lei-municipal-rio-de-janeiro-7346-2022",
       "tipo": "relacionado"
+    },
+    {
+      "id": "neurodireitos.lei-estadual-ba-14659-2024",
+      "tipo": "relacionado"
+    },
+    {
+      "id": "neurodireitos.lei-estadual-pr-21575-2023",
+      "tipo": "relacionado"
     }
   ],
   "limitacoes": [
@@ -98,14 +106,19 @@
     "conferido_em": "2026-11-10",
     "revisores": []
   },
-  "versao": "1.0",
+  "versao": "1.1",
   "criado_em": "2026-11-10",
-  "atualizado_em": "2026-11-10",
+  "atualizado_em": "2026-12-20",
   "historico": [
     {
       "versao": "1.0",
       "data": "2026-11-10",
       "mudanca": "Primeira versão."
+    },
+    {
+      "versao": "1.1",
+      "data": "2026-12-20",
+      "mudanca": "Ligações com normas novas dos Estados da Bahia e do Paraná."
     }
   ]
 }

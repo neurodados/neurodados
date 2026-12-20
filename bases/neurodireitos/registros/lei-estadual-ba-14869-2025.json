@@ -1,0 +1,125 @@
+{
+  "$schema": "../../../schemas/neurodireitos.schema.json",
+  "id": "neurodireitos.lei-estadual-ba-14869-2025",
+  "slug": "lei-estadual-ba-14869-2025",
+  "base": "neurodireitos",
+  "nome": "Lei nº 14.869, de 12 de fevereiro de 2025, do Estado da Bahia",
+  "categoria": "lei",
+  "norma": {
+    "tipo": "lei",
+    "numero": "14.869",
+    "data": "2025-02-12",
+    "orgao": "Assembleia Legislativa do Estado da Bahia",
+    "ementa": "Cria a Carteira de Identificação do Autista (CIA), para a pessoa diagnosticada com Transtorno do Espectro Autista (TEA).",
+    "publicacao": "Diário Oficial do Estado de 13/02/2025",
+    "abrangencia": "estadual",
+    "uf": "BA",
+    "vigencia": {
+      "situacao": "vigente",
+      "conferido_em": "2026-12-17"
+    },
+    "fonte": "f1"
+  },
+  "condicoes": [
+    "tea"
+  ],
+  "areas": [
+    "identificacao"
+  ],
+  "definicao": "A Lei estadual nº 14.869/2025 cria a Carteira de Identificação do Autista (CIA) na Bahia, expedida sem custo a quem tem diagnóstico de TEA, com validade mínima de dez anos e prazo de 30 dias para a emissão.",
+  "afirmacoes": [
+    {
+      "texto": "Fica criada a Carteira de Identificação do Autista (CIA), para identificar a pessoa com diagnóstico de TEA no Estado (art. 1º).",
+      "fontes": [
+        "f1"
+      ]
+    },
+    {
+      "texto": "A carteira é expedida sem custo, a pedido da pessoa ou do seu representante legal, com relatório médico que ateste a condição, comprovante de residência e documentos pessoais e, para menores ou tutelados, documentos dos pais ou responsáveis (art. 2º).",
+      "fontes": [
+        "f1"
+      ]
+    },
+    {
+      "texto": "A carteira é numerada, tem validade mínima de dez anos, é renovável com a mesma numeração e deve ser emitida em até 30 dias; a segunda via, em caso de perda ou extravio, é gratuita, com boletim de ocorrência (art. 3º e parágrafo único).",
+      "fontes": [
+        "f1"
+      ]
+    },
+    {
+      "texto": "A carteira traz o endereço, o nome do responsável e o telefone, para facilitar o contato com a família (art. 4º).",
+      "fontes": [
+        "f1"
+      ]
+    }
+  ],
+  "relacionados": [
+    {
+      "id": "neurodireitos.lei-12764-2012",
+      "tipo": "relacionado"
+    },
+    {
+      "id": "neurodireitos.lei-13977-2020",
+      "tipo": "relacionado"
+    },
+    {
+      "id": "neurobase.tea",
+      "tipo": "relacionado"
+    },
+    {
+      "id": "neurodireitos.lei-municipal-rio-de-janeiro-7804-2023",
+      "tipo": "relacionado"
+    },
+    {
+      "id": "neurodireitos.lei-estadual-rj-8879-2020",
+      "tipo": "relacionado"
+    },
+    {
+      "id": "neurodireitos.lei-estadual-sp-17651-2023",
+      "tipo": "relacionado"
+    },
+    {
+      "id": "neurodireitos.lei-estadual-mg-24532-2023",
+      "tipo": "relacionado"
+    },
+    {
+      "id": "neurodireitos.decreto-estadual-ba-22293-2023",
+      "tipo": "relacionado"
+    }
+  ],
+  "limitacoes": [
+    "Conteúdo informativo: não é orientação jurídica. O texto oficial, no Legisla Bahia, base de legislação da Casa Civil do Estado da Bahia, é o que vale.",
+    "A lei não diz qual órgão expede a CIA. O Estado já emite a CIPTEA, carteira prevista na Lei federal nº 12.764/2012, pelo Decreto estadual nº 22.293/2023, com validade de cinco anos. O registro não afirma se a CIA já é emitida nem como as duas carteiras convivem.",
+    "A lei foi promulgada pela Presidência da Assembleia Legislativa (art. 80, § 7º, da Constituição do Estado da Bahia), como diz o preâmbulo do texto.",
+    "Vigência conferida no Legisla Bahia em 17 de dezembro de 2026: a página não traz nota de alteração nem de revogação. Não foi achado regulamento. Não foi feita busca de ações de inconstitucionalidade no STF nem no Tribunal de Justiça do Estado."
+  ],
+  "fontes": [
+    {
+      "id": "f1",
+      "tipo": "lei",
+      "titulo": "Lei nº 14.869, de 12 de fevereiro de 2025, do Estado da Bahia: Carteira de Identificação do Autista (CIA) (texto no Legisla Bahia, da Casa Civil)",
+      "autor": "Estado da Bahia",
+      "ano": 2025,
+      "url": "https://www.legislabahia.ba.gov.br/documentos/lei-ndeg-14869-de-12-de-fevereiro-de-2025",
+      "referencia": "arts. 1º a 6º",
+      "trecho": "Art. 1º - Fica criada a Carteira de Identificação do Autista (CIA), destinada a conferir identificação à pessoa diagnosticada com Transtorno do Espectro Autista (TEA), no âmbito do Estado da Bahia.",
+      "consultado_em": "2026-12-17"
+    }
+  ],
+  "estado": "publicado",
+  "revisao": {
+    "situacao": "conferido_nas_fontes",
+    "conferido_em": "2026-12-17",
+    "revisores": []
+  },
+  "versao": "1.0",
+  "criado_em": "2026-12-20",
+  "atualizado_em": "2026-12-20",
+  "historico": [
+    {
+      "versao": "1.0",
+      "data": "2026-12-20",
+      "mudanca": "Primeira versão."
+    }
+  ]
+}

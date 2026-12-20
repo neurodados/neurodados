@@ -1,0 +1,119 @@
+{
+  "$schema": "../../../schemas/neurodireitos.schema.json",
+  "id": "neurodireitos.lei-estadual-ba-14660-2024",
+  "slug": "lei-estadual-ba-14660-2024",
+  "base": "neurodireitos",
+  "nome": "Lei nº 14.660, de 8 de abril de 2024, do Estado da Bahia",
+  "categoria": "lei",
+  "norma": {
+    "tipo": "lei",
+    "numero": "14.660",
+    "data": "2024-04-08",
+    "orgao": "Governo do Estado da Bahia",
+    "ementa": "Assegura às pessoas com Transtorno do Espectro Autista - TEA e a um acompanhante o direito à meia entrada em eventos culturais, artísticos e desportivos realizados no Estado, e dá outras providências.",
+    "publicacao": "Diário Oficial do Estado de 09/04/2024",
+    "abrangencia": "estadual",
+    "uf": "BA",
+    "vigencia": {
+      "situacao": "vigente",
+      "conferido_em": "2026-12-17"
+    },
+    "fonte": "f1"
+  },
+  "condicoes": [
+    "tea"
+  ],
+  "areas": [
+    "cultura_e_lazer"
+  ],
+  "definicao": "A Lei estadual nº 14.660/2024 assegura meia-entrada à pessoa com TEA e a um acompanhante em eventos culturais, artísticos e desportivos pagos realizados na Bahia, com reserva mínima de dois por cento dos ingressos para esse benefício.",
+  "afirmacoes": [
+    {
+      "texto": "A pessoa com TEA e o seu acompanhante têm direito a meia-entrada nos eventos culturais, artísticos e desportivos de qualquer natureza realizados no Estado (art. 1º).",
+      "fontes": [
+        "f1"
+      ]
+    },
+    {
+      "texto": "Para usar o benefício, a pessoa com TEA deve apresentar, na compra do ingresso, documento oficial que comprove o diagnóstico, conforme a legislação específica (art. 2º, § 2º).",
+      "fontes": [
+        "f1"
+      ]
+    },
+    {
+      "texto": "O acompanhante também tem direito à meia-entrada, deve ser maior de 18 anos e comprovar vínculo de parentesco ou responsabilidade legal (art. 4º).",
+      "fontes": [
+        "f1"
+      ]
+    },
+    {
+      "texto": "Os estabelecimentos devem destinar no mínimo dois por cento do total de ingressos à venda com meia-entrada para pessoas com TEA e seus acompanhantes (art. 5º).",
+      "fontes": [
+        "f1"
+      ]
+    },
+    {
+      "texto": "O descumprimento sujeita o estabelecimento a penalidades graduais, como advertência, multa e, na reincidência, suspensão temporária das atividades (art. 6º).",
+      "fontes": [
+        "f1"
+      ]
+    }
+  ],
+  "relacionados": [
+    {
+      "id": "neurodireitos.lei-12764-2012",
+      "tipo": "relacionado"
+    },
+    {
+      "id": "neurodireitos.lei-12933-2013",
+      "tipo": "relacionado"
+    },
+    {
+      "id": "neurobase.tea",
+      "tipo": "relacionado"
+    },
+    {
+      "id": "neurodireitos.lei-estadual-mg-25825-2026",
+      "tipo": "relacionado"
+    },
+    {
+      "id": "neurodireitos.lei-estadual-ba-14661-2024",
+      "tipo": "relacionado"
+    }
+  ],
+  "limitacoes": [
+    "Conteúdo informativo: não é orientação jurídica. O texto oficial, no Legisla Bahia, base de legislação da Casa Civil do Estado da Bahia, é o que vale.",
+    "A lei não diz qual documento comprova o diagnóstico além de \"documento oficial\", nem qual órgão fiscaliza ou o valor da multa. Não foi achado regulamento.",
+    "A lei define a pessoa com TEA pelos critérios do DSM-5 (art. 3º). A Lei federal nº 12.933/2013 trata da meia-entrada em todo o país; a relação entre as duas não foi analisada aqui.",
+    "Vigência conferida no Legisla Bahia em 17 de dezembro de 2026: a página não traz nota de alteração nem de revogação. Não foi feita busca de ações de inconstitucionalidade no STF nem no Tribunal de Justiça do Estado."
+  ],
+  "fontes": [
+    {
+      "id": "f1",
+      "tipo": "lei",
+      "titulo": "Lei nº 14.660, de 8 de abril de 2024, do Estado da Bahia: meia-entrada para pessoas com TEA e um acompanhante (texto no Legisla Bahia, da Casa Civil)",
+      "autor": "Estado da Bahia",
+      "ano": 2024,
+      "url": "https://www.legislabahia.ba.gov.br/documentos/lei-no-14660-de-08-de-abril-de-2024",
+      "referencia": "arts. 1º a 7º",
+      "trecho": "Art. 1º - Fica assegurado às pessoas com Transtorno do Espectro Autista - TEA, bem como a seu acompanhante o direito a meia entrada nos eventos culturais, artísticos e desportivos de quaisquer natureza realizados em todo o território do Estado.",
+      "consultado_em": "2026-12-17"
+    }
+  ],
+  "estado": "publicado",
+  "revisao": {
+    "situacao": "conferido_nas_fontes",
+    "conferido_em": "2026-12-17",
+    "revisores": []
+  },
+  "versao": "1.0",
+  "criado_em": "2026-12-20",
+  "atualizado_em": "2026-12-20",
+  "historico": [
+    {
+      "versao": "1.0",
+      "data": "2026-12-20",
+      "mudanca": "Primeira versão."
+    }
+  ]
+}

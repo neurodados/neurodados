@@ -1,0 +1,122 @@
+{
+  "$schema": "../../../schemas/neurodireitos.schema.json",
+  "id": "neurodireitos.lei-estadual-pr-21575-2023",
+  "slug": "lei-estadual-pr-21575-2023",
+  "base": "neurodireitos",
+  "nome": "Lei nº 21.575, de 14 de julho de 2023, do Estado do Paraná",
+  "categoria": "lei",
+  "norma": {
+    "tipo": "lei",
+    "numero": "21.575",
+    "data": "2023-07-14",
+    "orgao": "Governo do Estado do Paraná",
+    "ementa": "Regulamenta a emissão e a utilização do laudo médico pericial que atesta deficiências de caráter permanente.",
+    "publicacao": "Diário Oficial do Estado nº 11460, de 14/07/2023",
+    "abrangencia": "estadual",
+    "uf": "PR",
+    "vigencia": {
+      "situacao": "vigente",
+      "conferido_em": "2026-12-17"
+    },
+    "fonte": "f1"
+  },
+  "condicoes": [
+    "deficiencia"
+  ],
+  "areas": [
+    "direitos_gerais",
+    "identificacao",
+    "saude"
+  ],
+  "definicao": "A Lei estadual nº 21.575/2023 regula, no Paraná, o laudo médico pericial que atesta deficiência permanente: o laudo vale por prazo indeterminado, serve para registrar a deficiência no RG e para obter benefícios, e segue um modelo anexo à lei.",
+  "afirmacoes": [
+    {
+      "texto": "Deficiência permanente, para a lei, é a que ocorreu ou se estabilizou durante um período suficiente para não permitir recuperação ou ter probabilidade de que se altere, apesar de novos tratamentos (art. 1º, parágrafo único).",
+      "fontes": [
+        "f1"
+      ]
+    },
+    {
+      "texto": "O laudo médico pericial que atesta deficiência permanente tem validade por prazo indeterminado e pode ser usado para incluir a simbologia ou o registro da deficiência no RG do Paraná, para atendimentos administrativos e para obter benefícios destinados às pessoas com deficiência permanente (art. 2º, I e II).",
+      "fontes": [
+        "f1"
+      ]
+    },
+    {
+      "texto": "O laudo pode ser apresentado por cópia simples acompanhada do original ou em meio digital com sistema de validação, e pode ser emitido por profissional da especialidade, da rede de saúde pública ou privada (art. 2º, III e IV).",
+      "fontes": [
+        "f1"
+      ]
+    },
+    {
+      "texto": "O laudo deve seguir o modelo do Anexo Único da lei, e o profissional que o emite e os órgãos que expedem documentos de identificação devem informar à pessoa a possibilidade de registrar a deficiência no documento (arts. 3º e 4º).",
+      "fontes": [
+        "f1"
+      ]
+    }
+  ],
+  "relacionados": [
+    {
+      "id": "neurodireitos.lei-13146-2015",
+      "tipo": "relacionado"
+    },
+    {
+      "id": "neurodireitos.lei-estadual-rj-9425-2021",
+      "tipo": "relacionado"
+    },
+    {
+      "id": "neurodireitos.lei-estadual-sp-17669-2023",
+      "tipo": "relacionado"
+    },
+    {
+      "id": "neurodireitos.lei-estadual-mg-26035-2026",
+      "tipo": "relacionado"
+    },
+    {
+      "id": "neurodireitos.lei-municipal-rio-de-janeiro-7346-2022",
+      "tipo": "relacionado"
+    },
+    {
+      "id": "neurodireitos.lei-estadual-ba-14659-2024",
+      "tipo": "relacionado"
+    },
+    {
+      "id": "neurodireitos.lei-estadual-pr-21964-2024",
+      "tipo": "relacionado"
+    }
+  ],
+  "limitacoes": [
+    "Conteúdo informativo: não é orientação jurídica. O texto oficial, no sistema de legislação da Casa Civil do Estado do Paraná, é o que vale.",
+    "O Anexo Único, com o modelo do laudo, não foi lido. A lei trata do laudo; cada benefício tem as suas regras e os seus outros requisitos. Para o TEA, o Código Estadual (Lei nº 21.964/2024, art. 2º) também dá validade indeterminada ao laudo.",
+    "Vigência conferida na página da Casa Civil do Paraná em 17 de dezembro de 2026, no texto com as alterações anotadas. A página diz que o texto não substitui o publicado no Diário Oficial. Não foi feita busca de ações de inconstitucionalidade no STF nem no Tribunal de Justiça do Estado."
+  ],
+  "fontes": [
+    {
+      "id": "f1",
+      "tipo": "lei",
+      "titulo": "Lei nº 21.575, de 14 de julho de 2023, do Estado do Paraná: emissão e utilização do laudo médico pericial que atesta deficiências de caráter permanente (texto com as alterações, no sistema de legislação da Casa Civil do Paraná)",
+      "autor": "Estado do Paraná",
+      "ano": 2023,
+      "url": "https://www.legislacao.pr.gov.br/legislacao/pesquisarAto.do?action=exibir&codAto=298979&indice=1&totalRegistros=1&site=1",
+      "referencia": "arts. 1º a 5º",
+      "trecho": "Art. 2º O laudo médico pericial que atesta deficiências de caráter permanente: I - tem validade por prazo indeterminado;",
+      "consultado_em": "2026-12-17"
+    }
+  ],
+  "estado": "publicado",
+  "revisao": {
+    "situacao": "conferido_nas_fontes",
+    "conferido_em": "2026-12-17",
+    "revisores": []
+  },
+  "versao": "1.0",
+  "criado_em": "2026-12-20",
+  "atualizado_em": "2026-12-20",
+  "historico": [
+    {
+      "versao": "1.0",
+      "data": "2026-12-20",
+      "mudanca": "Primeira versão."
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "$schema": "../../../schemas/neurodireitos.schema.json",
+  "id": "neurodireitos.lei-estadual-pr-14165-2003",
+  "slug": "lei-estadual-pr-14165-2003",
+  "base": "neurodireitos",
+  "nome": "Lei nº 14.165, de 29 de outubro de 2003, do Estado do Paraná",
+  "categoria": "lei",
+  "norma": {
+    "tipo": "lei",
+    "numero": "14.165",
+    "data": "2003-10-29",
+    "orgao": "Assembleia Legislativa do Estado do Paraná",
+    "ementa": "Dispõe sobre o atendimento prioritário às pessoas com deficiência, às pessoas com fibromialgia ou com doenças graves, nas condições que especifica.",
+    "publicacao": "Diário Oficial do Estado nº 6606, de 14/11/2003",
+    "abrangencia": "estadual",
+    "uf": "PR",
+    "vigencia": {
+      "situacao": "vigente",
+      "conferido_em": "2026-12-17",
+      "alteracoes": [
+        "Lei nº 20.830, de 30 de novembro de 2021",
+        "Lei nº 22.755, de 3 de novembro de 2025"
+      ]
+    },
+    "fonte": "f1"
+  },
+  "condicoes": [
+    "deficiencia",
+    "doencas_cronicas"
+  ],
+  "areas": [
+    "atendimento_prioritario"
+  ],
+  "definicao": "A Lei estadual nº 14.165/2003 garante no Paraná tratamento prioritário a pessoas com deficiência, com fibromialgia ou com doenças graves no atendimento de órgãos públicos e estabelecimentos comerciais, como hospitais, unidades de saúde, farmácias, restaurantes, cinemas, teatros e estádios.",
+  "afirmacoes": [
+    {
+      "texto": "As pessoas com deficiência e as pessoas com fibromialgia ou com doenças graves têm direito a tratamento prioritário no atendimento e nos atos necessários aos seus interesses em órgãos públicos e estabelecimentos comerciais, como hospitais, Unidades Básicas de Saúde, repartições públicas, farmácias, restaurantes, cinemas, livrarias, teatros, estádios e arenas (art. 1º, caput, I a IX, na redação da Lei nº 22.755/2025).",
+      "fontes": [
+        "f1"
+      ]
+    },
+    {
+      "texto": "Doenças graves, para a lei, são as listadas no art. 151 da Lei federal nº 8.213/1991 e nas demais normas federais aplicáveis (art. 1º, § 2º).",
+      "fontes": [
+        "f1"
+      ]
+    },
+    {
+      "texto": "A prioridade deve ser efetiva, e o responsável pelo estabelecimento, a pedido do interessado, deve demonstrar a preferência em certidão circunstanciada (art. 2º).",
+      "fontes": [
+        "f1"
+      ]
+    },
+    {
+      "texto": "Os órgãos públicos e os estabelecimentos comerciais devem afixar informativos sobre o benefício (art. 3º).",
+      "fontes": [
+        "f1"
+      ]
+    }
+  ],
+  "relacionados": [
+    {
+      "id": "neurodireitos.lei-10048-2000",
+      "tipo": "relacionado"
+    },
+    {
+      "id": "neurodireitos.lei-13146-2015",
+      "tipo": "relacionado"
+    },
+    {
+      "id": "neurodireitos.lei-12764-2012",
+      "tipo": "relacionado"
+    },
+    {
+      "id": "neurodireitos.lei-estadual-rj-6807-2014",
+      "tipo": "relacionado"
+    },
+    {
+      "id": "neurodireitos.lei-estadual-mg-23902-2021",
+      "tipo": "relacionado"
+    },
+    {
+      "id": "neurodireitos.lei-estadual-pr-18419-2015",
+      "tipo": "relacionado"
+    }
+  ],
+  "limitacoes": [
+    "Conteúdo informativo: não é orientação jurídica. O texto oficial, no sistema de legislação da Casa Civil do Estado do Paraná, é o que vale.",
+    "A lei não cita o TEA pelo nome. A pessoa com TEA é pessoa com deficiência pela Lei federal nº 12.764/2012 e pelo Código Estadual (Lei nº 21.964/2024), que manda aplicar a prioridade de atendimento do Estatuto (Lei nº 18.419/2015, art. 8º).",
+    "O § 1º do art. 1º, com a redação da Lei nº 22.755/2025, sobre como pedir a prioridade e comprovar a condição com documento médico com o CID, aparece riscado na página da Casa Civil, sem nota que explique. O registro não o usa.",
+    "A lei foi promulgada pelo Presidente da Assembleia Legislativa (art. 71, § 7º, da Constituição do Estado), depois da rejeição do veto, como diz o preâmbulo do texto.",
+    "Vigência conferida na página da Casa Civil do Paraná em 17 de dezembro de 2026, no texto com as alterações anotadas. A página diz que o texto não substitui o publicado no Diário Oficial. Não foi feita busca de ações de inconstitucionalidade no STF nem no Tribunal de Justiça do Estado."
+  ],
+  "fontes": [
+    {
+      "id": "f1",
+      "tipo": "lei",
+      "titulo": "Lei nº 14.165, de 29 de outubro de 2003, do Estado do Paraná: atendimento prioritário às pessoas com deficiência, com fibromialgia ou com doenças graves (texto com as alterações, no sistema de legislação da Casa Civil do Paraná)",
+      "autor": "Estado do Paraná",
+      "ano": 2003,
+      "url": "https://www.legislacao.pr.gov.br/legislacao/pesquisarAto.do?action=exibir&codAto=1382&indice=1&totalRegistros=1&site=1",
+      "referencia": "arts. 1º a 4º, com as alterações indicadas no texto",
+      "trecho": "Art. 1º As pessoas com deficiência, bem como aquelas acometidas por fibromialgia ou por doenças graves farão jus a tratamento prioritário no atendimento e na realização de todas as diligências ou atos necessários à garantia de seus legítimos interesses, por parte dos responsáveis pelos órgãos públicos e pelos estabelecimentos comerciais em geral, tais como:",
+      "consultado_em": "2026-12-17"
+    }
+  ],
+  "estado": "publicado",
+  "revisao": {
+    "situacao": "conferido_nas_fontes",
+    "conferido_em": "2026-12-17",
+    "revisores": []
+  },
+  "versao": "1.0",
+  "criado_em": "2026-12-20",
+  "atualizado_em": "2026-12-20",
+  "historico": [
+    {
+      "versao": "1.0",
+      "data": "2026-12-20",
+      "mudanca": "Primeira versão."
+    }
+  ]
+}

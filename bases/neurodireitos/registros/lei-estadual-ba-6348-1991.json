@@ -1,0 +1,139 @@
+{
+  "$schema": "../../../schemas/neurodireitos.schema.json",
+  "id": "neurodireitos.lei-estadual-ba-6348-1991",
+  "slug": "lei-estadual-ba-6348-1991",
+  "base": "neurodireitos",
+  "nome": "Lei nº 6.348, de 17 de dezembro de 1991, do Estado da Bahia",
+  "categoria": "lei",
+  "norma": {
+    "tipo": "lei",
+    "numero": "6.348",
+    "data": "1991-12-17",
+    "orgao": "Governo do Estado da Bahia",
+    "ementa": "Dispõe sobre o Imposto sobre a Propriedade de Veículos Automotores - IPVA.",
+    "abrangencia": "estadual",
+    "uf": "BA",
+    "vigencia": {
+      "situacao": "vigente",
+      "conferido_em": "2026-12-17",
+      "alteracoes": [
+        "Lei nº 7.981, de 12 de dezembro de 2001",
+        "Lei nº 13.199, de 28 de novembro de 2014"
+      ]
+    },
+    "regulamentada_por": [
+      "Decreto nº 14.528, de 4 de junho de 2013 (Regulamento do IPVA)"
+    ],
+    "fonte": "f1"
+  },
+  "condicoes": [
+    "deficiencia",
+    "tea"
+  ],
+  "areas": [
+    "tributos"
+  ],
+  "definicao": "A Lei estadual nº 6.348/1991 trata do IPVA na Bahia. Este registro trata só da isenção do imposto para veículos de propriedade de pessoas com deficiência física, visual, mental ou autistas (art. 4º, VII), cujas condições estão no regulamento, o Decreto nº 14.528/2013.",
+  "afirmacoes": [
+    {
+      "texto": "São isentos do IPVA os veículos de propriedade de pessoas com deficiência física, visual, mental ou autistas (art. 4º, VII, na redação da Lei nº 13.199/2014). A redação original alcançava só os veículos adaptados para pessoas com deficiência física.",
+      "fontes": [
+        "f1"
+      ]
+    },
+    {
+      "texto": "O parágrafo único do art. 4º, incluído pela Lei nº 7.981/2001, diz que os portadores de deficiência física não podem ter ao mesmo tempo mais de um veículo com o benefício.",
+      "fontes": [
+        "f1"
+      ]
+    },
+    {
+      "texto": "Pelo regulamento, a isenção para pessoa com deficiência física, visual, mental ou com TEA segue os mesmos critérios e condições da legislação do ICMS para a isenção desse imposto, com um limite próprio para o preço de venda do veículo ao consumidor (Decreto nº 14.528/2013, art. 3º, § 7º, na redação do Decreto nº 22.706/2024).",
+      "fontes": [
+        "f2"
+      ]
+    },
+    {
+      "texto": "O pedido de reconhecimento da isenção é feito à Secretaria da Fazenda do domicílio do requerente, com os documentos que comprovem as condições. O ato que reconhece a isenção vale enquanto o veículo ficar com o beneficiário; no veículo novo, a nota fiscal deve estar em nome dele, e o usado deve estar cadastrado em nome dele no órgão de trânsito (Decreto nº 14.528/2013, art. 3º, caput, § 1º e § 3º, I a III).",
+      "fontes": [
+        "f2"
+      ]
+    }
+  ],
+  "relacionados": [
+    {
+      "id": "neurodireitos.lei-12764-2012",
+      "tipo": "relacionado"
+    },
+    {
+      "id": "neurodireitos.lei-13146-2015",
+      "tipo": "relacionado"
+    },
+    {
+      "id": "neurodireitos.lei-8989-1995",
+      "tipo": "relacionado"
+    },
+    {
+      "id": "neurobase.tea",
+      "tipo": "relacionado"
+    },
+    {
+      "id": "neurodireitos.lei-estadual-mg-14937-2003",
+      "tipo": "relacionado"
+    },
+    {
+      "id": "neurodireitos.decreto-estadual-sp-66470-2022",
+      "tipo": "relacionado"
+    },
+    {
+      "id": "neurodireitos.lei-estadual-pr-14260-2003",
+      "tipo": "relacionado"
+    }
+  ],
+  "limitacoes": [
+    "Conteúdo informativo: não é orientação jurídica. O texto oficial, no Legisla Bahia, base de legislação da Casa Civil do Estado da Bahia, é o que vale.",
+    "A lei trata do IPVA em geral, e este registro cobre só a isenção para pessoa com deficiência ou autista. O valor-limite do veículo e as condições vêm do regulamento e da legislação do ICMS, que mudam por decreto: confira o texto atualizado e o site da Secretaria da Fazenda da Bahia.",
+    "O parágrafo único do art. 4º fala só em \"portadores de deficiência física\" ao limitar o benefício a um veículo, porque foi escrito em 2001, quando o inciso VII tratava só de veículos adaptados. O registro não afirma como a Fazenda aplica esse limite às outras deficiências e ao autismo.",
+    "Vigência conferida no Legisla Bahia em 17 de dezembro de 2026: a página traz as notas de alteração no próprio texto. As alterações listadas são as que a página indica para o art. 4º, VII, e o parágrafo único. A página do Legisla Bahia não informa a data de publicação no Diário Oficial, que não foi conferida. Não foi feita busca de ações de inconstitucionalidade no STF nem no Tribunal de Justiça do Estado."
+  ],
+  "fontes": [
+    {
+      "id": "f1",
+      "tipo": "lei",
+      "titulo": "Lei nº 6.348, de 17 de dezembro de 1991, do Estado da Bahia: dispõe sobre o Imposto sobre a Propriedade de Veículos Automotores - IPVA (texto no Legisla Bahia, da Casa Civil)",
+      "autor": "Estado da Bahia",
+      "ano": 1991,
+      "url": "https://www.legislabahia.ba.gov.br/documentos/lei-no-6348-de-17-de-dezembro-de-1991",
+      "referencia": "art. 4º, VII e parágrafo único, com as alterações indicadas no texto",
+      "trecho": "VII - os veículos de propriedade de pessoas portadoras de deficiência física, visual, mental ou autista;",
+      "consultado_em": "2026-12-17"
+    },
+    {
+      "id": "f2",
+      "tipo": "norma",
+      "titulo": "Decreto nº 14.528, de 4 de junho de 2013, do Estado da Bahia: regulamenta o Imposto sobre a Propriedade de Veículos Automotores - IPVA (texto no Legisla Bahia, da Casa Civil)",
+      "autor": "Estado da Bahia",
+      "ano": 2013,
+      "url": "https://www.legislabahia.ba.gov.br/documentos/decreto-no-14528-de-04-de-junho-de-2013",
+      "referencia": "art. 3º, caput, §§ 1º, 3º e 7º, com as alterações indicadas no texto",
+      "trecho": "§ 7º - Tratando-se de pessoa com deficiência física, visual, mental ou com transtorno do espectro autista, a isenção obedecerá aos mesmos critérios e condições exigidos na legislação do ICMS para isenção desse imposto, salvo em relação ao valor do veículo cujo preço de venda ao consumidor fica estendido até R$120.000,00 (cento e vinte mil reais).",
+      "consultado_em": "2026-12-17"
+    }
+  ],
+  "estado": "publicado",
+  "revisao": {
+    "situacao": "conferido_nas_fontes",
+    "conferido_em": "2026-12-17",
+    "revisores": []
+  },
+  "versao": "1.0",
+  "criado_em": "2026-12-20",
+  "atualizado_em": "2026-12-20",
+  "historico": [
+    {
+      "versao": "1.0",
+      "data": "2026-12-20",
+      "mudanca": "Primeira versão."
+    }
+  ]
+}

@@ -118,6 +118,14 @@
     {
       "id": "neurodireitos.lei-estadual-sp-17759-2023",
       "tipo": "relacionado"
+    },
+    {
+      "id": "neurodireitos.lei-estadual-ba-10553-2007",
+      "tipo": "relacionado"
+    },
+    {
+      "id": "neurodireitos.lei-estadual-pr-21964-2024",
+      "tipo": "relacionado"
     }
   ],
   "limitacoes": [
@@ -145,14 +153,19 @@
     "conferido_em": "2026-11-10",
     "revisores": []
   },
-  "versao": "1.0",
+  "versao": "1.1",
   "criado_em": "2026-11-10",
-  "atualizado_em": "2026-11-10",
+  "atualizado_em": "2026-12-20",
   "historico": [
     {
       "versao": "1.0",
       "data": "2026-11-10",
       "mudanca": "Primeira versão."
+    },
+    {
+      "versao": "1.1",
+      "data": "2026-12-20",
+      "mudanca": "Ligações com normas novas dos Estados da Bahia e do Paraná."
     }
   ]
 }

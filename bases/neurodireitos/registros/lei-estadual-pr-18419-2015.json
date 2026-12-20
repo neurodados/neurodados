@@ -1,0 +1,193 @@
+{
+  "$schema": "../../../schemas/neurodireitos.schema.json",
+  "id": "neurodireitos.lei-estadual-pr-18419-2015",
+  "slug": "lei-estadual-pr-18419-2015",
+  "base": "neurodireitos",
+  "nome": "Lei nº 18.419, de 7 de janeiro de 2015, do Estado do Paraná",
+  "nomes_alternativos": [
+    "Estatuto da Pessoa com Deficiência do Estado do Paraná"
+  ],
+  "categoria": "lei",
+  "norma": {
+    "tipo": "lei",
+    "numero": "18.419",
+    "data": "2015-01-07",
+    "orgao": "Governo do Estado do Paraná",
+    "ementa": "Estabelece o Estatuto da Pessoa com Deficiência do Estado do Paraná.",
+    "publicacao": "Diário Oficial do Estado nº 9366, de 08/01/2015",
+    "abrangencia": "estadual",
+    "uf": "PR",
+    "vigencia": {
+      "situacao": "vigente",
+      "conferido_em": "2026-12-17",
+      "alteracoes": [
+        "Lei nº 18.453, de 14 de abril de 2015",
+        "Lei nº 19.062, de 27 de junho de 2017",
+        "Lei nº 19.115, de 5 de setembro de 2017",
+        "Lei nº 19.603, de 19 de julho de 2018",
+        "Lei nº 20.021, de 13 de novembro de 2019",
+        "Lei nº 20.059, de 18 de dezembro de 2019",
+        "Lei nº 20.774, de 16 de novembro de 2021",
+        "Lei nº 21.214, de 29 de agosto de 2022",
+        "Lei nº 21.259, de 7 de novembro de 2022",
+        "Lei nº 21.457, de 8 de maio de 2023",
+        "Lei nº 21.988, de 21 de maio de 2024",
+        "Lei nº 22.705, de 21 de outubro de 2025"
+      ]
+    },
+    "regulamentada_por": [
+      "Decreto nº 11.973, de 11 de dezembro de 2018 (Passe Livre no transporte intermunicipal)"
+    ],
+    "fonte": "f1"
+  },
+  "condicoes": [
+    "deficiencia",
+    "tea"
+  ],
+  "areas": [
+    "direitos_gerais",
+    "atendimento_prioritario",
+    "educacao",
+    "trabalho",
+    "transporte"
+  ],
+  "definicao": "A Lei estadual nº 18.419/2015 é o Estatuto da Pessoa com Deficiência do Paraná. Trata de atendimento prioritário, saúde, educação, trabalho e transporte, e garante o Passe Livre no transporte intermunicipal, que a lei estende também a pessoas com TEA. O Decreto nº 11.973/2018 regulamenta o Passe Livre.",
+  "afirmacoes": [
+    {
+      "texto": "O Estatuto define pessoa com deficiência pelos impedimentos de longo prazo de natureza física, mental, intelectual ou sensorial que, em interação com barreiras, podem obstruir a participação plena na sociedade (art. 3º, caput).",
+      "fontes": [
+        "f1"
+      ]
+    },
+    {
+      "texto": "Órgãos públicos, bancos, estabelecimentos comerciais e espaços culturais e esportivos do Paraná devem dar atendimento prioritário às pessoas com deficiência, que não precisam esperar em filas, inclusive as de abertura do expediente. Nos serviços de emergência, a prioridade depende da avaliação médica da gravidade. O descumprimento sujeita a multa de 35 UPF/PR (arts. 8º e 11).",
+      "fontes": [
+        "f1"
+      ]
+    },
+    {
+      "texto": "O aluno com deficiência, a família ou o representante legal pode optar entre a escola da rede comum e a escola de educação básica na modalidade de educação especial, conforme avaliação multiprofissional (art. 32, § 1º). A pessoa com deficiência tem prioridade de vaga na escola pública mais próxima da residência, inclusive nos centros de educação infantil (art. 36).",
+      "fontes": [
+        "f1"
+      ]
+    },
+    {
+      "texto": "O servidor público estadual, civil ou militar, que seja pai, mãe, filho, cônjuge, tutor, curador ou guardião de pessoa com deficiência tem direito à redução da carga horária semanal, sem prejuízo da remuneração, para acompanhar o dependente, mediante requerimento à Secretaria responsável (art. 63, caput e § 1º).",
+      "fontes": [
+        "f1"
+      ]
+    },
+    {
+      "texto": "O Estatuto assegura transporte gratuito às pessoas com deficiência nas linhas intermunicipais e nas redes integradas de transporte coletivo das regiões metropolitanas, com o Passe Livre (art. 79). O benefício se estende a pessoas com patologias crônicas em tratamento continuado fora do município onde moram, lista em que a Lei nº 20.021/2019 incluiu o transtorno do espectro autista (art. 80, IX).",
+      "fontes": [
+        "f1"
+      ]
+    },
+    {
+      "texto": "Só pode ter a isenção quem tem renda bruta familiar por pessoa de até dois salários mínimos estaduais do Grupo I, e o beneficiário deve reservar a passagem intermunicipal com pelo menos três horas de antecedência (arts. 82 e 85).",
+      "fontes": [
+        "f1"
+      ]
+    },
+    {
+      "texto": "Pelo regulamento, o Passe Livre é pedido nos Centros de Referência de Assistência Social (CRAS) ou nas instituições de ensino e atendimento a pessoas com deficiência que tenham o sistema informatizado do Passe Livre, com laudo de médico do SUS, documentos pessoais, comprovante de residência e comprovante de renda da família (Decreto nº 11.973/2018, arts. 6º a 8º).",
+      "fontes": [
+        "f2"
+      ]
+    },
+    {
+      "texto": "O regulamento manda indeferir o pedido de pessoa com patologia crônica que faz o tratamento no mesmo município onde mora (Decreto nº 11.973/2018, art. 18, III).",
+      "fontes": [
+        "f2"
+      ]
+    }
+  ],
+  "relacionados": [
+    {
+      "id": "neurodireitos.lei-13146-2015",
+      "tipo": "relacionado"
+    },
+    {
+      "id": "neurodireitos.lei-12764-2012",
+      "tipo": "relacionado"
+    },
+    {
+      "id": "neurodireitos.lei-8899-1994",
+      "tipo": "relacionado"
+    },
+    {
+      "id": "neurodireitos.lei-estadual-rj-4510-2005",
+      "tipo": "relacionado"
+    },
+    {
+      "id": "neurodireitos.lei-estadual-sp-12907-2008",
+      "tipo": "relacionado"
+    },
+    {
+      "id": "neurodireitos.lei-estadual-mg-13799-2000",
+      "tipo": "relacionado"
+    },
+    {
+      "id": "neurodireitos.lei-estadual-mg-21121-2014",
+      "tipo": "relacionado"
+    },
+    {
+      "id": "neurodireitos.lei-estadual-ba-12575-2012",
+      "tipo": "relacionado"
+    },
+    {
+      "id": "neurodireitos.lei-estadual-pr-21964-2024",
+      "tipo": "relacionado"
+    },
+    {
+      "id": "neurodireitos.lei-estadual-pr-14165-2003",
+      "tipo": "relacionado"
+    }
+  ],
+  "limitacoes": [
+    "Conteúdo informativo: não é orientação jurídica. O texto oficial, no sistema de legislação da Casa Civil do Estado do Paraná, é o que vale.",
+    "O Estatuto é longo e trata de muitos outros temas (saúde, cultura, acessibilidade, habitação, trabalho). Este registro resume só os pontos de prioridade, educação, jornada do servidor e Passe Livre.",
+    "O art. 80 põe o TEA na lista de patologias crônicas, para as quais o Passe Livre exige tratamento continuado fora do município de residência, e o regulamento indefere o pedido de patologia crônica com tratamento no mesmo município. A pessoa com TEA também é pessoa com deficiência pela Lei federal nº 12.764/2012 e pelo Código Estadual (Lei nº 21.964/2024). O registro não afirma qual das duas regras a Administração aplica a ela.",
+    "Vigência conferida na página da Casa Civil do Paraná em 17 de dezembro de 2026, no texto com as alterações anotadas. As alterações listadas são todas as que a página anota no texto. A página anota dois dispositivos revogados, nenhum deles citado neste registro. A página diz que o texto não substitui o publicado no Diário Oficial. Não foi feita busca de ações de inconstitucionalidade no STF nem no Tribunal de Justiça do Estado."
+  ],
+  "fontes": [
+    {
+      "id": "f1",
+      "tipo": "lei",
+      "titulo": "Lei nº 18.419, de 7 de janeiro de 2015, do Estado do Paraná: Estatuto da Pessoa com Deficiência do Estado do Paraná (texto com as alterações, no sistema de legislação da Casa Civil do Paraná)",
+      "autor": "Estado do Paraná",
+      "ano": 2015,
+      "url": "https://www.legislacao.pr.gov.br/legislacao/pesquisarAto.do?action=exibir&codAto=139152&indice=1&totalRegistros=1&site=1",
+      "referencia": "arts. 3º, 8º, 11, 32, 36, 63, 79, 80, 82 e 85, com as alterações indicadas no texto",
+      "trecho": "Art. 79. Assegura o transporte gratuito às pessoas com deficiência em linhas de transporte intermunicipal e em linhas de ônibus que compõem as redes integradas de transporte coletivo das regiões metropolitanas, mediante apresentação de comprovação do Passe Livre.",
+      "consultado_em": "2026-12-17"
+    },
+    {
+      "id": "f2",
+      "tipo": "norma",
+      "titulo": "Decreto nº 11.973, de 11 de dezembro de 2018, do Estado do Paraná: regulamenta o Passe Livre do Estatuto da Pessoa com Deficiência (texto com as alterações, no sistema de legislação da Casa Civil do Paraná)",
+      "autor": "Estado do Paraná",
+      "ano": 2018,
+      "url": "https://www.legislacao.pr.gov.br/legislacao/pesquisarAto.do?action=exibir&codAto=212796&indice=1&totalRegistros=1&site=1",
+      "referencia": "arts. 1º, 2º, 6º a 8º e 18, com as alterações indicadas no texto",
+      "trecho": "Art. 2.º A isenção tarifária em linhas de transporte intermunicipais no âmbito do Estado do Paraná serão concedidas nos termos dos art. 79, 80 e 85 da Lei nº 18.419, de 7 de janeiro de 2015.",
+      "consultado_em": "2026-12-17"
+    }
+  ],
+  "estado": "publicado",
+  "revisao": {
+    "situacao": "conferido_nas_fontes",
+    "conferido_em": "2026-12-17",
+    "revisores": []
+  },
+  "versao": "1.0",
+  "criado_em": "2026-12-20",
+  "atualizado_em": "2026-12-20",
+  "historico": [
+    {
+      "versao": "1.0",
+      "data": "2026-12-20",
+      "mudanca": "Primeira versão."
+    }
+  ]
+}
