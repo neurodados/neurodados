@@ -11,6 +11,11 @@ import {
 // A ponte para a página da clínica do mesmo tema (PONTE.paginas): qual página cada registro leva.
 // Registro fora daqui fica sem a linha. No NeuroDireitos vale a regra pela área principal e pela condição.
 const PONTE_POR_REGISTRO = {
+  // NeuroDireitos: as normas da Ciptea no Rio levam ao artigo da Ciptea, no lugar da regra da área.
+  'neurodireitos.lei-13977-2020': 'ciptea',
+  'neurodireitos.lei-estadual-rj-8879-2020': 'ciptea',
+  'neurodireitos.lei-estadual-rj-8506-2019': 'ciptea',
+  'neurodireitos.lei-municipal-rio-de-janeiro-7804-2023': 'ciptea',
   'avaliabase.wisc-iv': 'wisc-iv',
   'avaliabase.wais-iii': 'avaliacao-adultos',
   'avaliabase.wisc-v': 'teste-de-qi',
@@ -108,7 +113,7 @@ function ponteDaNorma(r) {
   if (condicoes.includes('tdah')) return 'tdah';
   return null;
 }
-export const chaveDaPonte = (baseId, r) => (baseId === 'neurodireitos' ? ponteDaNorma(r) : PONTE_POR_REGISTRO[r.id] || null);
+export const chaveDaPonte = (baseId, r) => PONTE_POR_REGISTRO[r.id] || (baseId === 'neurodireitos' ? ponteDaNorma(r) : null);
 // O link da ponte: o título da página da clínica, com a origem (utm) e o evento de clique (medicao.js).
 const UTM_PONTE = 'utm_source=neurodados&utm_medium=referral&utm_campaign=ponte';
 function linkDaPonte(ctx, chave) {
@@ -624,7 +629,8 @@ function blocoPublicacao(r) {
 // (REGISTRO.tituloPagina e REGISTRO.descricaoPagina). Fora dos modelos, tudo vem do próprio registro.
 const minusc = (s) => s.charAt(0).toLowerCase() + s.slice(1);
 // A primeira frase da definição. "Learn the Signs. Act Early." é o nome de um programa, não fim de frase.
-const primeiraFrase = (t) => (t.replace(/Learn the Signs\. Act Early\./g, 'Learn the Signs§ Act Early§').match(/^.*?[.!?](?=\s+["“(]?[A-ZÁÉÍÓÚÂÊÔÃÕÇ0-9]|$)/) || [t])[0].replace(/§/g, '.');
+// "art." seguido do número do artigo também não é fim de frase.
+const primeiraFrase = (t) => (t.replace(/Learn the Signs\. Act Early\./g, 'Learn the Signs§ Act Early§').replace(/\bart\. (?=\d)/g, 'art§ ').match(/^.*?[.!?](?=\s+["“(]?[A-ZÁÉÍÓÚÂÊÔÃÕÇ0-9]|$)/) || [t])[0].replace(/§/g, '.');
 const LIMITE_DESCRICAO = 230;
 // A faixa etária curta do título: a descrição do registro, quando cabe, ou a conta pelos meses.
 function faixaDoTitulo(f) {
@@ -640,6 +646,7 @@ function faixaDoTitulo(f) {
 }
 export function tituloDoRegistro(baseId, r) {
   const T = REGISTRO.tituloPagina;
+  if (T.proprios[r.id]) return T.proprios[r.id] + T.sufixo;
   const rotulo = T.rotulos[r.slug] || r.sigla || r.nome;
   let t = r.nome;
   if (baseId === 'avaliabase' && r.instrumento) {
@@ -672,6 +679,7 @@ export function tituloDoRegistro(baseId, r) {
 }
 export function descricaoDoRegistro(baseId, r) {
   const D = REGISTRO.descricaoPagina;
+  if (D.proprias[r.id]) return D.proprias[r.id];
   const f1 = primeiraFrase(r.definicao);
   if (f1.length <= LIMITE_DESCRICAO) return f1;
   if (baseId === 'avaliabase' && r.instrumento) {
@@ -705,7 +713,11 @@ export function paginaRegistro(ctx, base, r, indice, resumo) {
     : '';
   // A ponte para a página da clínica do mesmo tema, logo depois dos pontos principais.
   const chavePonte = chaveDaPonte(base.id, r);
-  const ponte = chavePonte ? `<p class="ponte">${fmtHtml(PONTE.frase, { titulo: linkDaPonte(ctx, chavePonte) })}</p>` : '';
+  // Nas condições da NeuroBase e nas normas, a terapia online entra depois da ponte, ou sozinha quando não há ponte.
+  const online = base.id === 'neurodireitos' || (base.id === 'neurobase' && CONDICOES_MEDICAS.has(r.categoria)) ? linkDaPonte(ctx, 'terapia-online') : null;
+  const ponte = chavePonte
+    ? `<p class="ponte">${fmtHtml(PONTE.frase, { titulo: linkDaPonte(ctx, chavePonte) })}${online ? ' ' + fmtHtml(PONTE.online, { titulo: online }) : ''}</p>`
+    : online ? `<p class="ponte">${fmtHtml(PONTE.soOnline, { titulo: online })}</p>` : '';
   const rel = (r.relacionados || []).filter((x) => indice.has(x.id));
   const relacionados = rel.length
     ? `<h2>${esc(R.relacionados)}</h2><ul>${rel.map((x) => `<li>${esc(RELACOES[x.tipo])}: <a href="${indice.get(x.id).url}">${esc(indice.get(x.id).nome)}</a></li>`).join('')}</ul>`

@@ -119,6 +119,9 @@ export const QUEM_FAZ = {
 // são os das páginas da clínica, lidos no ar; qual registro leva a qual página fica em modelo.mjs.
 export const PONTE = {
   frase: 'A Clínica NeuroBee, que mantém o NeuroDados, tem uma página sobre este tema: {titulo}.',
+  // A terapia online, para quem lê de todo o Brasil, nas páginas de condição e de norma: depois da ponte, ou sozinha quando não há ponte.
+  online: 'A clínica também tem psicologia online para crianças e adolescentes de todo o Brasil: {titulo}.',
+  soOnline: 'A Clínica NeuroBee, que mantém o NeuroDados, tem psicologia online para crianças e adolescentes de todo o Brasil: {titulo}.',
   paginas: {
     'wisc-iv': ['/artigos/wisc-iv', 'WISC-IV: o que é a escala, para que idade serve e como ler os índices'],
     'avaliacao-adultos': ['/avaliacao-neuropsicologica-adultos', 'Avaliação neuropsicológica de adultos: um retrato de como a sua mente funciona hoje'],
@@ -154,6 +157,8 @@ export const PONTE = {
     'cid-autismo': ['/artigos/cid-do-autismo', 'CID do autismo (TEA): do grupo F84 da CID-10 ao código 6A02 da CID-11'],
     'cid-tdah': ['/artigos/cid-do-tdah', 'CID do TDAH: o que significam os códigos F90 da CID-10 e 6A05 da CID-11'],
     'teste-de-tdah': ['/artigos/teste-de-tdah', 'Teste de TDAH: por que nenhum exame confirma sozinho e o que a avaliação usa'],
+    ciptea: ['/artigos/ciptea-no-rio-de-janeiro', 'Ciptea no Rio de Janeiro: como pedir a carteira da pessoa com autismo'],
+    'terapia-online': ['/atendimento-online', 'Terapia online para crianças e adolescentes: como é a sessão por vídeo e o que é presencial'],
   },
   // O artigo da responsável técnica no site dela, só nos registros em que o tema é o mesmo (aprovado em 20/12/2026).
   fraseArtigo: 'A psicóloga Jessica Costa (CRP 05/79764), Responsável Técnica da Clínica NeuroBee, tem um artigo sobre este tema: {titulo}.',
@@ -295,6 +300,16 @@ export const REGISTRO = {
     entreMeses: 'de {de} a {ate} meses',
     // Quando a sigla não é o que se busca, o título começa por outro rótulo.
     rotulos: { 'matrizes-progressivas-coloridas-de-raven': 'Matrizes de Raven (CPM)' },
+    // Títulos próprios, fora das regras T1 a T4, para o nome que as pessoas buscam (análise de captação de 15/12/2026).
+    proprios: {
+      'neurodireitos.lei-13977-2020': 'Lei nº 13.977/2020 (Lei Romeo Mion): a Ciptea, carteira da pessoa autista',
+      'neurodireitos.lei-14624-2023': 'Lei nº 14.624/2023: o cordão de girassol das deficiências ocultas',
+      'neurobase.transtornos-de-tique': 'Transtornos de tique e síndrome de Tourette: CID-11 8A05 e CID-10 F95',
+      'intervenbase.analise-do-comportamento-aplicada': 'Terapia ABA (Análise do Comportamento Aplicada): o que é e como é usada no autismo',
+      'neurodireitos.lei-8742-1993': 'Lei nº 8.742/1993 (LOAS): o BPC da pessoa com deficiência, o que diz e se está em vigor',
+      'neurodireitos.lei-8899-1994': 'Lei nº 8.899/1994: o passe livre interestadual da pessoa com deficiência',
+      'intervenbase.intervencao-precoce': 'Intervenção precoce (estimulação precoce): o que é e como o SUS a descreve',
+    },
     // T2, condição da NeuroBase com código.
     cid: '{nome}: {codigos}',
     cid11: 'CID-11 {codigo}',
@@ -319,6 +334,12 @@ export const REGISTRO = {
     semVigencia: 'Situação',
     cid: '{nome}: o que é, os códigos na CID-11 e na CID-10 e as fontes, com a data da consulta.',
     geral: '{nome}: o que é, com as fontes e a data da consulta.',
+    // Descrições próprias, quando a regra deixa de fora o nome que as pessoas buscam (análise de captação de 15/12/2026).
+    proprias: {
+      'neurodireitos.lei-13977-2020': 'A Lei nº 13.977/2020, a Lei Romeo Mion, mudou a Lei nº 12.764/2012 para criar a Ciptea, a carteira de identificação da pessoa com autismo, de expedição gratuita. O que diz e se está em vigor, com o link do texto oficial.',
+      'neurodireitos.lei-8742-1993': 'A Lei nº 8.742/1993, a Lei Orgânica da Assistência Social (LOAS), define o Benefício de Prestação Continuada (BPC), um salário-mínimo mensal à pessoa com deficiência e ao idoso com 65 anos ou mais sem meios de se manter.',
+      'neurobase.transtornos-de-tique': 'Os transtornos de tique são condições em que a pessoa faz movimentos ou sons bruscos, rápidos e repetidos, sem querer e sem finalidade aparente. A síndrome de Tourette é a forma que reúne tiques motores e vocais por mais de um ano.',
+    },
   },
   migalha: ['NeuroDados', 'Bases'],
   definicao: 'Definição',
