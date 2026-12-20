@@ -165,6 +165,19 @@ export const PONTE = {
   artigos: {
     'jessica-laudo': ['https://jessicacostapsi.com/artigos/laudo-psicologico', 'Laudo psicológico: o que é, para que serve e como pedir'],
     'jessica-planos': ['https://jessicacostapsi.com/artigos/plano-de-saude-cobre-avaliacao-neuropsicologica', 'Plano de saúde cobre avaliação neuropsicológica? E o SUS?'],
+    'jessica-neuro-ou-psicologica': ['https://jessicacostapsi.com/artigos/avaliacao-neuropsicologica-ou-psicologica', 'Qual a diferença entre avaliação neuropsicológica e avaliação psicológica?'],
+    'jessica-teste-autismo': ['https://jessicacostapsi.com/artigos/teste-de-autismo-triagem-e-avaliacao', 'Teste de autismo: o que é triagem, o que é avaliação e quando procurar'],
+  },
+  // O guia da Otimiza.pro para profissionais, só nos registros em que o tema é o mesmo (aprovado em 20/12/2026).
+  fraseGuia: 'Para profissionais: a Otimiza.pro, que desenvolveu o NeuroDados, tem um guia ligado a este tema: {titulo}.',
+  guias: {
+    'guia-documentos': ['https://otimizapro.com/artigo-documentos-psicologicos', 'Documentos psicológicos: os 5 tipos da Resolução CFP 6/2019 e quando usar cada um'],
+    'guia-anamnese-infantil': ['https://otimizapro.com/artigo-anamnese-infantil', 'Anamnese infantil: roteiro de perguntas, marcos do desenvolvimento e modelo em PDF'],
+    'guia-registro-aba': ['https://otimizapro.com/artigo-folha-de-registro-aba', 'Folha de registro ABA: modelo em PDF para imprimir e como preencher na sessão'],
+    'guia-pts': ['https://otimizapro.com/artigo-projeto-terapeutico-singular', 'Projeto terapêutico singular (PTS): o que é, como fazer, exemplo e modelo em PDF'],
+    'guia-anamnese-fono': ['https://otimizapro.com/artigo-anamnese-fonoaudiologica', 'Anamnese fonoaudiológica: roteiro infantil e do adulto, marcos da fala e modelo em PDF'],
+    'guia-anamnese-to': ['https://otimizapro.com/artigo-anamnese-terapia-ocupacional', 'Anamnese em terapia ocupacional: roteiro, perfil sensorial, plano terapêutico e modelo em PDF'],
+    'guia-conceitualizacao': ['https://otimizapro.com/artigo-conceitualizacao-cognitiva', 'Conceitualização cognitiva: o que é, como fazer em 5 passos, exemplo e modelo em PDF'],
   },
 };
 
@@ -532,7 +545,7 @@ export const PAGINAS = {
       {
         titulo: 'Conflito de interesse',
         paragrafos: [
-          'A Clínica NeuroBee presta serviços de psicologia e de avaliação neuropsicológica, e a Otimiza.pro vende software e serviços. Por isso, nenhum registro indica, recomenda ou cita a clínica, a Otimiza.pro, os profissionais ou os preços delas.',
+          'A Clínica NeuroBee presta serviços de psicologia e de avaliação neuropsicológica, e a Otimiza.pro vende software e serviços. Por isso, nenhum registro indica, recomenda ou cita a clínica, a Otimiza.pro, os profissionais ou os preços delas. Fora do registro, algumas páginas indicam conteúdos da Clínica NeuroBee, da psicóloga Jessica Costa e da Otimiza.pro, sempre com o nome de quem os publica.',
           'A Clínica NeuroBee usa na gestão da clínica o {evolario}, sistema para clínica de terapias da Otimiza.pro. Os registros do NeuroDados não vêm do Evolário nem de prontuários de pacientes: cada afirmação é conferida em fontes públicas, como diz a metodologia.',
         ],
       },

@@ -96,13 +96,28 @@ const PONTE_POR_REGISTRO = {
 const ARTIGO_POR_REGISTRO = {
   'avaliabase.laudo-psicologico': 'jessica-laudo',
   'intervenbase.cobertura-dos-planos-de-saude': 'jessica-planos',
+  'avaliabase.avaliacao-psicologica': 'jessica-neuro-ou-psicologica',
+  'avaliabase.m-chat': 'jessica-teste-autismo',
 };
-function linhaDoArtigo(r) {
-  const chave = ARTIGO_POR_REGISTRO[r.id];
+// O guia da Otimiza.pro para profissionais (PONTE.guias), também abaixo da ponte para a clínica.
+const GUIA_POR_REGISTRO = {
+  'avaliabase.documentos-psicologicos': 'guia-documentos',
+  'avaliabase.entrevista-inicial-e-anamnese': 'guia-anamnese-infantil',
+  'intervenbase.analise-do-comportamento-aplicada': 'guia-registro-aba',
+  'intervenbase.atendimento-multiprofissional': 'guia-pts',
+  'intervenbase.fonoaudiologia': 'guia-anamnese-fono',
+  'intervenbase.terapia-ocupacional': 'guia-anamnese-to',
+  'intervenbase.terapia-cognitivo-comportamental-infantil': 'guia-conceitualizacao',
+};
+// Uma linha com o link no título. O título que termina em "?" já fecha a frase: o ponto do molde sai.
+function linhaComLink(frase, paginas, chave) {
   if (!chave) return '';
-  const [url, titulo] = PONTE.artigos[chave];
-  return `\n<p class="ponte">${fmtHtml(PONTE.fraseArtigo, { titulo: `<a href="${url}" target="_blank" rel="noopener" data-ponte="${chave}">${esc(titulo)}</a>` })}</p>`;
+  const [url, titulo] = paginas[chave];
+  const molde = titulo.endsWith('?') ? frase.replace('{titulo}.', '{titulo}') : frase;
+  return `\n<p class="ponte">${fmtHtml(molde, { titulo: `<a href="${url}" target="_blank" rel="noopener" data-ponte="${chave}">${esc(titulo)}</a>` })}</p>`;
 }
+const linhasDeFora = (r) => linhaComLink(PONTE.fraseArtigo, PONTE.artigos, ARTIGO_POR_REGISTRO[r.id])
+  + linhaComLink(PONTE.fraseGuia, PONTE.guias, GUIA_POR_REGISTRO[r.id]);
 // NeuroDireitos: a primeira regra que servir. A área que conta é a principal (a primeira da lista).
 function ponteDaNorma(r) {
   const area = (r.areas || [])[0];
@@ -756,7 +771,7 @@ ${blocoInstrumento(r, refs)}
 ${blocoNorma(r, refs)}
 ${blocoIntervencao(r)}
 <h2>${esc(evidencia ? R.resultados : R.afirmacoes)}</h2>${afirmacoes}
-${ponte}${linhaDoArtigo(r)}
+${ponte}${linhasDeFora(r)}
 ${classif}
 ${relacionados}
 <h2>${esc(R.limitacoes)}</h2><ul>${r.limitacoes.map((l) => `<li>${esc(l)}</li>`).join('')}</ul>
