@@ -1,0 +1,55 @@
+{
+  "$schema": "../../schemas/observatorio-indicador.schema.json",
+  "id": "regioes-saude-sem-capsi-cer",
+  "numero": "O11",
+  "nome": "Regiões de saúde sem CAPS infantojuvenil e sem CER com modalidade intelectual",
+  "tema": "saude",
+  "tipo_medida": "b",
+  "aviso": "Registro administrativo; mede acesso ou oferta, não prevalência",
+  "o_que_mede": "O número e o percentual das regiões de saúde em que nenhum estabelecimento tem a habilitação 0620 (CAPS infantil) nem a habilitação 2209 (CER com modalidade intelectual) no CNES. Traz também, à parte, as regiões sem cada um dos dois.",
+  "o_que_nao_mede": "Não diz que a região não tem atendimento: ela pode ter outros serviços de reabilitação ou de saúde mental, e a população pode ser atendida em região vizinha. Serviços sem habilitação federal não entram.",
+  "fonte": "Ministério da Saúde, DATASUS: CNES, arquivos de habilitações (HB), competências de dezembro de 2013 a 2025 e de setembro de 2026 (endereço no O9); base territorial do DATASUS, tabela de municípios por região de saúde de 19/06/2026: ftp://ftp.datasus.gov.br/territorio/tabelas/. Lidos em 11/11/2026.",
+  "periodo_e_territorio": "2013 a 2025, pela competência de dezembro; 2026 parcial (setembro). Brasil, grandes regiões, UFs e regiões de saúde. A lista das regiões, com o número de estabelecimentos de cada habilitação, vai no arquivo para baixar.",
+  "metodo": "Numerador: regiões de saúde sem nenhum estabelecimento com a habilitação 0620 e sem nenhum com a 2209. Denominador: total de regiões de saúde do território, na configuração vigente da base territorial (439 no Brasil). Valor: numerador ÷ denominador × 100. Unidade: percentual das regiões de saúde; o número de regiões está no numerador.",
+  "contagens_pequenas": "Conta regiões e estabelecimentos, não pessoas, e sai sem números escondidos.",
+  "licenca_da_fonte": "A mesma do O9: não declarada no FTP do DATASUS; CC BY no Portal de Dados Abertos do SUS para o conjunto CNES.",
+  "limitacoes": [
+    "As regiões de saúde seguem a configuração vigente em 2026 em toda a série; regiões que mudaram de desenho aparecem com o desenho atual.",
+    "O Distrito Federal é uma região de saúde só (código 53001), como na base territorial do DATASUS. O TabNet mostra o DF também em 7 regiões sem estabelecimentos; contadas, a conta de setembro de 2026 daria 178 de 446 em vez de 171 de 439."
+  ],
+  "como_citar": "NeuroDados Brasil. Regiões de saúde sem CAPS infantojuvenil e sem CER com modalidade intelectual. In: Observatório, versão {versão}. {ano}. Disponível em: {endereço}. Licença CC BY 4.0. Fonte dos números: Ministério da Saúde, DATASUS, Cadastro Nacional de Estabelecimentos de Saúde, arquivos de habilitações, e base territorial do DATASUS, consultados em 11/11/2026.",
+  "series": [
+    {
+      "id": "regioes-saude-sem-capsi-cer",
+      "unidade": "percentual das regiões de saúde (o número está no numerador)",
+      "niveis": [
+        "brasil",
+        "regiao",
+        "uf",
+        "regiao_saude"
+      ],
+      "conjuntos": [
+        "cnes-hb-201312",
+        "cnes-hb-201412",
+        "cnes-hb-201512",
+        "cnes-hb-201612",
+        "cnes-hb-201712",
+        "cnes-hb-201812",
+        "cnes-hb-201912",
+        "cnes-hb-202012",
+        "cnes-hb-202112",
+        "cnes-hb-202212",
+        "cnes-hb-202312",
+        "cnes-hb-202412",
+        "cnes-hb-202512",
+        "cnes-hb-202609",
+        "datasus-base-territorial-2026-06"
+      ]
+    }
+  ],
+  "coleta_em": "2026-11-11",
+  "estado": "publicado",
+  "versao": "1.0",
+  "criado_em": "2026-12-20",
+  "atualizado_em": "2026-12-20"
+}

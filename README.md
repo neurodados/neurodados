@@ -23,6 +23,12 @@ Conteúdo informativo. Não serve para diagnóstico e não substitui a avaliaç�
 
 Cada registro traz a definição (na EvidenciaBase, o resumo da publicação), os pontos principais ligados às fontes, as limitações e a situação da revisão. O formato está em `schemas/` (JSON Schema).
 
+## Observatório
+
+Indicadores sobre autismo, deficiência, educação, saúde, assistência social e pesquisa científica, para o Brasil, as grandes regiões, os estados, as regiões de saúde e os municípios, de fontes oficiais e, na pesquisa científica, do OpenAlex: <https://clinicaneurobee.com.br/neurodados/observatorio>.
+
+As fichas dos indicadores (o que mede, o que não mede, a fonte, o método e as limitações) estão em `observatorio/indicadores/*.json`, com o schema em `schemas/observatorio-indicador.schema.json`. Os números não ficam neste repositório: estão no portal, na API (`/api/v1/indicadores`) e, a cada versão, no Zenodo, com DOI, e no Hugging Face.
+
 ## Como trabalhar neste repositório
 
 Node 20 ou mais novo, sem dependências.

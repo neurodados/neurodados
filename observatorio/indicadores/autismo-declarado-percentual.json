@@ -1,0 +1,45 @@
+{
+  "$schema": "../../schemas/observatorio-indicador.schema.json",
+  "id": "autismo-declarado-percentual",
+  "numero": "O1",
+  "nome": "Pessoas com diagnóstico declarado de autismo, em percentual da população",
+  "tema": "censo",
+  "tipo_medida": "a",
+  "aviso": "Declarado no Censo; não é prevalência",
+  "o_que_mede": "O percentual das pessoas que, segundo o morador que respondeu ao Censo 2022, já foram diagnosticadas com autismo por algum profissional de saúde, por faixa de idade e sexo. A pergunta foi: \"Já foi diagnosticado(a) com autismo por algum profissional de saúde?\" (quesito 17.01).",
+  "o_que_nao_mede": "Não mede quantas pessoas têm autismo, nem o espectro ou o nível de suporte: uma pergunta só não os identifica, segundo o próprio IBGE. Diferenças entre lugares e grupos podem refletir o acesso ao diagnóstico, não a ocorrência.",
+  "fonte": "IBGE, Censo Demográfico 2022, resultados preliminares da amostra, tabela 10145 do SIDRA (variáveis 93 e 13267; tabela modificada em 23/05/2025): https://sidra.ibge.gov.br/tabela/10145. Coeficiente de variação: planilha \"Coeficientes de variação e de regressão\" do IBGE (Notas metodológicas 04/2026): https://ftp.ibge.gov.br/Censos/Censo_Demografico_2022/Microdados_e_Areas_de_Ponderacao/Documentacao/%c3%81reas%20de%20pondera%c3%a7%c3%a3o/Coeficientes%20de%20varia%c3%a7%c3%a3o%20e%20de%20regress%c3%a3o.xlsx. Lidas em 11/11/2026.",
+  "periodo_e_territorio": "2022, com data de referência em 1º de agosto de 2022. Brasil, grandes regiões, UFs e municípios. Só há esse ano: o Censo 2022 foi o primeiro a perguntar sobre autismo.",
+  "metodo": "Numerador: pessoas diagnosticadas com autismo (variável 13267). Denominador: população residente da mesma faixa de idade e sexo (variável 93). Valor: numerador ÷ denominador × 100. Unidade: percentual. O coeficiente de variação (CV) é o do numerador, pela fórmula do IBGE (CV = 100 × A × total^B), com os parâmetros do Brasil, da região ou da UF; no município, os da UF.",
+  "contagens_pequenas": "Cada número traz o CV e a classe de precisão: até 15%; de 15% a 30%, com o aviso de imprecisão; acima de 30%, sem o número, em qualquer nível (município, UF, região ou Brasil). Onde a amostra não encontrou casos, a célula diz \"A amostra não encontrou casos\", sem número: na amostra, o zero quer dizer que nenhum caso caiu nela, não que o território não tenha casos.",
+  "licenca_da_fonte": "Licença não declarada pelo IBGE. Os números são citados com a fonte acima.",
+  "limitacoes": [
+    "É estimativa da amostra do Censo (11% dos domicílios no país, de 5% a 50% conforme o tamanho do município, segundo as Notas metodológicas 04/2026), com erro amostral.",
+    "Usa os resultados preliminares da amostra (SIDRA, 23/05/2025). O IBGE publicou os definitivos em 2026, sem sexo e com faixas de idade largas; as duas versões não se misturam.",
+    "O CV é aproximado pela função de variância do IBGE, ajustada para os resultados definitivos. No município usa os parâmetros da UF, porque o IBGE não dá parâmetros por município.",
+    "O CV mostrado é o do numerador. O denominador vem da mesma amostra, com pesos calibrados para a população por sexo e grupos de 5 anos de idade (Notas metodológicas 04/2026, dos resultados definitivos), e a precisão do percentual fica perto da do numerador.",
+    "Um morador pode responder pelos outros do domicílio."
+  ],
+  "como_citar": "NeuroDados Brasil. Pessoas com diagnóstico declarado de autismo, em percentual da população. In: Observatório, versão {versão}. {ano}. Disponível em: {endereço}. Licença CC BY 4.0. Fonte dos números: IBGE, Censo Demográfico 2022, resultados preliminares da amostra, tabela 10145 do SIDRA, consultada em 11/11/2026.",
+  "series": [
+    {
+      "id": "autismo-declarado-percentual",
+      "unidade": "percentual",
+      "niveis": [
+        "brasil",
+        "regiao",
+        "uf",
+        "municipio"
+      ],
+      "conjuntos": [
+        "ibge-censo2022-amostra-preliminar-sidra-10145",
+        "ibge-censo2022-cv-fgv-nota04-2026"
+      ]
+    }
+  ],
+  "coleta_em": "2026-11-11",
+  "estado": "publicado",
+  "versao": "1.0",
+  "criado_em": "2026-12-20",
+  "atualizado_em": "2026-12-20"
+}

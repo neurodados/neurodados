@@ -1,0 +1,45 @@
+{
+  "$schema": "../../schemas/observatorio-indicador.schema.json",
+  "id": "bpc-concessoes-condicao",
+  "numero": "O14",
+  "nome": "Concessões do BPC da pessoa com deficiência por grupo de CID",
+  "tema": "assistencia",
+  "tipo_medida": "b",
+  "aviso": "Registro administrativo; mede acesso ou oferta, não prevalência",
+  "o_que_mede": "O número de benefícios de prestação continuada da pessoa com deficiência (espécie 87) concedidos pelo INSS em cada ano, pelo CID registrado na concessão; a participação do autismo e dos transtornos globais do desenvolvimento (F84) entre as concessões com CID; e a parte das concessões que vem sem CID. Para todas as idades e para 0 a 17 anos.",
+  "o_que_nao_mede": "Não mede pessoas com a condição nem beneficiários ativos: conta concessões no ano. O CID é o registrado na concessão, não um diagnóstico populacional.",
+  "fonte": "INSS, Dados Abertos, microdados de benefícios concedidos, quatro conjuntos lidos em 11/11/2026:\n- competências de 01/2012 a 11/2018: https://dadosabertos.inss.gov.br/api/3/action/package_show?id=beneficios-concedidos-dez-2012-a-nov-2018-plano-de-dados-abertos-jun-2023-a-jun-2025;\n- de 12/2018 a 05/2023: https://dadosabertos.inss.gov.br/api/3/action/package_show?id=inss-beneficios-concedidos;\n- de 06/2023 a 12/2025 e de 01/2026 a 08/2026: https://dadosabertos.inss.gov.br/api/3/action/package_show?id=beneficios-concedidos-plano-de-dados-abertos-jun-2023-a-dez-2027.",
+  "periodo_e_territorio": "2012 a 2025, por ano civil; 2026 parcial, de janeiro a agosto (setembro ficou de fora, incompleto). Brasil e UFs por ano e grupo de CID. Municípios: o total por ano, e os grupos de CID somados de 2021 a 2025.",
+  "metodo": "Numerador: concessões da espécie 87 no ano civil, pela competência da concessão, por grupo de CID: F84; F70 a F79; F90; F80 a F83, F88 e F89; Q90; G80; outros CID; sem CID. Participação do F84: F84 ÷ concessões com CID × 100. Parte sem CID: concessões sem CID ÷ todas as concessões × 100. Idade: da data de nascimento ao último dia do mês da concessão. Unidades: concessões e percentual.",
+  "contagens_pequenas": "Concessões de 1 a 4 (e, nos grupos de CID por município, abaixo de 10) aparecem sem o número, com o aviso \"Sem número, para proteger contagens pequenas de pessoas\". Outras células, inclusive com zero, também podem aparecer sem o número, para que as escondidas não sejam deduzidas pelas somas; todas têm o mesmo aviso.",
+  "licenca_da_fonte": "Os conjuntos de 2012 a 2018 e de 2018 a 2023 declaram a licença Creative Commons Atribuição (CC BY) no metadado do pacote. O conjunto de 2023 em diante não declara licença: licença não declarada.",
+  "limitacoes": [
+    "As concessões por decisão judicial vêm quase todas sem CID, e o peso delas muda de ano para ano; por isso a contagem por CID não é comparável entre anos sem olhar a parte sem CID.",
+    "O glossário do INSS não diz se o CID é o principal da avaliação.",
+    "A UF é a de residência; quando o município de residência vem zerado, usa-se a UF da agência que concedeu.",
+    "O município de residência vem pelo nome; os nomes que não casam com o IBGE ficam só na UF."
+  ],
+  "como_citar": "NeuroDados Brasil. Concessões do BPC da pessoa com deficiência por grupo de CID. In: Observatório, versão {versão}. {ano}. Disponível em: {endereço}. Licença CC BY 4.0. Fonte dos números: INSS, Dados Abertos, microdados de benefícios concedidos, competências de 01/2012 a 08/2026, consultados em 11/11/2026.",
+  "series": [
+    {
+      "id": "bpc-concessoes-condicao",
+      "unidade": "concessões (condicao=...) e percentual (medida=...)",
+      "niveis": [
+        "brasil",
+        "uf",
+        "municipio"
+      ],
+      "conjuntos": [
+        "inss-concedidos-2012-2018",
+        "inss-concedidos-2018-2023",
+        "inss-concedidos-2023-2025",
+        "inss-concedidos-2026-parcial"
+      ]
+    }
+  ],
+  "coleta_em": "2026-11-11",
+  "estado": "publicado",
+  "versao": "1.0",
+  "criado_em": "2026-12-20",
+  "atualizado_em": "2026-12-20"
+}

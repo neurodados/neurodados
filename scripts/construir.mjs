@@ -12,9 +12,11 @@ import { carregarBases, RAIZ, SITE, URL_BASE, PASTA_SCHEMAS, urlRegistro, urlApi
 import { coletarTextos, diferencas, CAMINHO_SKILL } from './lib/textos.mjs';
 import * as T from '../portal/textos.mjs';
 import * as M from '../portal/modelo.mjs';
+import { DIST } from './lib/ambiente.mjs';
+import { carregarObservatorio, montarDadosObservatorio, COLETA, COLUNAS_VALOR, PERIODOS_PARCIAIS, PERIODOS_PRELIMINARES, UFS } from './lib/observatorio.mjs';
+import * as OB from '../portal/observatorio.mjs';
 
 const PUBLICAR = process.argv.includes('--publicar');
-const DIST = join(RAIZ, 'dist');
 const SITE_DIR = join(DIST, 'site');
 const ND = join(SITE_DIR, SITE.prefixo.slice(1));
 
@@ -88,6 +90,28 @@ for (const b of bases) {
 // As bases no ar, para a coluna do rodapé de todas as páginas.
 ctx.bases = resumos.map((b) => ({ nome: b.nome, url: b.url }));
 
+// O Observatório: as fichas no ar e os números da coleta, em dados/observatorio. Sem ficha no ar,
+// ou na prévia sem a coleta nesta máquina, o portal sai sem ele (sem o item no menu).
+const observatorio = carregarObservatorio();
+const fichasObs = observatorio.fichas.map((f) => f.dados).filter((f) => (PUBLICAR ? ['publicado', 'desatualizado'].includes(f.estado) : f.estado !== 'arquivado'));
+let ob = null;
+let montagemObs = null;
+if (fichasObs.length) {
+  if (!existsSync(COLETA)) {
+    if (PUBLICAR) { console.error(`Falta a coleta do Observatório em ${COLETA}: nada foi montado.`); process.exit(1); }
+    console.warn(`Aviso: sem a coleta do Observatório em ${COLETA}; a prévia sai sem ele.`);
+  } else {
+    montagemObs = await montarDadosObservatorio({ fichas: fichasObs.map((dados) => ({ dados })), destino: join(ND, 'dados', 'observatorio') });
+    if (montagemObs.avisos.length) {
+      console.error(`O Observatório tem ${montagemObs.avisos.length} linha(s) com problema na coleta:`);
+      for (const a of montagemObs.avisos.slice(0, 20)) console.error('  ' + a);
+      if (PUBLICAR) process.exit(1);
+    }
+    ob = OB.prepararObservatorio({ meta: observatorio.meta, fichas: fichasObs, linhas: montagemObs.linhasDasPaginas, territorios: montagemObs.territorios });
+    ctx.observatorio = true;
+  }
+}
+
 // 3. Páginas.
 const sitemap = [];
 const pagina = (arquivo, html, caminho, lastmod) => {
@@ -120,6 +144,14 @@ for (const [i, b] of bases.entries()) {
 const iNeurobase = bases.findIndex((b) => b.id === 'neurobase');
 if (iNeurobase >= 0) {
   pagina(join(ND, 'codigos-cid.html'), M.paginaCodigosCid(ctx, listaPorBase.get('neurobase'), resumos[iNeurobase]), '/codigos-cid', bases[iNeurobase].dataset.atualizado_em);
+}
+
+// As páginas do Observatório: a geral, uma por indicador e uma por estado.
+if (ob) {
+  const lm = ob.meta.atualizado_em;
+  pagina(join(ND, 'observatorio.html'), OB.paginaObservatorio(ctx, ob), OB.caminhoObservatorio, lm);
+  for (const f of ob.fichas) pagina(join(ND, 'observatorio', `${f.id}.html`), OB.paginaIndicador(ctx, ob, f), OB.caminhoIndicador(f.id), f.atualizado_em);
+  for (const uf of ob.ufs) pagina(join(ND, 'observatorio', 'estados', `${uf.sigla.toLowerCase()}.html`), OB.paginaEstado(ctx, ob, uf), OB.caminhoEstado(uf.sigla), lm);
 }
 
 // 4. Downloads.
@@ -198,9 +230,34 @@ for (const [i, b] of bases.entries()) {
     ...(b.dataset.huggingface ? { huggingface: b.dataset.huggingface } : {}),
   });
 }
+// As fichas do Observatório para baixar, com os endereços de cada série.
+// O negrito das fichas (**...**) é marcação da página: nos dados sai sem ele.
+const semNegrito = (o) => JSON.parse(JSON.stringify(o).replace(/\*\*(.+?)\*\*/g, '$1'));
+const fichasPublicas = ob ? ob.fichas.map((f) => {
+  const { $schema, ...resto } = semNegrito(f);
+  return {
+    ...resto,
+    url: URL_BASE + OB.caminhoIndicador(f.id),
+    api_url: `${URL_BASE}/api/v1/indicadores/${f.id}`,
+    citar_como: f.citacoes ? Object.fromEntries(f.series.map((s) => [s.id, OB.citacaoDoIndicador(ctx, ob, f, s.id)])) : OB.citacaoDoIndicador(ctx, ob, f),
+    series: f.series.map((s) => {
+      const a = OB.arquivosDaSerie(s);
+      return { ...s, downloads: { brasil: `${URL_BASE}/dados/observatorio/${a.brasil}`, ...(a.local.length ? { por_uf: Object.fromEntries(a.local.map(([uf, arq]) => [uf, `${URL_BASE}/dados/observatorio/${arq}`])) } : {}) } };
+    }),
+  };
+}) : [];
+if (ob) {
+  gravar(join(ND, 'dados', 'observatorio', 'indicadores.json'), JSON.stringify(fichasPublicas, null, 2) + '\n');
+  catalogo.observatorio = {
+    nome: T.OBSERVATORIO.h1, versao: ob.meta.versao, atualizado_em: ob.meta.atualizado_em, coleta_em: fichasObs[0].coleta_em,
+    indicadores: fichasPublicas.length, url: URL_BASE + OB.caminhoObservatorio, api_url: `${URL_BASE}/api/v1/indicadores`,
+    downloads: { fichas: `${URL_BASE}/dados/observatorio/indicadores.json`, territorios: `${URL_BASE}/dados/observatorio/territorios.csv`, schema: `${URL_BASE}/schemas/observatorio-indicador.schema.json` },
+    ...(ob.meta.doi ? { doi: ob.meta.doi } : {}),
+  };
+}
 gravar(join(ND, 'dados', 'catalogo.json'), JSON.stringify(catalogo, null, 2) + '\n');
 mkdirSync(join(ND, 'schemas'), { recursive: true });
-for (const f of readdirSync(PASTA_SCHEMAS).filter((f) => f.endsWith('.json'))) copyFileSync(join(PASTA_SCHEMAS, f), join(ND, 'schemas', f));
+for (const f of readdirSync(PASTA_SCHEMAS).filter((f) => f.endsWith('.json') && (ob || f !== 'observatorio-indicador.schema.json'))) copyFileSync(join(PASTA_SCHEMAS, f), join(ND, 'schemas', f));
 if (existsSync(CAMINHO_SKILL)) gravar(join(ND, 'skill', 'SKILL.md'), readFileSync(CAMINHO_SKILL));
 
 // 5. llms.txt e sitemap.
@@ -216,6 +273,12 @@ for (const [i, b] of bases.entries()) {
     llms.push(`- [${r.sigla ? `${r.nome} (${r.sigla})` : r.nome}](${urlRegistro(b.id, r.slug)}): ${r.definicao}`);
   }
   if (b.id === 'neurobase') llms.push(`- [${T.CODIGOS_CID.h1}](${URL_BASE}/codigos-cid): ${T.CODIGOS_CID.descricao}`);
+}
+if (ob) {
+  const O = T.OBSERVATORIO;
+  llms.push('', `## ${O.llms}`, '', `> ${O.chamada}`, '', O.regraTipos, '');
+  for (const f of ob.fichas) llms.push(`- [${f.numero}. ${f.nome}](${URL_BASE}${OB.caminhoIndicador(f.id)}): ${f.aviso}`);
+  llms.push('', fmt(O.llmsConsultar, { api: `${URL_BASE}/api/v1` }));
 }
 const enderecos = {
   api: `${URL_BASE}/api/v1`, openapi: `${URL_BASE}/api/v1/openapi.json`, mcp: `${URL_BASE}/mcp`, skill: `${URL_BASE}/skill/SKILL.md`,
@@ -278,13 +341,34 @@ for (const b of bases) {
   };
 }
 
+if (ob) {
+  const O = T.OBSERVATORIO;
+  const EO = Object.fromEntries(O.endpoints);
+  const M_ = O.mensagens;
+  openapi.paths['/indicadores'] = { get: { summary: EO['GET /api/v1/indicadores'], responses: resposta } };
+  openapi.paths['/indicadores/{id}'] = {
+    get: {
+      summary: EO['GET /api/v1/indicadores/{id}'],
+      parameters: [
+        { name: 'id', in: 'path', required: true, schema: { type: 'string', enum: ob.fichas.map((f) => f.id) }, description: M_.parametroIndicador },
+        { name: 'territorio', in: 'query', schema: { type: 'string', maxLength: 80 }, description: M_.parametroTerritorio },
+        { name: 'periodo', in: 'query', schema: { type: 'string' }, description: M_.parametroPeriodo },
+        { name: 'idade', in: 'query', schema: { type: 'string' }, description: M_.parametroIdade },
+        { name: 'sexo', in: 'query', schema: { type: 'string', enum: ['total', 'masculino', 'feminino'] }, description: M_.parametroSexo },
+        { name: 'recorte', in: 'query', schema: { type: 'string' }, description: M_.parametroRecorte },
+      ],
+      responses: { ...resposta, 400: { description: M_.territorioAmbiguo }, 404: { description: M_.naoEncontrado } },
+    },
+  };
+}
+
 const dadosWorker = {
   nome: T.MARCA.nome,
   prefixo: SITE.prefixo,
   urlBase: URL_BASE,
   versaoGerada: bases.map((b) => b.dataset.versao).sort().at(-1),
   aviso: T.AVISO,
-  instrucoes: T.INSTRUCOES_MCP,
+  instrucoes: ob ? `${T.INSTRUCOES_MCP} ${T.OBSERVATORIO.instrucoesMcp}` : T.INSTRUCOES_MCP,
   ferramentas: T.FERRAMENTAS_MCP,
   mensagens: T.MENSAGENS,
   categorias: Object.keys(T.CATEGORIAS.neurobase),
@@ -299,8 +383,20 @@ const dadosWorker = {
   })),
   registros: registrosWorker,
   openapi,
+  // O Observatório: as fichas e o que o Worker precisa para ler os arquivos de cada território.
+  ...(ob ? {
+    observatorio: {
+      versao: ob.meta.versao, doi: ob.meta.doi || '', coleta_em: fichasObs[0].coleta_em, url: URL_BASE + OB.caminhoObservatorio,
+      licenca: bases[0]?.dataset.licenca, colunas: COLUNAS_VALOR, siglas: UFS, conjuntos: montagemObs.conjuntos,
+      parciais: Object.fromEntries(Object.entries(PERIODOS_PARCIAIS).map(([s, ps]) => [s, { periodos: ps, texto: M.fmt(T.OBSERVATORIO.parcial, { periodo: T.OBSERVATORIO.parciais[s] || '' }) }])),
+      preliminares: Object.fromEntries(Object.entries(PERIODOS_PRELIMINARES).map(([s, ps]) => [s, { periodos: ps, texto: T.OBSERVATORIO.preliminar }])),
+      motivos: T.OBSERVATORIO.motivos, mensagens: T.OBSERVATORIO.mensagens, rotulos: T.OBSERVATORIO.rotulosFicha,
+      indicadores: fichasPublicas,
+    },
+  } : {}),
 };
 gravar(join(RAIZ, 'worker', 'gerado', 'dados.mjs'), `// Gerado por scripts/construir.mjs${PUBLICAR ? ' --publicar' : ' (prévia)'}. Não editar à mão.\nexport const DADOS = ${JSON.stringify(dadosWorker, null, 1)};\n`);
 
 const total = [...listaPorBase.values()].reduce((s, l) => s + l.length, 0);
+if (ob) console.log(`Observatório: ${ob.fichas.length} indicadores, ${montagemObs.total} linhas, ${montagemObs.nTerritorios} territórios, ${montagemObs.arquivos.length} CSV; o maior arquivo de território é ${montagemObs.maior.codigo} (${(montagemObs.maior.bytes / 1024).toFixed(0)} KB).`);
 console.log(`${PUBLICAR ? 'Publicação' : 'Prévia'} montada: ${sitemap.length} páginas no mapa do site, ${total} registro(s) nas bases, em dist/site e worker/gerado/dados.mjs.`);

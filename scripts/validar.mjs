@@ -6,6 +6,7 @@ import { basename } from 'node:path';
 import { carregarSchemas, validar } from './lib/esquema.mjs';
 import { carregarBases, errosDeTexto, textosDe, hoje, PASTA_SCHEMAS } from './lib/dados.mjs';
 import { coletarTextos } from './lib/textos.mjs';
+import { carregarObservatorio, EXIBICAO } from './lib/observatorio.mjs';
 
 const schemas = carregarSchemas(PASTA_SCHEMAS);
 const dia = hoje();
@@ -125,6 +126,46 @@ for (const b of bases) {
       for (const e of erros) erro(local, `${e} em ${c}`);
     }
   }
+}
+
+// O Observatório: as fichas seguem o schema e as regras de texto dos registros, e cada série
+// tem o jeito de aparecer nas páginas (EXIBICAO).
+{
+  const { meta, fichas } = carregarObservatorio();
+  const onde = 'observatorio/observatorio.json';
+  for (const k of ['id', 'versao', 'coleta_em', 'criado_em', 'atualizado_em']) if (typeof meta[k] !== 'string' || !meta[k]) erro(onde, `falta ${k}`);
+  if (meta.id !== 'observatorio') erro(onde, 'o id tem de ser "observatorio"');
+  if (meta.doi && !/^10\.\d{4,9}\/\S+$/.test(meta.doi)) erro(onde, `DOI fora do padrão (${meta.doi})`);
+  const schemaFicha = schemas.ler('observatorio-indicador.schema.json');
+  const numeros = new Set();
+  const series = new Set();
+  for (const { arquivo, dados: d } of fichas) {
+    const local = `observatorio/indicadores/${basename(arquivo)}`;
+    for (const e of validar(d, schemaFicha, 'observatorio-indicador.schema.json', schemas)) erro(local, e);
+    if (basename(arquivo, '.json') !== d.id) erro(local, 'o nome do arquivo tem de ser o id');
+    if (numeros.has(d.numero)) erro(local, `número repetido: ${d.numero}`);
+    numeros.add(d.numero);
+    if (d.coleta_em !== meta.coleta_em) erro(local, `a coleta (${d.coleta_em}) não é a do Observatório (${meta.coleta_em})`);
+    if (d.coleta_em > dia) erro(local, 'coleta no futuro');
+    if (d.atualizado_em < d.criado_em) erro(local, 'atualizado antes de criado');
+    for (const s of d.series || []) {
+      if (series.has(s.id)) erro(local, `série repetida: ${s.id}`);
+      series.add(s.id);
+      if (!EXIBICAO[s.id]) erro(local, `a série ${s.id} não tem EXIBICAO em scripts/lib/observatorio.mjs`);
+    }
+    if (!d.como_citar && !d.citacoes) erro(local, 'sem como citar (como_citar, ou citacoes por série)');
+    if ((d.series || []).length > 1) {
+      for (const s of d.series) {
+        if (!d.citacoes?.[s.id]) erro(local, `a série ${s.id} não tem citação própria`);
+        if (!d.nomes_das_series?.[s.id]) erro(local, `a série ${s.id} não tem nome próprio`);
+      }
+    }
+    for (const [c, t] of textosDe(d)) {
+      if (c === '$.$schema' || /\.series\[\d+\]\.(?:id|niveis|conjuntos)/.test(c)) continue;
+      for (const e of errosDeTexto(t, { registro: true })) erro(local, `${e} em ${c}`);
+    }
+  }
+  console.log(`Observatório: ${fichas.length} fichas, ${series.size} séries.`);
 }
 
 // Os textos do portal, a Skill e os textos do repositório seguem as mesmas regras. O

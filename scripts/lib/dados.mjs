@@ -80,7 +80,7 @@ const SUPERLATIVO = /\b(?:o|a) (?:melhor|maior) (?:do|da) (?:brasil|país|mundo)
 // e art. 1º da Lei estadual nº 25.920/2026, de Minas Gerais) e o "tratamento especializado,
 // educação e assistência específicas" (ementa da Lei estadual nº 10.553/2007, da Bahia). Com
 // espaço no texto e com hífen no id, no slug e nas relações.
-const NOMES_OFICIAIS = /atendimento[\s-]educacional[\s-]especializado|acompanhante[\s-]especializado|aten[çc][ãa]o[\s-]especializada|acompanhamento[\s-]especializado[\s-]de[\s-]pessoas[\s-]com[\s-]defici[êe]ncia|professor(?:es)?[\s-]especializad[oa]s?|atendimento[\s-]especializado[\s-]nos[\s-]concursos[\s-]p[úu]blicos|tratamento[\s-]especializado,[\s-]educa[çc][ãa]o[\s-]e[\s-]assist[êe]ncia[\s-]espec[íi]ficas/giu;
+const NOMES_OFICIAIS = /atendimento[\s-]educacional[\s-]especializado|acompanhante[\s-]especializado|aten[çc][ãa]o[\s-]especializada|acompanhamento[\s-]especializado[\s-]de[\s-]pessoas[\s-]com[\s-]defici[êe]ncia|professor(?:es)?[\s-]especializad[oa]s?|atendimento[\s-]especializado[\s-]nos[\s-]concursos[\s-]p[úu]blicos|tratamento[\s-]especializado,[\s-]educa[çc][ãa]o[\s-]e[\s-]assist[êe]ncia[\s-]espec[íi]ficas|centros?[\s-]especializados?[\s-]em[\s-]reabilita[çc][ãa]o/giu;
 
 export function errosDeTexto(texto, { registro = false } = {}) {
   const erros = [];

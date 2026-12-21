@@ -903,3 +903,42 @@ sup.ref a { text-decoration: none; font-weight: 700; padding: 0 0.1rem; color: v
   .tabela-cid td { display: block; border: 0; padding: 0.15rem 0; width: auto; white-space: normal; }
   .tabela-cid td:not(:first-child)::before { content: attr(data-rotulo) ": "; font-weight: 600; color: var(--titulo); }
 }
+
+/* ---- Observatório: as tabelas de números ---- */
+.tabela-obs th.num,
+.tabela-obs td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tabela-obs thead th.num { white-space: normal; min-width: 7rem; }
+.tabela-obs tbody th { width: auto; min-width: 9rem; }
+.tabela-obs td.sem { color: var(--texto-suave); font-size: 0.85em; min-width: 11rem; }
+.tabela-obs tr.obs-brasil > * { font-weight: 700; }
+.tabela-obs tr.obs-regiao > th { font-weight: 600; }
+.tabela-obs tr.obs-grupo > th { background: var(--fundo-alt); font-weight: 600; }
+.tabela-obs tr.obs-grupo .etiqueta { margin-left: 0.4rem; font-weight: 500; }
+.tabela-obs sup { color: var(--destaque); font-weight: 700; }
+.obs-nota-ano { display: block; font-size: 0.78rem; font-weight: 400; color: var(--texto-suave); white-space: normal; }
+.obs-nota { margin-top: 0.6rem; font-size: var(--passo--1); color: var(--texto-suave); max-width: var(--largura-texto); }
+.obs-numeros > h2 { margin: var(--gap-lg) 0 var(--gap-sm); }
+.obs-numeros > h2:first-child { margin-top: 0; }
+.obs-numeros > h3 { margin: var(--gap-lg) 0 var(--gap-sm); font-size: var(--passo-1); }
+.obs-numeros > h2 + h3 { margin-top: var(--gap-sm); }
+.obs-destaque { font-weight: 600; color: var(--titulo); }
+.obs-subtitulo { margin: var(--gap-lg) 0 var(--gap-sm); }
+.obs-selos { margin-top: var(--gap-sm); }
+.obs-ufs a { display: inline-block; margin: 0 0.35rem 0.25rem 0; font-family: var(--fonte-codigo); }
+/* O número do indicador nos cartões (O1 a O16), na letra do texto, para o O não parecer zero. */
+.obs-numero { margin: 0; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.04em; color: var(--destaque); }
+/* Os endereços das fontes, nas fichas e nas citações, quebram no celular. */
+.obs-ficha a, .obs-ficha p { overflow-wrap: anywhere; }
+.obs-fecho { margin-top: var(--gap-lg); }
+.obs-estados { list-style: none; padding: 0; display: grid; gap: 0.5rem 1.5rem; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); }
+@media (max-width: 640px) {
+  /* No celular, cada linha vira um bloco, com o nome da coluna antes do número. */
+  .tabela-obs thead { display: none; }
+  .tabela-obs tr { display: block; border-bottom: 1px solid var(--linha); padding: 0.6rem 0.8rem; }
+  .tabela-obs tr:last-child { border-bottom: 0; }
+  .tabela-obs tbody th { display: block; border: 0; padding: 0 0 0.2rem; background: none; min-width: 0; }
+  .tabela-obs td { display: block; border: 0; padding: 0.1rem 0; text-align: left !important; white-space: normal !important; min-width: 0; }
+  .tabela-obs td::before { content: attr(data-rotulo) ": "; font-weight: 600; color: var(--titulo); }
+  .tabela-obs td:empty { display: none; }
+  .obs-nota-ano { display: inline; margin-left: 0.3rem; }
+}

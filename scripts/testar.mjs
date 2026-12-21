@@ -135,7 +135,7 @@ conferir(m.status === 202, 'MCP: notificação dá 202');
 m = await mcp({ jsonrpc: '2.0', id: 2, method: 'tools/list' });
 const temInstrumento = (DADOS.registros.avaliabase || []).some((x) => x.categoria === 'instrumento');
 const busca = { neurobase: ['buscar_conceito'], avaliabase: ['buscar_avaliacao', ...(temInstrumento ? ['buscar_instrumento'] : [])], intervenbase: ['buscar_intervencao'], evidenciabase: ['buscar_evidencias'], neurodireitos: ['buscar_norma'] };
-const esperadas = ['listar_bases', ...BASES.flatMap((b) => busca[b] || []), 'consultar_registro', ...(BASES.includes('neurobase') ? ['consultar_tea', 'consultar_tdah'] : [])];
+const esperadas = ['listar_bases', ...BASES.flatMap((b) => busca[b] || []), 'consultar_registro', ...(BASES.includes('neurobase') ? ['consultar_tea', 'consultar_tdah'] : []), ...(DADOS.observatorio ? ['consultar_indicador'] : [])];
 const nomes = (m.corpo.result?.tools || []).map((t) => t.name);
 conferir(JSON.stringify(nomes.slice().sort()) === JSON.stringify(esperadas.slice().sort()) && m.corpo.result.tools.every((t) => t.inputSchema && t.description), `MCP: tools/list (${nomes.join(', ')})`);
 let c = await chamar('listar_bases', {}, 3);
@@ -215,6 +215,86 @@ if (normas.length) {
   }
   c = await chamar('buscar_norma', { consulta: 'lei', abrangencia: 'nao-existe' }, 15);
   conferir(c.error?.code === -32602, 'MCP: buscar_norma com abrangência desconhecida dá -32602');
+}
+
+// O Observatório: páginas, API, MCP e downloads.
+const OBS = DADOS.observatorio;
+if (OBS) {
+  const IND = OBS.indicadores;
+  const api = (q) => pedir(`${P}/api/v1/indicadores${q}`);
+  for (const c of ['/observatorio', ...IND.map((f) => `/observatorio/${f.id}`), ...Object.values(OBS.siglas).map((s) => `/observatorio/estados/${s.toLowerCase()}`)]) {
+    r = await pedir(P + c);
+    conferir(r.status === 200 && r.headers.get('content-type').startsWith('text/html') && !!r.headers.get('content-security-policy'), `página ${P + c}: ${r.status}`);
+  }
+  r = await api('');
+  let j = await r.json();
+  conferir(r.status === 200 && j.dados.length === IND.length && j.dados.every((f) => f.url && f.api_url && f.aviso) && j.licenca?.sigla === 'CC BY 4.0', 'API: lista dos indicadores');
+  r = await api('/matriculas-tea');
+  j = await r.json();
+  conferir(r.status === 200 && j.dados.id === 'matriculas-tea' && j.dados.o_que_mede && j.citar_como && !JSON.stringify(j).includes('**'), 'API: ficha do indicador, sem marcação');
+  r = await api('/O4');
+  conferir(r.status === 200 && (await r.json()).dados.id === 'matriculas-tea', 'API: o indicador pelo número (O4)');
+  r = await api('/nao-existe');
+  conferir(r.status === 404, 'API: indicador que não existe dá 404');
+  r = await api('/matriculas-tea?territorio=RJ');
+  j = await r.json();
+  const linhasRj = j.dados?.series?.[0]?.linhas || [];
+  conferir(r.status === 200 && j.dados.territorio.codigo === '33' && linhasRj.length > 0 && linhasRj.every((l) => typeof l.conjunto === 'string' && typeof l.suprimido === 'boolean'), 'API: números de um território pela sigla da UF');
+  r = await api('/matriculas-tea?territorio=33');
+  conferir(r.status === 200 && (await r.json()).dados.territorio.nome === 'Rio de Janeiro', 'API: território pelo código do IBGE');
+  r = await api('/matriculas-tea?territorio=' + encodeURIComponent('Niteroi/RJ'));
+  conferir(r.status === 200 && (await r.json()).dados.territorio.codigo === '3303302', 'API: município pelo nome, sem acento, com a UF');
+  r = await api('/capsi-por-100mil?territorio=' + encodeURIComponent('Zona da Mata - RO'));
+  conferir(r.status === 200 && (await r.json()).dados.territorio.nivel === 'regiao_saude', 'API: região de saúde pelo nome');
+  r = await api('/matriculas-tea?territorio=' + encodeURIComponent('Rio de Janeiro'));
+  j = await r.json();
+  conferir(r.status === 400 && j.candidatos?.length >= 2, 'API: nome ambíguo dá 400 com os candidatos');
+  r = await api('/matriculas-tea?territorio=Xyzlandia');
+  conferir(r.status === 404, 'API: território que não existe dá 404');
+  r = await api('/matriculas-tea?territorio=RJ&sexo=outro');
+  conferir(r.status === 400, 'API: filtro inválido dá 400');
+  r = await api('/autismo-declarado-percentual?territorio=BR&periodo=2022&sexo=feminino');
+  j = await r.json();
+  const lin = j.dados?.series?.[0]?.linhas || [];
+  conferir(r.status === 200 && lin.length > 0 && lin.every((l) => l.periodo === '2022' && l.sexo === 'feminino') && lin.filter((l) => l.suprimido).every((l) => l.motivo_texto), 'API: filtros de período e sexo, e o motivo das linhas sem número');
+  const parcial = Object.entries(OBS.parciais)[0];
+  if (parcial) {
+    r = await api(`/${IND.find((f) => f.series.some((s) => s.id === parcial[0])).id}?territorio=BR&periodo=${parcial[1].periodos[0]}`);
+    j = await r.json();
+    const lp = (j.dados?.series || []).find((s) => s.id === parcial[0])?.linhas || [];
+    conferir(r.status === 200 && lp.length > 0 && lp.every((l) => l.nota === parcial[1].texto), `API: o ano parcial leva a nota (${parcial[0]})`);
+  }
+  r = await api('/producao-cientifica-condicao?territorio=BR&recorte=condicao=tea');
+  j = await r.json();
+  conferir(r.status === 200 && (j.dados?.series?.[0]?.linhas || []).length > 0 && j.dados.series[0].linhas.every((l) => l.recorte.split(';').includes('condicao=tea')), 'API: filtro de recorte');
+  // MCP
+  c = await chamar('consultar_indicador', {}, 30);
+  conferir(IND.every((f) => (c.result?.content?.[0]?.text || '').includes(f.numero + '. ')), 'MCP: consultar_indicador sem argumentos lista os indicadores');
+  c = await chamar('consultar_indicador', { indicador: 'matriculas-tea' }, 31);
+  conferir((c.result?.content?.[0]?.text || '').includes(OBS.rotulos.o_que_mede + ':') && !c.result.isError, 'MCP: consultar_indicador devolve a ficha');
+  c = await chamar('consultar_indicador', { indicador: 'matriculas-tea', territorio: 'Niterói/RJ', periodo: '2025' }, 32);
+  const tx = c.result?.content?.[0]?.text || '';
+  conferir(!c.result?.isError && tx.includes('Niterói/RJ') && tx.includes('| ') && tx.includes(OBS.rotulos.fonte + ':') && c.result.structuredContent.territorio.codigo === '3303302', 'MCP: consultar_indicador com território devolve os números e a fonte');
+  c = await chamar('consultar_indicador', { indicador: 'matriculas-tea', territorio: 'São Paulo' }, 33);
+  conferir(c.result?.isError === true && c.result.structuredContent.candidatos?.length >= 2, 'MCP: território ambíguo dá isError com os candidatos');
+  c = await chamar('consultar_indicador', { indicador: 'nao-existe' }, 34);
+  conferir(c.result?.isError === true, 'MCP: indicador que não existe dá isError');
+  c = await chamar('consultar_indicador', { indicador: 'autismo-declarado-percentual', territorio: 'BR' }, 35);
+  conferir((c.result?.content?.[0]?.text || '').includes('Mais '), 'MCP: muitas linhas apontam para a API');
+  // Downloads e textos para as IAs
+  r = await pedir(`${P}/dados/observatorio/indicadores.json`);
+  j = await r.json();
+  conferir(r.headers.get('content-type').startsWith('application/json') && j.length === IND.length && j.every((f) => f.series.every((s) => s.downloads?.brasil)), 'download das fichas do Observatório');
+  r = await pedir(`${P}/dados/observatorio/territorios.csv`);
+  conferir(r.headers.get('content-type').startsWith('text/csv') && (await r.text()).replace(/^\ufeff/, '').startsWith('codigo,nivel,nome,uf'), 'download dos territórios');
+  r = await pedir(`${P}/dados/observatorio/matriculas-tea/rj.csv`);
+  conferir(r.status === 200 && r.headers.get('content-type').startsWith('text/csv'), 'download dos municípios de uma UF');
+  r = await pedir(`${P}/dados/observatorio/t/33.json`);
+  conferir(r.status === 200 && (r.headers.get('x-robots-tag') || '').includes('noindex'), 'arquivo do território fora do índice');
+  r = await pedir(P + '/llms.txt');
+  const llmsTxt = await r.text();
+  conferir(r.status === 200 && IND.every((f) => llmsTxt.includes(`/observatorio/${f.id})`)), 'llms.txt com o Observatório');
+  conferir(!!DADOS.openapi.paths['/indicadores/{id}'], 'OpenAPI com o Observatório');
 }
 
 // Downloads de cada base

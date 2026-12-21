@@ -97,8 +97,8 @@ export default {
 
     if (caminho !== P && !caminho.startsWith(P + '/')) return fetch(request);
     if (caminho === P + '/api' || caminho === P + '/api/') return Response.redirect(url.origin + P + '/api/v1', 301);
-    if (caminho.startsWith(P + '/api/')) return responderApi(request, url, DADOS);
-    if (caminho === P + '/mcp' || caminho === P + '/mcp/') return responderMcp(request, DADOS);
+    if (caminho.startsWith(P + '/api/')) return responderApi(request, url, DADOS, env);
+    if (caminho === P + '/mcp' || caminho === P + '/mcp/') return responderMcp(request, DADOS, env);
 
     if (request.method !== 'GET' && request.method !== 'HEAD') {
       return new Response('Método não permitido.', { status: 405, headers: { Allow: 'GET, HEAD' } });

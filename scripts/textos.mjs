@@ -9,6 +9,7 @@ import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { RAIZ, carregarBases, hoje } from './lib/dados.mjs';
 import { coletarTextos, documentoAprovacao, diferencas } from './lib/textos.mjs';
+import { carregarObservatorio } from './lib/observatorio.mjs';
 
 const COORDENACAO = join(RAIZ, '..');
 const PARA_APROVAR = join(COORDENACAO, 'TEXTOS-PARA-APROVAR.md');
@@ -31,7 +32,14 @@ if (args.includes('--aprovado')) {
       publicados++;
     }
   }
-  console.log(`Aprovado: ${Object.keys(textos).length} textos gravados em TEXTOS-APROVADOS.json; ${publicados} registro(s) passaram a publicado.`);
+  // As fichas do Observatório aprovadas também passam a publicado.
+  for (const f of carregarObservatorio().fichas) {
+    if (f.dados.estado !== 'rascunho' || exceto.includes(f.dados.id)) continue;
+    f.dados.estado = 'publicado';
+    writeFileSync(f.arquivo, JSON.stringify(f.dados, null, 2) + '\n');
+    publicados++;
+  }
+  console.log(`Aprovado: ${Object.keys(textos).length} textos gravados em TEXTOS-APROVADOS.json; ${publicados} registro(s) e ficha(s) passaram a publicado.`);
 } else {
   const atuais = coletarTextos();
   writeFileSync(PARA_APROVAR, documentoAprovacao({ atuais, anteriores: anterior?.textos, aprovadoEm: anterior?.aprovado_em }));

@@ -1,0 +1,45 @@
+{
+  "$schema": "../../schemas/observatorio-indicador.schema.json",
+  "id": "autismo-declarado-pessoas",
+  "numero": "O2",
+  "nome": "Número estimado de pessoas com diagnóstico declarado de autismo",
+  "tema": "censo",
+  "tipo_medida": "a",
+  "aviso": "Declarado no Censo; não é prevalência",
+  "o_que_mede": "O número estimado de pessoas que, segundo o morador que respondeu ao Censo 2022, já foram diagnosticadas com autismo por algum profissional de saúde, por faixa de idade e sexo, com o coeficiente de variação e a classe de precisão de cada estimativa.",
+  "o_que_nao_mede": "Não é contagem de pessoas com autismo: é estimativa de diagnósticos declarados, tirada de uma amostra. Não mede o espectro nem o nível de suporte.",
+  "fonte": "A mesma do O1: IBGE, Censo Demográfico 2022, resultados preliminares da amostra, tabela 10145 do SIDRA (variável 13267): https://sidra.ibge.gov.br/tabela/10145; e a planilha de coeficientes de variação das Notas metodológicas 04/2026 (endereço no O1). Lidas em 11/11/2026.",
+  "periodo_e_territorio": "2022 (1º de agosto). Brasil, grandes regiões, UFs e municípios.",
+  "metodo": "Numerador: pessoas diagnosticadas com autismo (variável 13267). Sem denominador. Unidade: pessoas. CV = 100 × A × total^B, com A e B da tabela do IBGE para o Brasil, a região ou a UF; no município, os da UF. Classes de precisão: CV até 15%, de 15% a 30% e acima de 30%, como o IBGE usa nas divulgações.",
+  "contagens_pequenas": "As mesmas do O1: acima de 30% de CV, sem o número, em qualquer nível; onde a amostra não encontrou casos, \"A amostra não encontrou casos\".",
+  "licenca_da_fonte": "Licença não declarada pelo IBGE. Os números são citados com a fonte acima.",
+  "limitacoes": [
+    "É estimativa da amostra, não contagem, com erro amostral (amostra de 11% dos domicílios no país, de 5% a 50% conforme o tamanho do município).",
+    "Só há 2022; não há série.",
+    "Usa os resultados preliminares da amostra (SIDRA, 23/05/2025); os definitivos de 2026 não se misturam com eles.",
+    "O CV é aproximado pela função de variância do IBGE, ajustada para os resultados definitivos; no município, com os parâmetros da UF.",
+    "Um morador pode responder pelos outros do domicílio."
+  ],
+  "como_citar": "NeuroDados Brasil. Número estimado de pessoas com diagnóstico declarado de autismo. In: Observatório, versão {versão}. {ano}. Disponível em: {endereço}. Licença CC BY 4.0. Fonte dos números: IBGE, Censo Demográfico 2022, resultados preliminares da amostra, tabela 10145 do SIDRA, consultada em 11/11/2026.",
+  "series": [
+    {
+      "id": "autismo-declarado-pessoas",
+      "unidade": "pessoas",
+      "niveis": [
+        "brasil",
+        "regiao",
+        "uf",
+        "municipio"
+      ],
+      "conjuntos": [
+        "ibge-censo2022-amostra-preliminar-sidra-10145",
+        "ibge-censo2022-cv-fgv-nota04-2026"
+      ]
+    }
+  ],
+  "coleta_em": "2026-11-11",
+  "estado": "publicado",
+  "versao": "1.0",
+  "criado_em": "2026-12-20",
+  "atualizado_em": "2026-12-20"
+}

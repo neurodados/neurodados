@@ -1,0 +1,44 @@
+{
+  "$schema": "../../schemas/observatorio-indicador.schema.json",
+  "id": "producao-cientifica-condicao",
+  "numero": "O16",
+  "nome": "Trabalhos científicos com autor no Brasil marcados com cada condição do neurodesenvolvimento",
+  "tema": "ciencia",
+  "tipo_medida": "p",
+  "aviso": "Mede pesquisa sobre a condição, não pessoas",
+  "o_que_mede": "O número de trabalhos científicos com pelo menos um autor de instituição no Brasil marcados com a condição no catálogo aberto OpenAlex, por ano de publicação. Para cada condição, traz também o total mundial do ano, a participação do Brasil nesse total e a produção da condição para cada 100 trabalhos sobre TEA no mesmo quinquênio.",
+  "o_que_nao_mede": "Não diz quantas pessoas têm a condição. O país é o da instituição de pelo menos um autor, não o da população estudada. Não mede a qualidade dos trabalhos.",
+  "fonte": "OpenAlex, catálogo aberto de trabalhos científicos mantido pela OurResearch, organização sem fins lucrativos dos EUA. API de trabalhos: https://api.openalex.org/works, vocabulário de palavras-chave v3. Coleta em 11/11/2026, das 17h32 às 17h34 (UTC).",
+  "periodo_e_territorio": "2000 a 2025, por ano, e os quinquênios 2016 a 2020 e 2021 a 2025. Só o Brasil; não há recorte por estado.",
+  "metodo": "Numerador: trabalhos com autor de instituição no Brasil marcados com a palavra-chave da condição. Denominadores: na participação no mundo, os trabalhos do mundo inteiro com a mesma palavra-chave no mesmo período; na comparação com TEA, os trabalhos com autor no Brasil marcados com TEA no mesmo quinquênio. Palavras-chave do OpenAlex por condição:\n- Transtorno do espectro autista (TEA): autism-spectrum-disorder.\n- Transtorno do déficit de atenção com hiperatividade (TDAH): attention-deficit-hyperactivity-disorder.\n- Deficiência intelectual: intellectual-disability.\n- Transtornos específicos de aprendizagem (leitura, escrita e matemática): dyslexia, developmental-dyslexia, dysgraphia, dyscalculia, mathematical-learning-disabilities.\n- Dislexia: dyslexia, developmental-dyslexia.\n- Discalculia: dyscalculia, mathematical-learning-disabilities.\n- Transtornos da linguagem: specific-language-impairment, language-disorders (sem aphasia).\n- Gagueira (transtorno da fluência com início na infância): stuttering, fluency-disorders.\n- Transtorno do desenvolvimento da coordenação (TDC): developmental-coordination-disorder.\n- Transtornos de tique e síndrome de Tourette: tourette-syndrome, tic-disorders.\n- Atraso global do desenvolvimento: global-developmental-delay.\n- Síndrome de Down: down-syndrome.\n- Paralisia cerebral: cerebral-palsy.\n\nUnidades: trabalhos (contagem); percentual (participação no mundo); trabalhos por 100 trabalhos sobre TEA.",
+  "precisao_por_condicao": "Parte dos títulos de uma amostra aleatória de 20 trabalhos com autor no Brasil que trata claramente da condição, lida só pelo título; a amostra é pequena, e o número serve como ordem de grandeza: TEA, 85%; TDAH, 45%; deficiência intelectual, 50%; transtornos específicos de aprendizagem, 80%; dislexia, 75%; discalculia, 80%; transtornos da linguagem, 50%; gagueira, 55%; TDC, 90%; transtornos de tique, 60%; atraso global do desenvolvimento, 35%; síndrome de Down, 80%; paralisia cerebral, 85%.",
+  "contagens_pequenas": "Conta trabalhos, não pessoas, e sai sem números escondidos. Os autores nunca aparecem pelo nome.",
+  "licenca_da_fonte": "CC0 1.0 (domínio público), declarada pelo OpenAlex: \"Every record is released under a CC0 public-domain license\" (https://help.openalex.org/access/pricing/).",
+  "limitacoes": [
+    "As palavras-chave do OpenAlex são atribuídas por um modelo de linguagem, e o vocabulário muda; uma nova coleta pode dar números diferentes para os mesmos anos.",
+    "Nas condições com precisão de 55% ou menos, o número mede a atenção ao tema, não só trabalhos centrados na condição.",
+    "Um trabalho pode estar em mais de uma condição; as condições não se somam. Transtornos específicos de aprendizagem é a união de dislexia, discalculia e disgrafia.",
+    "Inclui todos os tipos de trabalho (artigos, revisões, trabalhos de eventos, capítulos, preprints e outros), revisados por pares ou não.",
+    "Os anos recentes continuam crescendo enquanto o catálogo indexa trabalhos atrasados.",
+    "A cobertura do OpenAlex para revistas e repositórios brasileiros muda com o tempo; comparar anos distantes pede cuidado.",
+    "Síndrome de Down, paralisia cerebral e transtornos de tique entram como condições associadas ao neurodesenvolvimento, como na NeuroBase: a CID-11 os classifica fora do grupo dos transtornos do neurodesenvolvimento."
+  ],
+  "como_citar": "NeuroDados Brasil. Trabalhos científicos com autor no Brasil marcados com cada condição do neurodesenvolvimento. In: Observatório, versão {versão}. {ano}. Disponível em: {endereço}. Licença CC BY 4.0. Fonte dos números: OpenAlex, API de trabalhos (https://api.openalex.org/works), consultada em 11/11/2026.",
+  "series": [
+    {
+      "id": "producao-cientifica-condicao",
+      "unidade": "trabalhos (contagem); percentual (base=mundo); trabalhos por 100 trabalhos sobre TEA (base=tea)",
+      "niveis": [
+        "brasil"
+      ],
+      "conjuntos": [
+        "openalex-works-api-2026-11-11"
+      ]
+    }
+  ],
+  "coleta_em": "2026-11-11",
+  "estado": "publicado",
+  "versao": "1.0",
+  "criado_em": "2026-12-20",
+  "atualizado_em": "2026-12-20"
+}

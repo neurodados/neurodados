@@ -1,0 +1,61 @@
+{
+  "$schema": "../../schemas/observatorio-indicador.schema.json",
+  "id": "down-nascidos-vivos",
+  "numero": "O12",
+  "nome": "Nascidos vivos com síndrome de Down por 10 mil nascidos vivos",
+  "tema": "saude",
+  "tipo_medida": "b",
+  "aviso": "Registro administrativo; mede o registro na declaração de nascido vivo, não prevalência",
+  "o_que_mede": "Os nascidos vivos com o código Q90 (síndrome de Down) da CID-10 registrado no campo de anomalias congênitas da Declaração de Nascido Vivo, por 10 mil nascidos vivos, pelo município de residência da mãe.",
+  "o_que_nao_mede": "Não mede a frequência da síndrome de Down na população. Perdas fetais e diagnósticos feitos depois da emissão da declaração não entram. O Ministério da Saúde aponta \"importante subnotificação\" das anomalias congênitas (Boletim Epidemiológico, vol. 55, nº 6, 2024: https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/boletins/epidemiologicos/edicoes/2024/boletim-epidemiologico-volume-55-no-06).",
+  "fonte": "Ministério da Saúde, Secretaria de Vigilância em Saúde e Ambiente (SVSA), e DATASUS, Sistema de Informações sobre Nascidos Vivos (SINASC), arquivos por UF e ano: dados finais de 2010 a 2024, ftp://ftp.datasus.gov.br/dissemin/publicos/SINASC/1996_/Dados/DNRES/; dados preliminares de 2025, ftp://ftp.datasus.gov.br/dissemin/publicos/SINASC/PRELIM/DNRES/. TabNet de anomalias congênitas: http://tabnet.datasus.gov.br/cgi/deftohtm.exe?sinasc/Anomalias/anomabr.def. Lidos em 11/11/2026.",
+  "periodo_e_territorio": "2010 a 2024 (dados finais) e 2025 (preliminar), por ano. Brasil, grandes regiões, UFs e regiões de saúde por ano; regiões de saúde e municípios também em 5 anos somados (2010-2014, 2015-2019 e 2020-2024); municípios só nos 5 anos somados. Pelo município de residência da mãe.",
+  "metodo": "Numerador: nascidos vivos com um código Q90 (Q90.0 a Q90.9) em qualquer posição do campo de anomalias, cada criança contada uma vez. Denominador: total de nascidos vivos de mães residentes no território, no mesmo período. Valor: numerador ÷ denominador × 10.000. Unidade: nascidos vivos com síndrome de Down por 10 mil nascidos vivos.",
+  "contagens_pequenas": "Contagens de 1 a 4 aparecem sem o número, com o aviso \"Sem número, para proteger contagens pequenas de pessoas\". Outras células, inclusive com zero, também podem aparecer sem o número, para dificultar a dedução das escondidas pelas somas desta tabela; todas têm o mesmo aviso. O DATASUS publica no TabNet, por município e por UF, o número de nascidos vivos com síndrome de Down contado pelo primeiro código de anomalia da declaração, inclusive contagens de 1 a 4; esse número pode ser igual ao do indicador ou menor que ele. A proteção desta tabela não alcança o que outras fontes publicam.",
+  "licenca_da_fonte": "Licença não declarada no FTP do DATASUS. O Portal de Dados Abertos do SUS declara a licença Creative Commons Atribuição (CC BY) para o conjunto SINASC (https://dadosabertos.saude.gov.br/dataset/sistema-de-informacao-sobre-nascidos-vivos-sinasc, lido em 11/11/2026).",
+  "limitacoes": [
+    "Cada criança é contada uma vez, mesmo com mais de um código Q90, e em qualquer posição do campo de anomalias, que guarda até cinco códigos. O TabNet de anomalias, com filtro de CID, conta só o primeiro código do campo e dá números menores; o Boletim Epidemiológico conta menções e chega a números um pouco acima destes.",
+    "Nascidos vivos com o campo de anomalia ignorado não entram no numerador.",
+    "O município é o de residência da mãe, não o do nascimento.",
+    "A Lei nº 13.685/2018 alterou a Lei nº 12.662/2012 para estabelecer a notificação compulsória de malformações congênitas e exigiu na declaração de nascido vivo o campo para descrevê-las (art. 4º, § 5º, da Lei nº 12.662/2012), em vigor desde dezembro de 2018. Mudanças no preenchimento ao longo dos anos podem explicar parte da variação da série.",
+    "Desde janeiro de 2026, as anomalias congênitas estão na Lista Nacional de Notificação Compulsória (Portaria GM/MS nº 10.175, de 23/01/2026, segundo a Nota Técnica nº 3/2026-SVSA/MS: https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/notas-tecnicas/2026/nota-tecnica-no-3-2026-svsa-ms.pdf). A nota técnica sugere buscar no SIH/SUS e no SIM os nascidos vivos com anomalia que não foram notificados no SINASC, para inseri-los. O registro pode aumentar a partir daí, e a comparação com os anos anteriores precisa levar isso em conta.",
+    "Os dados de 2025 são preliminares e podem mudar."
+  ],
+  "como_citar": "NeuroDados Brasil. Nascidos vivos com síndrome de Down por 10 mil nascidos vivos. In: Observatório, versão {versão}. {ano}. Disponível em: {endereço}. Licença CC BY 4.0. Fonte dos números: Ministério da Saúde, SVSA e DATASUS, Sistema de Informações sobre Nascidos Vivos (SINASC), dados finais de 2010 a 2024 e preliminares de 2025, consultados em 11/11/2026.",
+  "series": [
+    {
+      "id": "down-nascidos-vivos",
+      "unidade": "nascidos vivos com síndrome de Down por 10 mil nascidos vivos",
+      "niveis": [
+        "brasil",
+        "regiao",
+        "uf",
+        "regiao_saude",
+        "municipio"
+      ],
+      "conjuntos": [
+        "sinasc-dn-2010",
+        "sinasc-dn-2011",
+        "sinasc-dn-2012",
+        "sinasc-dn-2013",
+        "sinasc-dn-2014",
+        "sinasc-dn-2015",
+        "sinasc-dn-2016",
+        "sinasc-dn-2017",
+        "sinasc-dn-2018",
+        "sinasc-dn-2019",
+        "sinasc-dn-2020",
+        "sinasc-dn-2021",
+        "sinasc-dn-2022",
+        "sinasc-dn-2023",
+        "sinasc-dn-2024",
+        "sinasc-dn-2025-preliminar"
+      ]
+    }
+  ],
+  "coleta_em": "2026-11-11",
+  "estado": "publicado",
+  "versao": "1.0",
+  "criado_em": "2026-12-20",
+  "atualizado_em": "2026-12-20"
+}

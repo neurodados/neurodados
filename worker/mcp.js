@@ -4,6 +4,7 @@
 // As ferramentas de uma base só aparecem quando a base está publicada.
 
 import { buscar, registroPorChave, resumo } from './busca.js';
+import { definicaoMcp, chamarIndicador } from './observatorio.js';
 
 const VERSOES = ['2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05'];
 
@@ -67,6 +68,7 @@ function definicoes(D) {
     lista.push({ name: 'consultar_tea', title: 'consultar_tea', description: F.consultar_tea, inputSchema: vazio, annotations: leitura('consultar_tea') });
     lista.push({ name: 'consultar_tdah', title: 'consultar_tdah', description: F.consultar_tdah, inputSchema: vazio, annotations: leitura('consultar_tdah') });
   }
+  if (D.observatorio) lista.push(definicaoMcp(D));
   return lista;
 }
 
@@ -169,7 +171,7 @@ function acharRegistro(D, chave) {
   return r ? { base, r } : null;
 }
 
-function chamar(m, D) {
+async function chamar(m, D, env, origem) {
   const M = D.mensagens;
   const nome = m.params?.name;
   const args = m.params?.arguments || {};
@@ -228,10 +230,11 @@ function chamar(m, D) {
   }
   if (nome === 'consultar_tea' && temBase(D, 'neurobase')) return ok(m.id, umRegistro('neurobase.tea'));
   if (nome === 'consultar_tdah' && temBase(D, 'neurobase')) return ok(m.id, umRegistro('neurobase.tdah'));
+  if (nome === 'consultar_indicador' && D.observatorio) return ok(m.id, await chamarIndicador(D, env, origem, args, resultado));
   return erro(m.id, -32602, fmt(M.mcpFerramenta, { nome }));
 }
 
-function tratar(m, D) {
+async function tratar(m, D, env, origem) {
   if (!m || typeof m !== 'object' || m.jsonrpc !== '2.0') return erro(m?.id ?? null, -32600, 'Invalid Request');
   if (!('id' in m)) return null; // notificação, como notifications/initialized: só se aceita
   if (typeof m.method !== 'string') return erro(m.id, -32600, 'Invalid Request');
@@ -247,12 +250,12 @@ function tratar(m, D) {
     }
     case 'ping': return ok(m.id, {});
     case 'tools/list': return ok(m.id, { tools: definicoes(D) });
-    case 'tools/call': return chamar(m, D);
+    case 'tools/call': return chamar(m, D, env, origem);
     default: return erro(m.id, -32601, `Method not found: ${m.method}`);
   }
 }
 
-export async function responderMcp(request, D) {
+export async function responderMcp(request, D, env) {
   if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
   if (request.method !== 'POST') {
     return json({ nome: D.nome, mensagem: D.mensagens.mcpGet, documentacao: D.urlBase + '/documentacao' }, 405, { Allow: 'POST, OPTIONS' });
@@ -262,7 +265,8 @@ export async function responderMcp(request, D) {
   const lote = Array.isArray(corpo);
   const mensagens = lote ? corpo : [corpo];
   if (!mensagens.length) return json(erro(null, -32600, 'Invalid Request'), 400);
-  const respostas = mensagens.map((m) => tratar(m, D)).filter(Boolean);
+  const origem = new URL(request.url).origin;
+  const respostas = (await Promise.all(mensagens.map((m) => tratar(m, D, env, origem)))).filter(Boolean);
   if (!respostas.length) return new Response(null, { status: 202, headers: CORS });
   return json(lote ? respostas : respostas[0]);
 }

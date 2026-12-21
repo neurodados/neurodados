@@ -1,0 +1,45 @@
+{
+  "$schema": "../../schemas/observatorio-indicador.schema.json",
+  "id": "matriculas-transtornos-aprendizagem",
+  "numero": "O8",
+  "nome": "Matrículas com TDAH e com transtornos que impactam a aprendizagem",
+  "tema": "educacao",
+  "tipo_medida": "b",
+  "aviso": "Registro administrativo; mede acesso ou oferta, não prevalência",
+  "o_que_mede": "O número de matrículas da educação básica de estudantes que a escola declarou ao Censo Escolar com transtorno do déficit de atenção com hiperatividade (TDAH), discalculia, dislexia, disgrafia, dislalia, transtorno do processamento auditivo central (TPAC) ou com algum desses transtornos, e o mesmo número para cada 100 matrículas da educação básica, pelo município da escola. O campo foi coletado pela primeira vez no Censo Escolar 2025.",
+  "o_que_nao_mede": "Não mede quantos estudantes têm esses transtornos. Mede a identificação escolar no primeiro ano do campo, com subdeclaração evidente em algumas UFs.",
+  "fonte": "INEP, Sinopse Estatística da Educação Básica 2025 (versão 2, \"Documento atualizado em julho de 2026\"), tabela 1.6: https://download.inep.gov.br/dados_abertos/sinopses_estatisticas/sinopse_estatistica_censo_escolar_2025.zip (página no O4). Lida em 11/11/2026.",
+  "periodo_e_territorio": "2025. Brasil, grandes regiões, UFs e municípios, pelo município da escola.",
+  "metodo": "Numerador: matrículas com o transtorno, ou com algum deles. Denominador: total de matrículas da educação básica (tabela 1.6, coluna Total). Valor: numerador ÷ denominador × 100. Unidades: matrículas (numerador) e matrículas por 100 matrículas (valor).",
+  "contagens_pequenas": "Contagens de 1 a 4 matrículas aparecem como a faixa \"1 a 4\", sem o número exato; o INEP publica o número exato na Sinopse.",
+  "licenca_da_fonte": "A mesma do O4.",
+  "limitacoes": [
+    "Primeiro ano do campo, com subdeclaração evidente em algumas UFs: em São Paulo, 0,04% das matrículas com TDAH, contra 2,45% no Paraná, e 290 dos 645 municípios paulistas sem nenhuma matrícula com algum desses transtornos. Em 2025, não serve para comparar UFs nem municípios.",
+    "É o que a escola declara, com base em documentos como PEI, avaliação neuropsicológica, psicopedagógica ou fonoaudiológica, exame do processamento auditivo central, relatório ou laudo médico (Glossário da Educação Especial e dos Transtornos que Impactam o Desenvolvimento da Aprendizagem, Censo Escolar 2025).",
+    "No formulário do Censo Escolar, as opções são mais amplas que os rótulos da tabela: \"Discalculia ou outro transtorno da matemática e raciocínio lógico\", \"Disgrafia, Disortografia ou outro transtorno da escrita e ortografia\" e \"Dislalia ou outro transtorno da linguagem e comunicação\".",
+    "O mesmo aluno pode ter mais de um transtorno: a soma das condições passa do total com algum transtorno.",
+    "TDAH, discalculia, disgrafia e dislexia não devem ser declarados ao Censo Escolar como deficiência; por isso estas matrículas não entram na educação especial.",
+    "Conta matrículas, não pessoas. Não inclui matrículas em turmas de atividade complementar e de AEE. O território é o município da escola."
+  ],
+  "como_citar": "NeuroDados Brasil. Matrículas com TDAH e com transtornos que impactam a aprendizagem. In: Observatório, versão {versão}. {ano}. Disponível em: {endereço}. Licença CC BY 4.0. Fonte dos números: Instituto Nacional de Estudos e Pesquisas Educacionais Anísio Teixeira. Sinopse Estatística da Educação Básica 2025. Brasília: Inep, 2026. Consultada em 11/11/2026.",
+  "series": [
+    {
+      "id": "matriculas-transtornos-aprendizagem",
+      "unidade": "matrículas (numerador) e matrículas por 100 matrículas (valor)",
+      "niveis": [
+        "brasil",
+        "regiao",
+        "uf",
+        "municipio"
+      ],
+      "conjuntos": [
+        "inep-sinopse-basica-2025"
+      ]
+    }
+  ],
+  "coleta_em": "2026-11-11",
+  "estado": "publicado",
+  "versao": "1.0",
+  "criado_em": "2026-12-20",
+  "atualizado_em": "2026-12-20"
+}

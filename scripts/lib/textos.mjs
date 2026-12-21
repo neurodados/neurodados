@@ -6,11 +6,12 @@ import { readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import * as T from '../../portal/textos.mjs';
 import { carregarBases, textosDe, RAIZ } from './dados.mjs';
+import { carregarObservatorio } from './observatorio.mjs';
 
 const EXPORTS_PORTAL = [
   'MARCA', 'AVISO', 'PULAR', 'MENU_ROTULO', 'TEMA', 'ROTULOS', 'LLMS', 'MENU', 'RODAPE', 'CATEGORIAS',
   'RELACOES', 'REGISTRO', 'PAGINAS', 'FERRAMENTAS_MCP', 'MENSAGENS', 'INSTRUCOES_MCP', 'NO_SITE', 'TEMAS',
-  'CONDICOES', 'AREAS', 'REGULACAO', 'QUEM_FAZ', 'PONTE', 'CODIGOS_CID', 'PROFISSIONAIS',
+  'CONDICOES', 'AREAS', 'REGULACAO', 'QUEM_FAZ', 'PONTE', 'CODIGOS_CID', 'PROFISSIONAIS', 'OBSERVATORIO',
 ];
 
 export const CAMINHO_SKILL = join(RAIZ, 'skill', 'neurodados', 'SKILL.md');
@@ -22,6 +23,8 @@ export const ESTADOS_NO_AR = ['publicado', 'desatualizado', 'arquivado'];
 
 // Campos técnicos (ids, datas, enums, endereços) não são texto para aprovar.
 const TECNICO_REGISTRO = /^\$\.\$schema$|^\$\.(?:id|slug|base|categoria|estado|versao|criado_em|atualizado_em)$|\.url$|\.doi$|\.consultado_em$|\.data$|\.versao$|\.conferido_em$|\.situacao$|\.ano$|\.(?:de|ate)_meses$|\.fontes\[\d+\]\.(?:id|tipo)$|\.afirmacoes\[\d+\]\.fontes\[\d+\]$|\.classificacoes\[\d+\]\.(?:fonte|sistema)$|\.relacionados\[\d+\]\.(?:id|tipo)$|\.dominios\[\d+\]$|\.temas\[\d+\]$|\.instrumento\.uso$|\.satepsi\.(?:fonte|normas_validas_ate)$|\.publicacao\.idioma$|\.norma\.(?:tipo|numero|abrangencia|uf|fonte)$|\.condicoes\[\d+\]$|\.areas\[\d+\]$/;
+// Nas fichas do Observatório, fora os ids, os níveis, os conjuntos, o tema, o tipo e as datas.
+const TECNICO_FICHA = /^\$\.(?:\$schema|id|numero|tema|tipo_medida|coleta_em|estado|versao|criado_em|atualizado_em)$|^\$\.series\[\d+\]\.(?:id|niveis\[\d+\]|conjuntos\[\d+\])$/;
 const TECNICO_DATASET = /\.(?:\$schema|id|versao|criado_em|atualizado_em|data|metodologia|spdx|doi|huggingface)$|\.mantenedor\.url$|\.licenca\.url$/;
 
 export function coletarTextos({ somenteNoAr = false, exceto = [] } = {}) {
@@ -38,6 +41,12 @@ export function coletarTextos({ somenteNoAr = false, exceto = [] } = {}) {
       if (somenteNoAr && !ESTADOS_NO_AR.includes(d.estado)) continue;
       for (const [c, t] of textosDe(d)) if (!TECNICO_REGISTRO.test(c)) mapa[`registros.${d.id}${c.slice(1)}`] = t;
     }
+  }
+  // As fichas do Observatório (aprovadas literal em 20/12/2026).
+  for (const { dados: f } of carregarObservatorio().fichas) {
+    if (exceto.includes(f.id)) continue;
+    if (somenteNoAr && !ESTADOS_NO_AR.includes(f.estado)) continue;
+    for (const [c, t] of textosDe(f)) if (!TECNICO_FICHA.test(c)) mapa[`observatorio.${f.id}${c.slice(1)}`] = t;
   }
   if (existsSync(CAMINHO_SKILL)) mapa['skill.SKILL.md'] = lerTexto(CAMINHO_SKILL);
   for (const f of ARQUIVOS_DO_REPOSITORIO) if (existsSync(join(RAIZ, f))) mapa[`repositorio.${f}`] = lerTexto(join(RAIZ, f));
@@ -132,6 +141,12 @@ export function documentoAprovacao({ atuais, anteriores, aprovadoEm }) {
     for (const [k, t] of Object.entries(atuais)) if (k.startsWith(`bases.${b.id}.`)) L.push(`- \`${k.slice(b.id.length + 7)}\`: ${t}`);
     L.push('', `## 3. Os registros da ${b.dataset.nome}`, '');
     for (const r of b.registros) L.push(blocoRegistro(r.dados), '');
+  }
+  const fichas = Object.entries(atuais).filter(([k]) => k.startsWith('observatorio.'));
+  if (fichas.length) {
+    L.push('## 3b. As fichas do Observatório', '', 'Os textos das fichas dos indicadores, como aparecem na página de cada um.', '');
+    for (const [k, t] of fichas) L.push(`- \`${k.slice(13)}\`: ${t}`);
+    L.push('');
   }
   if (atuais['skill.SKILL.md']) L.push('## 4. A Skill (SKILL.md)', '', '````markdown', atuais['skill.SKILL.md'].trimEnd(), '````', '');
   const repo = ARQUIVOS_DO_REPOSITORIO.filter((f) => atuais[`repositorio.${f}`]);

@@ -1,6 +1,7 @@
 // API pública do NeuroDados: /neurodados/api/v1. Só leitura, sem chave, JSON.
 
 import { buscar, registroPorChave, resumo } from './busca.js';
+import { responderIndicadores } from './observatorio.js';
 
 const CABECALHOS = {
   'Content-Type': 'application/json; charset=utf-8',
@@ -34,7 +35,7 @@ function naoEncontrado(D, mensagem = D.mensagens.naoEncontrado) {
   return json({ erro: mensagem, documentacao: D.urlBase + '/documentacao' }, 404);
 }
 
-export function responderApi(request, url, D) {
+export function responderApi(request, url, D, env) {
   if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: CABECALHOS });
   if (request.method !== 'GET' && request.method !== 'HEAD') {
     return json({ erro: D.mensagens.apiMetodo }, 405, { Allow: 'GET, HEAD, OPTIONS' });
@@ -51,6 +52,7 @@ export function responderApi(request, url, D) {
       openapi: D.urlBase + '/api/v1/openapi.json',
       mcp: D.urlBase + '/mcp',
       bases: D.bases.map((b) => ({ id: b.id, nome: b.nome, versao: b.versao, registros: b.n, api_url: b.api })),
+      ...(D.observatorio ? { indicadores: D.urlBase + '/api/v1/indicadores' } : {}),
     }));
   }
   if (recurso === 'openapi.json' && !chave) return json(D.openapi);
@@ -61,6 +63,9 @@ export function responderApi(request, url, D) {
       ...(b.doi ? { doi: b.doi } : {}), ...(b.huggingface ? { huggingface: b.huggingface } : {}),
     }))));
   }
+
+  // O Observatório: a lista dos indicadores, a ficha e os números de um território.
+  if (recurso === 'indicadores' && D.observatorio) return responderIndicadores(request, url, D, env, { json, chave, resto });
 
   const base = D.bases.find((b) => b.id === recurso);
   if (!base || resto.length) return naoEncontrado(D);

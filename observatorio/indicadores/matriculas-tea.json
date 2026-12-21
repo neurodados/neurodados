@@ -1,0 +1,51 @@
+{
+  "$schema": "../../schemas/observatorio-indicador.schema.json",
+  "id": "matriculas-tea",
+  "numero": "O4",
+  "nome": "Matrículas de estudantes com transtorno do espectro autista (TEA) na educação básica",
+  "tema": "educacao",
+  "tipo_medida": "b",
+  "aviso": "Registro administrativo; mede acesso ou oferta, não prevalência",
+  "o_que_mede": "O número de matrículas da educação básica de estudantes que a escola declarou ao Censo Escolar com transtorno do espectro autista (TEA), em classes comuns e em classes exclusivas, pelo município da escola.",
+  "o_que_nao_mede": "Não conta pessoas, porque o mesmo aluno pode ter mais de uma matrícula, e não mede quantas crianças e adolescentes têm TEA. Mede a identificação feita pela escola. O INEP atribui o crescimento ao fato de que \"a escola passou a identificar mais essa característica\" (notícia do INEP de 23/04/2025).",
+  "fonte": "INEP, Sinopse Estatística da Educação Básica de 2019 a 2025 (Censo Escolar), tabelas de matrículas da educação especial por tipo de deficiência, TEA ou altas habilidades: https://www.gov.br/inep/pt-br/acesso-a-informacao/dados-abertos/sinopses-estatisticas/educacao-basica. Arquivo de 2025, versão 2 (\"Documento atualizado em julho de 2026\"): https://download.inep.gov.br/dados_abertos/sinopses_estatisticas/sinopse_estatistica_censo_escolar_2025.zip. Lidas em 11/11/2026.",
+  "periodo_e_territorio": "2019 a 2025, com data de referência na última quarta-feira de maio de cada ano. Brasil, grandes regiões, UFs e municípios, pelo município da escola.",
+  "metodo": "Matrículas com TEA em classes comuns mais matrículas com TEA em classes exclusivas. Sem denominador. Unidade: matrículas.",
+  "contagens_pequenas": "Contagens de 1 a 4 matrículas aparecem como a faixa \"1 a 4\", sem o número exato. O INEP publica o número exato na Sinopse; por isso não há outras células escondidas.",
+  "licenca_da_fonte": "Os arquivos de dados do INEP não declaram licença. O rodapé do portal gov.br declara a CC BY-ND 3.0 para o conteúdo do site, e não está claro se ela alcança os arquivos de dados. A Sinopse pede a citação do INEP.",
+  "limitacoes": [
+    "É o que a escola declara ao Censo Escolar. Para declarar deficiência ou TEA, a escola se baseia em ao menos um documento (Plano de AEE, Plano Educacional Individualizado, avaliação biopsicossocial ou laudo médico); o laudo médico não é obrigatório (Glossário da Educação Especial do Censo Escolar 2025).",
+    "Não inclui matrículas em turmas de atividade complementar e de atendimento educacional especializado (AEE).",
+    "O território é o município da escola, não o município onde o aluno mora.",
+    "Quebra de série em 2019: até 2018 o Censo Escolar coletava transtorno global do desenvolvimento (TGD), em quatro categorias (autismo, síndrome de Asperger, síndrome de Rett e transtorno desintegrativo da infância); desde 2019 coleta TEA. Os anos até 2018 não se comparam com os de 2019 em diante.",
+    "A coluna se chama \"Autismo\" de 2019 a 2021 e \"Transtorno do Espectro Autista\" de 2022 a 2025; os títulos das tabelas dizem \"Transtorno Global do Desenvolvimento\" até 2024. A categoria coletada é a mesma desde 2019.",
+    "O município de Boa Esperança do Norte (MT, código 5101837) aparece a partir de 2025; os municípios de onde ele foi desmembrado não se comparam diretamente com os anos anteriores."
+  ],
+  "como_citar": "NeuroDados Brasil. Matrículas de estudantes com transtorno do espectro autista (TEA) na educação básica. In: Observatório, versão {versão}. {ano}. Disponível em: {endereço}. Licença CC BY 4.0. Fonte dos números: Instituto Nacional de Estudos e Pesquisas Educacionais Anísio Teixeira. Sinopse Estatística da Educação Básica 2019 a 2025. Brasília: Inep. Consultada em 11/11/2026. Disponível em: https://www.gov.br/inep/pt-br/acesso-a-informacao/dados-abertos/sinopses-estatisticas/educacao-basica.",
+  "series": [
+    {
+      "id": "matriculas-tea",
+      "unidade": "matrículas",
+      "niveis": [
+        "brasil",
+        "regiao",
+        "uf",
+        "municipio"
+      ],
+      "conjuntos": [
+        "inep-sinopse-basica-2019",
+        "inep-sinopse-basica-2020",
+        "inep-sinopse-basica-2021",
+        "inep-sinopse-basica-2022",
+        "inep-sinopse-basica-2023",
+        "inep-sinopse-basica-2024",
+        "inep-sinopse-basica-2025"
+      ]
+    }
+  ],
+  "coleta_em": "2026-11-11",
+  "estado": "publicado",
+  "versao": "1.0",
+  "criado_em": "2026-12-20",
+  "atualizado_em": "2026-12-20"
+}

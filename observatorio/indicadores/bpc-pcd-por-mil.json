@@ -1,0 +1,46 @@
+{
+  "$schema": "../../schemas/observatorio-indicador.schema.json",
+  "id": "bpc-pcd-por-mil",
+  "numero": "O13",
+  "nome": "Beneficiários do BPC da pessoa com deficiência por 1.000 habitantes",
+  "tema": "assistencia",
+  "tipo_medida": "b",
+  "aviso": "Registro administrativo; mede acesso ou oferta, não prevalência",
+  "o_que_mede": "O número de pessoas com deficiência que recebiam o Benefício de Prestação Continuada (BPC) em dezembro de cada ano, pelo município pagador, e a mesma contagem por 1.000 habitantes.",
+  "o_que_nao_mede": "Não mede quantas pessoas têm deficiência: o BPC exige deficiência com impedimento de longo prazo, renda familiar baixa e inscrição no Cadastro Único. Não tem recorte por condição (autismo, deficiência intelectual e outras).",
+  "fonte": "MDS, VIS DATA 3, BPC da pessoa com deficiência por município pagador, posição de dezembro, na cópia publicada pelo MDHC no ObservaDH (item do ArcGIS modificado em 13/05/2026): https://www.arcgis.com/sharing/rest/content/items/d671fbbc3aee4baa89a5be5d4d32d280/data. O VIS DATA (https://aplicacoes.cidadania.gov.br/vis/data3/data-explorer.php) estava fora do ar em 10 e 11/11/2026. População: IBGE, tabelas 6579 (estimativas), 793 (Contagem da População de 2007), 202 (Censo 2010) e 9514 (Censo 2022) do SIDRA. Lidos em 11/11/2026.",
+  "periodo_e_territorio": "2004 a 2025, posição de dezembro. Brasil, grandes regiões, UFs e municípios, pelo município pagador.",
+  "metodo": "Numerador: beneficiários do BPC da pessoa com deficiência ativos em dezembro. Denominador: população residente do IBGE no mesmo ano: a estimativa da tabela 6579; em 2007, a Contagem da População; em 2010 e 2022, o Censo. Valor: numerador ÷ denominador × 1.000. Unidades: pessoas (contagem) e beneficiários por 1.000 habitantes.",
+  "contagens_pequenas": "Municípios com 1 a 4 beneficiários aparecem sem o número, com o aviso \"Sem número, para proteger contagens pequenas de pessoas\". Outros municípios da mesma UF, inclusive com zero, também podem aparecer sem o número, para que os escondidos não sejam deduzidos pela soma; todos têm o mesmo aviso.",
+  "licenca_da_fonte": "Licença não declarada no item do ObservaDH.",
+  "limitacoes": [
+    "O município é o pagador (onde o benefício é pago), que pode ser diferente do município de residência.",
+    "Os dados vêm de uma cópia do VIS DATA feita pelo ObservaDH; não deu para saber se a cópia foi revisada depois de 13/05/2026.",
+    "Em 2007, 2010 e 2022 o denominador é contagem ou censo, não estimativa. Em 2023 a tabela de estimativas do IBGE usada aqui não tem o ano, e a taxa fica sem valor; a contagem de beneficiários aparece."
+  ],
+  "como_citar": "NeuroDados Brasil. Beneficiários do BPC da pessoa com deficiência por 1.000 habitantes. In: Observatório, versão {versão}. {ano}. Disponível em: {endereço}. Licença CC BY 4.0. Fonte dos números: MDS, VIS DATA 3, na cópia do ObservaDH (MDHC), e IBGE, tabelas 6579, 793, 202 e 9514 do SIDRA, consultados em 11/11/2026.",
+  "series": [
+    {
+      "id": "bpc-pcd-por-mil",
+      "unidade": "pessoas (medida=contagem) e beneficiários por 1.000 habitantes (medida=por_mil_habitantes)",
+      "niveis": [
+        "brasil",
+        "regiao",
+        "uf",
+        "municipio"
+      ],
+      "conjuntos": [
+        "mdhc-observadh-pcd-bases-vis-data-bpc",
+        "ibge-sidra-202-censo-2010",
+        "ibge-sidra-6579",
+        "ibge-sidra-793-contagem-2007",
+        "ibge-sidra-9514-censo-2022"
+      ]
+    }
+  ],
+  "coleta_em": "2026-11-11",
+  "estado": "publicado",
+  "versao": "1.0",
+  "criado_em": "2026-12-20",
+  "atualizado_em": "2026-12-20"
+}

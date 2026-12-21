@@ -5,7 +5,9 @@ import { readFileSync, existsSync, statSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { RAIZ } from './dados.mjs';
 
-export const DIST_SITE = join(RAIZ, 'dist', 'site');
+// NEURODADOS_DIST põe a montagem fora do OneDrive (o Observatório tem centenas de MB).
+export const DIST = process.env.NEURODADOS_DIST ? resolve(process.env.NEURODADOS_DIST) : join(RAIZ, 'dist');
+export const DIST_SITE = join(DIST, 'site');
 
 export function ambienteLocal() {
   return {

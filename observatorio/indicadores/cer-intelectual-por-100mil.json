@@ -1,0 +1,71 @@
+{
+  "$schema": "../../schemas/observatorio-indicador.schema.json",
+  "id": "cer-intelectual-por-100mil",
+  "numero": "O10",
+  "nome": "Centros Especializados em Reabilitação com modalidade intelectual por 100 mil pessoas de 0 a 17 anos",
+  "tema": "saude",
+  "tipo_medida": "b",
+  "aviso": "Registro administrativo; mede acesso ou oferta, não prevalência",
+  "o_que_mede": "O número de estabelecimentos de saúde com a habilitação 2209 (Centro Especializado em Reabilitação, modalidade intelectual) no CNES, por 100 mil pessoas de 0 a 17 anos residentes no território.",
+  "o_que_nao_mede": "Não mede o funcionamento do serviço, a equipe nem quantos atendimentos são de autismo ou de deficiência intelectual: o CER com modalidade intelectual atende também outras deficiências. Serviços sem a habilitação federal não entram.",
+  "fonte": "A mesma do O9: Ministério da Saúde, DATASUS, CNES, arquivos de habilitações (HB), competências de dezembro de 2013 a 2025 e de setembro de 2026 (endereços no O9); população do Estudo de Estimativas Populacionais 2000 a 2025 (NT-Ripsa 01/2025). Lidos em 11/11/2026.",
+  "periodo_e_territorio": "2013 a 2025, pela competência de dezembro; 2026 parcial (setembro). Brasil, grandes regiões, UFs, regiões de saúde e municípios.",
+  "metodo": "Numerador: estabelecimentos (códigos CNES distintos) com a habilitação 2209 na competência de dezembro do ano (em 2026, setembro). Denominador: população de 0 a 17 anos (em 2026, a estimativa de 2025). Valor: numerador ÷ denominador × 100.000. Unidade: estabelecimentos por 100 mil pessoas de 0 a 17 anos.",
+  "contagens_pequenas": "Conta estabelecimentos, não pessoas, e sai sem números escondidos.",
+  "licenca_da_fonte": "A mesma do O9: não declarada no FTP do DATASUS; CC BY no Portal de Dados Abertos do SUS para o conjunto CNES.",
+  "limitacoes": [
+    "A habilitação 2206 (Centro de Reabilitação Intelectual) não entra: não aparece em nenhuma das competências de dezembro de 2007 a 2025 nem em setembro de 2026.",
+    "O estabelecimento é contado no município onde está e atende também moradores de outros municípios.",
+    "As regiões de saúde seguem a configuração vigente em 2026 em toda a série.",
+    "O denominador de 2026 é a estimativa de 2025; as estimativas são revistas todo ano, e as taxas dos anos anteriores podem mudar."
+  ],
+  "como_citar": "NeuroDados Brasil. Centros Especializados em Reabilitação com modalidade intelectual por 100 mil pessoas de 0 a 17 anos. In: Observatório, versão {versão}. {ano}. Disponível em: {endereço}. Licença CC BY 4.0. Fonte dos números: Ministério da Saúde, DATASUS, Cadastro Nacional de Estabelecimentos de Saúde, arquivos de habilitações, e Estudo de Estimativas Populacionais por Município, Idade e Sexo 2000 a 2025, consultados em 11/11/2026.",
+  "series": [
+    {
+      "id": "cer-intelectual-por-100mil",
+      "unidade": "estabelecimentos por 100 mil pessoas de 0 a 17 anos",
+      "niveis": [
+        "brasil",
+        "regiao",
+        "uf",
+        "regiao_saude",
+        "municipio"
+      ],
+      "conjuntos": [
+        "cnes-hb-201312",
+        "cnes-hb-201412",
+        "cnes-hb-201512",
+        "cnes-hb-201612",
+        "cnes-hb-201712",
+        "cnes-hb-201812",
+        "cnes-hb-201912",
+        "cnes-hb-202012",
+        "cnes-hb-202112",
+        "cnes-hb-202212",
+        "cnes-hb-202312",
+        "cnes-hb-202412",
+        "cnes-hb-202512",
+        "cnes-hb-202609",
+        "datasus-popsvs-2013",
+        "datasus-popsvs-2014",
+        "datasus-popsvs-2015",
+        "datasus-popsvs-2016",
+        "datasus-popsvs-2017",
+        "datasus-popsvs-2018",
+        "datasus-popsvs-2019",
+        "datasus-popsvs-2020",
+        "datasus-popsvs-2021",
+        "datasus-popsvs-2022",
+        "datasus-popsvs-2023",
+        "datasus-popsvs-2024",
+        "datasus-popsvs-2025",
+        "datasus-base-territorial-2026-06"
+      ]
+    }
+  ],
+  "coleta_em": "2026-11-11",
+  "estado": "publicado",
+  "versao": "1.0",
+  "criado_em": "2026-12-20",
+  "atualizado_em": "2026-12-20"
+}

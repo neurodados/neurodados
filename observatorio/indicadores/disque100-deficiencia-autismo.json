@@ -1,0 +1,55 @@
+{
+  "$schema": "../../schemas/observatorio-indicador.schema.json",
+  "id": "disque100-deficiencia-autismo",
+  "numero": "O15",
+  "nome": "Denúncias ao Disque 100 com vítima com deficiência e com vítima com autismo",
+  "tema": "assistencia",
+  "tipo_medida": "b",
+  "aviso": "Registro administrativo; mede denúncias registradas, não prevalência",
+  "o_que_mede": "O número de denúncias distintas registradas no Disque 100 em cada ano com ao menos uma vítima com deficiência (deficiência da vítima informada ou denúncia no grupo \"violência contra pessoa com deficiência\") e, entre elas, com ao menos uma vítima com autismo, pela UF e pelo município registrados na denúncia.",
+  "o_que_nao_mede": "Denúncia não é violência confirmada nem medida da quantidade de violência: depende de alguém denunciar. Não conta vítimas nem violações: uma denúncia pode ter várias, e aqui conta uma vez.",
+  "fonte": "MDHC, Ouvidoria Nacional de Direitos Humanos, microdados das denúncias do Disque 100, 14 arquivos, do 1º semestre de 2020 ao 3º trimestre de 2026, em https://dadosabertos.mdh.gov.br/ (por exemplo, https://dadosabertos.mdh.gov.br/disque100-segundo-semestre-2025.csv), com uma página por período em https://www.gov.br/mdh/pt-br/acesso-a-informacao/dados-abertos/disque100/. Lidos em 11/11/2026.",
+  "periodo_e_territorio": "2020 a 2025, pelo ano da data de cadastro; 2026 parcial, de janeiro a setembro. Autismo a partir do 2º semestre de 2022. Brasil, UFs e municípios, pelo território da denúncia.",
+  "metodo": "Contagem de identificadores de denúncia distintos, sem denominador. Deficiência: deficiência da vítima informada ou grupo \"violência contra pessoa com deficiência\" (a definição que reproduz o ObservaDH). Autismo: AUTISMO entre os tipos de deficiência da vítima. Unidade: denúncias.",
+  "contagens_pequenas": "Municípios com 1 a 4 denúncias com vítima com deficiência, ou com menos de 10 com vítima com autismo, aparecem sem o número, com o aviso \"Sem número, para proteger contagens pequenas de pessoas\". Outras células, inclusive com zero, também podem aparecer sem o número, para que as escondidas não sejam deduzidas pelas somas; todas têm o mesmo aviso.",
+  "licenca_da_fonte": "Licença não declarada na página do MDHC.",
+  "limitacoes": [
+    "A categoria AUTISMO aparece na deficiência da vítima só a partir do 2º semestre de 2022; em 2022, o número de autismo cobre só esse semestre.",
+    "No 1º semestre de 2020, o arquivo identifica o par vítima e suspeito, não a denúncia, e a deficiência vem só como sim ou não.",
+    "Muitos campos vêm nulos ou não informados; a deficiência da vítima pode estar subnotificada.",
+    "A UF e o município são os registrados na denúncia, que podem ser diferentes do local de residência da vítima."
+  ],
+  "como_citar": "NeuroDados Brasil. Denúncias ao Disque 100 com vítima com deficiência e com vítima com autismo. In: Observatório, versão {versão}. {ano}. Disponível em: {endereço}. Licença CC BY 4.0. Fonte dos números: MDHC, Ouvidoria Nacional de Direitos Humanos, microdados do Disque 100, de 2020 ao 3º trimestre de 2026, consultados em 11/11/2026.",
+  "series": [
+    {
+      "id": "disque100-deficiencia-autismo",
+      "unidade": "denúncias",
+      "niveis": [
+        "brasil",
+        "uf",
+        "municipio"
+      ],
+      "conjuntos": [
+        "mdhc-disque100-2020-s1",
+        "mdhc-disque100-2020-s2",
+        "mdhc-disque100-2021-s1",
+        "mdhc-disque100-2021-s2",
+        "mdhc-disque100-2022-s1",
+        "mdhc-disque100-2022-s2",
+        "mdhc-disque100-2023-s1",
+        "mdhc-disque100-2023-s2",
+        "mdhc-disque100-2024-s1",
+        "mdhc-disque100-2024-s2",
+        "mdhc-disque100-2025-s1",
+        "mdhc-disque100-2025-s2",
+        "mdhc-disque100-2026-s1",
+        "mdhc-disque100-2026-t3"
+      ]
+    }
+  ],
+  "coleta_em": "2026-11-11",
+  "estado": "publicado",
+  "versao": "1.0",
+  "criado_em": "2026-12-20",
+  "atualizado_em": "2026-12-20"
+}

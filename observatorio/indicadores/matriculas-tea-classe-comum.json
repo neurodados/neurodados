@@ -1,0 +1,51 @@
+{
+  "$schema": "../../schemas/observatorio-indicador.schema.json",
+  "id": "matriculas-tea-classe-comum",
+  "numero": "O5",
+  "nome": "Percentual das matrículas com TEA em classes comuns",
+  "tema": "educacao",
+  "tipo_medida": "b",
+  "aviso": "Registro administrativo; mede acesso ou oferta, não prevalência",
+  "o_que_mede": "A parte das matrículas de estudantes com TEA que estão em classes comuns do ensino regular ou da educação de jovens e adultos, e não em classes exclusivas, pelo município da escola.",
+  "o_que_nao_mede": "Não mede a qualidade da inclusão nem o apoio recebido em sala. Vale para todas as idades e etapas; o indicador 4B do Plano Nacional de Educação, de 4 a 17 anos e para todo o público da educação especial, é outro (O7).",
+  "fonte": "A mesma do O4: INEP, Sinopse Estatística da Educação Básica de 2019 a 2025 (página e arquivo de 2025 no O4). Lidas em 11/11/2026.",
+  "periodo_e_territorio": "2019 a 2025. Brasil, grandes regiões, UFs e municípios, pelo município da escola.",
+  "metodo": "Numerador: matrículas com TEA em classes comuns. Denominador: matrículas com TEA em classes comuns e em classes exclusivas. Valor: numerador ÷ denominador × 100. Unidade: percentual.",
+  "contagens_pequenas": "Quando as matrículas com TEA em classes comuns, ou o total de matrículas com TEA, são de 1 a 4, o percentual não aparece, e a contagem aparece como a faixa \"1 a 4\". Município sem nenhuma matrícula com TEA no ano fica sem percentual, porque não há o que dividir; não é número escondido.",
+  "licenca_da_fonte": "A mesma do O4.",
+  "limitacoes": [
+    "Conta matrículas, não pessoas.",
+    "É o que a escola declara ao Censo Escolar; o laudo médico não é obrigatório (Glossário da Educação Especial do Censo Escolar 2025).",
+    "Não inclui matrículas em turmas de atividade complementar e de AEE.",
+    "O território é o município da escola.",
+    "Quebra de série em 2019 (de TGD para TEA), como no O4.",
+    "Boa Esperança do Norte (MT) aparece a partir de 2025, como no O4."
+  ],
+  "como_citar": "NeuroDados Brasil. Percentual das matrículas com TEA em classes comuns. In: Observatório, versão {versão}. {ano}. Disponível em: {endereço}. Licença CC BY 4.0. Fonte dos números: Instituto Nacional de Estudos e Pesquisas Educacionais Anísio Teixeira. Sinopse Estatística da Educação Básica 2019 a 2025. Brasília: Inep. Consultada em 11/11/2026.",
+  "series": [
+    {
+      "id": "matriculas-tea-classe-comum",
+      "unidade": "percentual",
+      "niveis": [
+        "brasil",
+        "regiao",
+        "uf",
+        "municipio"
+      ],
+      "conjuntos": [
+        "inep-sinopse-basica-2019",
+        "inep-sinopse-basica-2020",
+        "inep-sinopse-basica-2021",
+        "inep-sinopse-basica-2022",
+        "inep-sinopse-basica-2023",
+        "inep-sinopse-basica-2024",
+        "inep-sinopse-basica-2025"
+      ]
+    }
+  ],
+  "coleta_em": "2026-11-11",
+  "estado": "publicado",
+  "versao": "1.0",
+  "criado_em": "2026-12-20",
+  "atualizado_em": "2026-12-20"
+}

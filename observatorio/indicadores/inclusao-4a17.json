@@ -1,0 +1,64 @@
+{
+  "$schema": "../../schemas/observatorio-indicador.schema.json",
+  "id": "inclusao-4a17",
+  "numero": "O7",
+  "nome": "Inclusão em classes comuns (4B) e atendimento educacional especializado (4C) de 4 a 17 anos",
+  "tema": "educacao",
+  "tipo_medida": "b",
+  "aviso": "Registro administrativo; mede acesso ou oferta, não prevalência",
+  "o_que_mede": "- **4B, inclusão em classes comuns:** o percentual das matrículas da educação básica de alunos de 4 a 17 anos com deficiência, transtorno global do desenvolvimento (TGD) ou TEA e altas habilidades ou superdotação que estão em classes comuns.\n- **4C, atendimento educacional especializado:** o percentual dessas matrículas que recebem atendimento educacional especializado (AEE): em classe comum com AEE, em classe especial ou em escola exclusiva de educação especial.",
+  "o_que_nao_mede": "Não separa o TEA do resto do público da educação especial. Não conta pessoas. No 4C, não mede a frequência nem a qualidade do atendimento: o AEE conta como recebido pela matrícula em turma de AEE, em classe especial ou em escola exclusiva.",
+  "fonte": "INEP:\n- Relatório do 5º Ciclo de Monitoramento das Metas do Plano Nacional de Educação (2024): https://download.inep.gov.br/publicacoes/institucionais/plano_nacional_de_educacao/relatorio_do_quinto_ciclo_de_monitoramento_das_metas_do_plano_nacional_de_educacao.pdf (Brasil, grandes regiões e UFs, 2013 a 2023);\n- Balanço Técnico da Meta 4 do PNE 2014-2024 (divulgado em 14/01/2026): https://download.inep.gov.br/publicacoes/institucionais/plano_nacional_de_educacao/meta4_23dez.pdf (Brasil e grandes regiões, 2024);\n- Resumo Técnico do Censo da Educação Básica 2025: https://download.inep.gov.br/publicacoes/institucionais/estatisticas_e_indicadores/resumo_tecnico_censo_da_educacao_basica_2025.pdf, e notícia do INEP de 26/02/2026: https://www.gov.br/inep/pt-br/centrais-de-conteudo/noticias/censo-escolar/brasil-atingiu-maior-percentual-de-estudantes-em-tempo-integral (Brasil, 2025).\n\nLidas em 11/11/2026.",
+  "periodo_e_territorio": "2013 a 2025. Brasil em todos os anos; grandes regiões até 2024; UFs até 2023.",
+  "metodo": "Cálculo do INEP. 4B: matrículas em classes comuns ÷ total de matrículas do público da educação especial de 4 a 17 anos × 100. 4C: matrículas em classes comuns com AEE, em classes especiais ou em escolas exclusivas ÷ o mesmo total × 100. Unidade: percentual, com uma casa decimal, como na fonte. O INEP não publica o numerador e o denominador, salvo os numeradores do Brasil em 2023.",
+  "contagens_pequenas": "Não se aplica: são percentuais publicados pelo INEP, sem contagem de pessoas por território.",
+  "licenca_da_fonte": "As publicações do INEP estão no portal gov.br, cujo rodapé declara a CC BY-ND 3.0 para o conteúdo do site. O Observatório transcreve os percentuais com a citação e não reproduz as publicações.",
+  "limitacoes": [
+    "UFs em 2024 e 2025, grandes regiões em 2025 e municípios só existem no Painel de Monitoramento do PNE (Power BI), sem arquivo para baixar, e ficaram de fora.",
+    "O nome oficial dos indicadores ainda diz \"TGD\"; desde 2019 o Censo Escolar coleta TEA.",
+    "Conta matrículas de 4 a 17 anos declaradas pela escola ao Censo Escolar, não pessoas."
+  ],
+  "citacoes": {
+    "inclusao-4a17": "NeuroDados Brasil. Inclusão em classes comuns de 4 a 17 anos (indicador 4B do PNE). In: Observatório, versão {versão}. {ano}. Disponível em: {endereço}. Licença CC BY 4.0. Fonte dos números: Instituto Nacional de Estudos e Pesquisas Educacionais Anísio Teixeira, Relatório do 5º Ciclo de Monitoramento das Metas do PNE (2024), Balanço Técnico da Meta 4 (2026) e Resumo Técnico do Censo da Educação Básica 2025, consultados em 11/11/2026.",
+    "aee-4a17": "NeuroDados Brasil. Atendimento educacional especializado de 4 a 17 anos (indicador 4C do PNE). In: Observatório, versão {versão}. {ano}. Disponível em: {endereço}. Licença CC BY 4.0. Fonte dos números: Instituto Nacional de Estudos e Pesquisas Educacionais Anísio Teixeira, Relatório do 5º Ciclo de Monitoramento das Metas do PNE (2024), Balanço Técnico da Meta 4 (2026) e Resumo Técnico do Censo da Educação Básica 2025, consultados em 11/11/2026."
+  },
+  "nomes_das_series": {
+    "inclusao-4a17": "Inclusão em classes comuns de 4 a 17 anos (indicador 4B do PNE)",
+    "aee-4a17": "Atendimento educacional especializado de 4 a 17 anos (indicador 4C do PNE)"
+  },
+  "series": [
+    {
+      "id": "inclusao-4a17",
+      "unidade": "percentual",
+      "niveis": [
+        "brasil",
+        "regiao",
+        "uf"
+      ],
+      "conjuntos": [
+        "inep-pne-relatorio-5-ciclo-2024",
+        "inep-pne-balanco-tecnico-meta4-2026",
+        "inep-censo-escolar-resumo-tecnico-2025"
+      ]
+    },
+    {
+      "id": "aee-4a17",
+      "unidade": "percentual",
+      "niveis": [
+        "brasil",
+        "regiao",
+        "uf"
+      ],
+      "conjuntos": [
+        "inep-pne-relatorio-5-ciclo-2024",
+        "inep-pne-balanco-tecnico-meta4-2026",
+        "inep-noticia-2026-02-26"
+      ]
+    }
+  ],
+  "coleta_em": "2026-11-11",
+  "estado": "publicado",
+  "versao": "1.0",
+  "criado_em": "2026-12-20",
+  "atualizado_em": "2026-12-20"
+}

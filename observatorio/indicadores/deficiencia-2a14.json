@@ -1,0 +1,47 @@
+{
+  "$schema": "../../schemas/observatorio-indicador.schema.json",
+  "id": "deficiencia-2a14",
+  "numero": "O3",
+  "nome": "Pessoas de 2 a 14 anos com deficiência, e pessoas de 2 anos ou mais com dificuldade nas funções mentais",
+  "tema": "censo",
+  "tipo_medida": "a",
+  "aviso": "Declarado no Censo; não é prevalência",
+  "o_que_mede": "Dois percentuais do Censo 2022. Primeiro, o de pessoas com deficiência pelo critério do Grupo de Washington (muita dificuldade ou não consegue de modo algum em pelo menos um domínio), por faixa de idade de 2 a 14 anos e sexo, e também para todas as pessoas de 2 anos ou mais. Segundo, o de pessoas de 2 anos ou mais com muita dificuldade ou que não conseguem se comunicar, cuidar de si, trabalhar ou estudar por limitação nas funções mentais.",
+  "o_que_nao_mede": "Não é diagnóstico: mede dificuldade funcional declarada. O IBGE não considerou o autismo e outros transtornos mentais como deficiência por si; conta a limitação nas atividades. A dificuldade nas funções mentais não sai de 2 a 14 anos (veja as limitações).",
+  "fonte": "IBGE, Censo Demográfico 2022, resultados preliminares da amostra (tabelas modificadas em 23/05/2025): tabela 10125 do SIDRA (variáveis 11852 e 12785), https://sidra.ibge.gov.br/tabela/10125; e tabela 10133 (variável 11852, tipo de dificuldade 73790, graus 60004 e 56921), https://sidra.ibge.gov.br/tabela/10133. Coeficiente de variação: a planilha das Notas metodológicas 04/2026 (endereço no O1). Lidas em 11/11/2026.",
+  "periodo_e_territorio": "2022 (1º de agosto). Brasil, grandes regiões, UFs e municípios.",
+  "metodo": "Deficiência: numerador, pessoas de 2 anos ou mais com deficiência (10125, variável 12785); denominador, pessoas da mesma faixa de idade e sexo (10125, variável 11852). Funções mentais: numerador, pessoas nos graus \"tem, não consegue de modo algum\" e \"tem muita dificuldade\" (10133); denominador, o total da mesma tabela. Valor: numerador ÷ denominador × 100. Unidade: percentual. CV e classe de precisão como no O1.",
+  "contagens_pequenas": "As mesmas do O1: acima de 30% de CV, sem o número, em qualquer nível; onde a amostra não encontrou casos, \"A amostra não encontrou casos\".",
+  "licenca_da_fonte": "Licença não declarada pelo IBGE. Os números são citados com a fonte acima.",
+  "limitacoes": [
+    "As tabelas do SIDRA não cruzam a dificuldade nas funções mentais com a idade. Por isso esse recorte sai só para todas as pessoas de 2 anos ou mais, sem sexo; por idade, só com os microdados.",
+    "Não é comparável com o Censo 2010, a PNS 2019 nem a PNAD Contínua 2022, segundo o próprio IBGE.",
+    "É estimativa da amostra do Censo (11% dos domicílios no país, de 5% a 50% conforme o tamanho do município), com erro amostral.",
+    "Usa os resultados preliminares da amostra (SIDRA, 23/05/2025); os definitivos de 2026 não se misturam com eles.",
+    "O CV é aproximado pela função de variância do IBGE, ajustada para os resultados definitivos; no município, com os parâmetros da UF.",
+    "Um morador pode responder pelos outros do domicílio."
+  ],
+  "como_citar": "NeuroDados Brasil. Pessoas de 2 a 14 anos com deficiência, e pessoas de 2 anos ou mais com dificuldade nas funções mentais. In: Observatório, versão {versão}. {ano}. Disponível em: {endereço}. Licença CC BY 4.0. Fonte dos números: IBGE, Censo Demográfico 2022, resultados preliminares da amostra, tabelas 10125 e 10133 do SIDRA, consultadas em 11/11/2026.",
+  "series": [
+    {
+      "id": "deficiencia-2a14",
+      "unidade": "percentual",
+      "niveis": [
+        "brasil",
+        "regiao",
+        "uf",
+        "municipio"
+      ],
+      "conjuntos": [
+        "ibge-censo2022-amostra-preliminar-sidra-10125",
+        "ibge-censo2022-amostra-preliminar-sidra-10133",
+        "ibge-censo2022-cv-fgv-nota04-2026"
+      ]
+    }
+  ],
+  "coleta_em": "2026-11-11",
+  "estado": "publicado",
+  "versao": "1.0",
+  "criado_em": "2026-12-20",
+  "atualizado_em": "2026-12-20"
+}

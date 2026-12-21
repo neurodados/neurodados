@@ -5,7 +5,7 @@
 
 import {
   MARCA, AVISO, PULAR, MENU_ROTULO, MENU, RODAPE, TEMA, CATEGORIAS, RELACOES, REGISTRO, PAGINAS,
-  FERRAMENTAS_MCP, ROTULOS, TEMAS, CONDICOES, AREAS, REGULACAO, QUEM_FAZ, PONTE, CODIGOS_CID, PROFISSIONAIS,
+  FERRAMENTAS_MCP, ROTULOS, TEMAS, CONDICOES, AREAS, REGULACAO, QUEM_FAZ, PONTE, CODIGOS_CID, PROFISSIONAIS, OBSERVATORIO,
 } from './textos.mjs';
 
 // A ponte para a página da clínica do mesmo tema (PONTE.paginas): qual página cada registro leva.
@@ -229,6 +229,8 @@ function jsonLd(dados) {
 
 // O rótulo do menu para um caminho ("/sobre" vira "Sobre"), para a trilha.
 const rotuloDoMenu = (caminho) => (MENU.find(([, c]) => c === caminho) || [])[0];
+// O item do Observatório só entra no menu quando a montagem traz o Observatório (ctx.observatorio).
+const menuDe = (ctx) => MENU.filter(([, c]) => c !== '/observatorio' || ctx.observatorio);
 
 // A trilha: [[rótulo, caminho ou null], ...]; o último item é a página atual.
 function trilhaHtml(ctx, itens) {
@@ -246,7 +248,7 @@ const trilhaSimples = (caminho, rotulo) => [[REGISTRO.migalha[0], ''], [rotuloDo
 export function pagina(ctx, { caminho, titulo, descricao, corpo, grafo = [], extraHead = '', trilha = null }) {
   const url = ctx.urlBase + caminho;
   const atual = (c) => (c === '' ? caminho === '' : caminho === c || caminho.startsWith(c + '/'));
-  const menu = MENU.map(([rotulo, c]) => `<li><a href="${ctx.prefixo}${c}"${atual(c) ? ' aria-current="page"' : ''}>${esc(rotulo)}</a></li>`).join('');
+  const menu = menuDe(ctx).map(([rotulo, c]) => `<li><a href="${ctx.prefixo}${c}"${atual(c) ? ' aria-current="page"' : ''}>${esc(rotulo)}</a></li>`).join('');
   const seletorTema = `<div class="tema" role="group" aria-label="${esc(TEMA.grupo)}">${['claro', 'escuro', 'sistema'].map((t) => `<button type="button" class="tema__op" data-tema-opcao="${t}" aria-pressed="false" title="${esc(TEMA[t])}">${ICONES_TEMA[t]}<span class="visualmente-oculto">${esc(TEMA[t])}</span></button>`).join('')}</div>`;
 
   // O rodapé em colunas, como o da T&D: a marca, as bases, o projeto e a documentação.
@@ -255,7 +257,7 @@ export function pagina(ctx, { caminho, titulo, descricao, corpo, grafo = [], ext
   const doMenu = (c) => [rotuloDoMenu(c), c];
   const doRodape = (c) => RODAPE.links.find(([, d]) => d === c);
   const colunaBases = (ctx.bases || []).map((b) => link(b.nome, b.url)).join('');
-  const colunaProjeto = [doMenu('/sobre'), doMenu('/governanca'), doMenu('/metodologia'), doRodape('/contribuicoes'), doRodape('/atualizacoes'), doRodape('/regulacao-de-neurodados')]
+  const colunaProjeto = [ctx.observatorio ? doMenu('/observatorio') : null, doMenu('/sobre'), doMenu('/governanca'), doMenu('/metodologia'), doRodape('/contribuicoes'), doRodape('/atualizacoes'), doRodape('/regulacao-de-neurodados')]
     .filter(Boolean).map(([r, c]) => link(r, c)).join('');
   const colunaDocumentacao = [[D.api.titulo, '/documentacao#api'], [D.mcp.titulo, '/documentacao#mcp'], [D.skill.titulo, '/documentacao#skill'], [D.downloads.titulo, '/documentacao#downloads']]
     .map(([r, c]) => link(r, c)).join('');
@@ -393,7 +395,9 @@ export function paginaInicio(ctx, resumos) {
 <section class="secao"><div class="container grade grade-2">${blocos(P.secoes)}</div></section>
 <section class="secao secao-escura" id="bases"><div class="container"><div class="cabecalho-secao"><h2>${esc(P.bases)}</h2></div>
 <div class="grade grade-3">${resumos.map((b) => cartaoBase(b, fmt(P.contagem, b), fmt(P.abrirBase, b))).join('')}</div></div></section>
-<section class="secao secao-alt"><div class="container"><div class="cabecalho-secao"><h2>${esc(P.usar.titulo)}</h2></div>
+${ctx.observatorio ? `<section class="secao" id="observatorio"><div class="container"><div class="cabecalho-secao"><p class="olho">${esc(OBSERVATORIO.subtitulo)}</p><h2>${esc(OBSERVATORIO.inicio.titulo)}</h2><p>${esc(OBSERVATORIO.inicio.texto)}</p></div>
+<p class="secao__acao"><a class="btn btn-primario" href="${ctx.prefixo}/observatorio">${esc(OBSERVATORIO.inicio.botao)}</a></p></div></section>
+` : ''}<section class="secao secao-alt"><div class="container"><div class="cabecalho-secao"><h2>${esc(P.usar.titulo)}</h2></div>
 <div class="grade grade-4">${usar}</div>
 <p class="secao__acao"><a class="btn btn-primario" href="${ctx.prefixo}/documentacao">${esc(P.usar.link)}</a></p></div></section>
 <section class="secao"><div class="container grade grade-2">${blocos([P.naoE])}<div class="bloco"><h2>${esc(P.confianca.titulo)}</h2>${P.confianca.paragrafos.map((p) => `<p>${esc(p)}</p>`).join('')}
@@ -887,25 +891,27 @@ ${aviso()}`;
 
 // Ferramenta do MCP que depende de uma base: só aparece na documentação quando a base está no ar,
 // como no próprio servidor. A busca de instrumentos pede também registro de instrumento.
-const BASE_DA_FERRAMENTA = { buscar_conceito: 'neurobase', consultar_tea: 'neurobase', consultar_tdah: 'neurobase', buscar_avaliacao: 'avaliabase', buscar_instrumento: 'avaliabase', buscar_intervencao: 'intervenbase', buscar_evidencias: 'evidenciabase', buscar_norma: 'neurodireitos' };
+const BASE_DA_FERRAMENTA = { buscar_conceito: 'neurobase', consultar_tea: 'neurobase', consultar_tdah: 'neurobase', buscar_avaliacao: 'avaliabase', buscar_instrumento: 'avaliabase', buscar_intervencao: 'intervenbase', buscar_evidencias: 'evidenciabase', buscar_norma: 'neurodireitos', consultar_indicador: 'observatorio' };
 
 export function paginaDocumentacao(ctx, resumos, { temInstrumentos = false } = {}) {
   const noAr = new Set(resumos.map((b) => b.id));
+  if (ctx.observatorio) noAr.add('observatorio');
   const disponivel = (n) => !BASE_DA_FERRAMENTA[n] || (noAr.has(BASE_DA_FERRAMENTA[n]) && (n !== 'buscar_instrumento' || temInstrumentos));
   const P = PAGINAS.documentacao;
   const api = `${ctx.urlBase}/api/v1`;
   const mcp = `${ctx.urlBase}/mcp`;
   const codigo = (t) => `<code>${esc(t)}</code>`;
-  const endpoints = `<div class="tabela tabela-codigo"><table><tbody>${P.api.endpoints.map(([e, d]) => `<tr><td>${codigo(e)}</td><td>${esc(d)}</td></tr>`).join('')}</tbody></table></div>`;
+  const endpoints = `<div class="tabela tabela-codigo"><table><tbody>${[...P.api.endpoints, ...(ctx.observatorio ? OBSERVATORIO.endpoints : [])].map(([e, d]) => `<tr><td>${codigo(e)}</td><td>${esc(d)}</td></tr>`).join('')}</tbody></table></div>`;
   const ferramentas = `<div class="tabela tabela-codigo"><table><tbody>${Object.entries(FERRAMENTAS_MCP).filter(([n]) => disponivel(n)).map(([n, d]) => `<tr><td>${codigo(n)}</td><td>${esc(d)}</td></tr>`).join('')}</tbody></table></div>`;
   const [zenodo, hf] = PAGINAS.base.repositorios;
   const reposBases = resumos.filter((b) => b.doi || b.huggingface).map((b) => `<li>${esc(b.nome)}: ${[b.doi ? `<a href="https://doi.org/${b.doi}">${esc(zenodo[0])}</a> (DOI ${esc(b.doi)})` : '', b.huggingface ? `<a href="${b.huggingface}">${esc(hf[0])}</a>` : ''].filter(Boolean).join(' · ')}</li>`).join('');
   const configMcp = JSON.stringify({ mcpServers: { neurodados: { type: 'http', url: mcp } } }, null, 2);
   const downloads = resumos.map((b) => `<li>${esc(b.nome)}: <a href="${b.json}">JSON</a> · <a href="${b.jsonl}">JSONL</a> · <a href="${b.csv}">CSV</a> · <a href="${b.schema}">${esc(ROTULOS.schema)}</a></li>`).join('')
+    + (ctx.observatorio ? `<li><a href="${ctx.urlBase}/observatorio">${esc(OBSERVATORIO.downloads)}</a></li>` : '')
     + `<li><a href="${ctx.urlBase}/schemas/comum.schema.json">comum.schema.json</a> · <a href="${ctx.urlBase}/schemas/dataset.schema.json">dataset.schema.json</a> · <a href="${ctx.urlBase}/dados/catalogo.json">catalogo.json</a></li>`;
   const texto = `<h2 id="api">${esc(P.api.titulo)}</h2>${P.api.paragrafos.map((p) => `<p>${fmtHtml(p, { api: codigo(api) })}</p>`).join('')}
 ${endpoints}
-<h3>${esc(P.api.exemplo)}</h3><pre><code>curl ${esc(api)}/neurobase/tea</code></pre>
+<h3>${esc(P.api.exemplo)}</h3><pre><code>curl ${esc(api)}/neurobase/tea${ctx.observatorio ? '\n' + esc(fmt(OBSERVATORIO.exemploApi, { api })) : ''}</code></pre>
 <h2 id="mcp">${esc(P.mcp.titulo)}</h2>${P.mcp.paragrafos.map((p) => `<p>${fmtHtml(p, { mcp: codigo(mcp) })}</p>`).join('')}
 <h3>${esc(P.mcp.ferramentas)}</h3>${ferramentas}
 <pre><code>${esc(configMcp)}</code></pre>
@@ -942,3 +948,6 @@ export function pagina404(ctx) {
   });
   return pagina({ ...ctx, previa: true }, { caminho: '/404', titulo: P.titulo, descricao: P.texto, corpo });
 }
+
+// Para as páginas do Observatório (portal/observatorio.mjs).
+export { fmtHtml, abertura, faixaTexto, aviso, paginaWeb, semEsquema, rotuloDoMenu, jsonLd };

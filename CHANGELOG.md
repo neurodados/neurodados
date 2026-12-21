@@ -1,5 +1,9 @@
 # Mudanças
 
+## Observatório 2026.12.21
+
+- Primeira versão do Observatório: 16 indicadores sobre autismo, deficiência, educação, saúde, assistência social e pesquisa científica, com a ficha de cada um, por território, nas páginas do portal, na API (`/api/v1/indicadores`) e no servidor MCP (`consultar_indicador`). Números da coleta de 11 de novembro de 2026.
+
 ## NeuroDireitos 2026.12.20.2
 
 - Normas dos Estados da Bahia e do Paraná: 10 da Bahia (9 leis e 1 decreto) e 10 leis do Paraná, cada uma com a abrangência e a UF. Ligações entre as normas locais que tratam do mesmo direito.
